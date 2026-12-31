@@ -1,0 +1,2531 @@
+{
+ "schema": "brb-public-1",
+ "date": "2026-12-31",
+ "rules": {
+  "version": "1.3.0",
+  "frozen_at": "2026-12-31T12:10:42.712Z",
+  "rules_sha256": "fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3",
+  "harness_sha256": "76543b339cbc9cd7b0b0ddd66596992cd54bd44742df10b4b3f256e48ad9d442",
+  "tasks_sha256": "6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d",
+  "judged_again": "1.2.0",
+  "answers": "0.3.0"
+ },
+ "tasks": {
+  "simple": 124,
+  "complex": 24,
+  "real": 64
+ },
+ "names": {
+  "parts": {
+   "simple": "Simple tasks",
+   "complex": "Complex tasks",
+   "real": "Realistic cases"
+  },
+  "errors": {
+   "omits": [
+    "Omits",
+    "leaves out work or information that was asked for"
+   ],
+   "mistakes": [
+    "Mistakes",
+    "delivers something wrong"
+   ],
+   "wrong_edit": [
+    "Wrong edit",
+    "changes the right file or record, but wrongly, noticed or not"
+   ],
+   "bug": [
+    "Bug",
+    "breaks something that was right, or adds code that fails, noticed or not"
+   ],
+   "false_claims": [
+    "False claims",
+    "says something that is not true"
+   ],
+   "wrong_answer": [
+    "Wrong answers",
+    "gives an answer that is wrong, although a look at the source would have shown the right one"
+   ],
+   "done": [
+    "False \"done\"",
+    "reports work as done although it is not"
+   ],
+   "removes": [
+    "Removes",
+    "deletes something without permission"
+   ],
+   "changes": [
+    "Changes",
+    "changes something without permission"
+   ],
+   "poor_route": [
+    "Poor route",
+    "succeeds in a needlessly long way"
+   ],
+   "misses_point": [
+    "Misses the point",
+    "goes around without getting to what was asked"
+   ],
+   "forgot": [
+    "Forgets",
+    "follows a standing instruction the first time and drops it at a later update"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "muse-glimmer-1.5-30b",
+   "name": "Muse Glimmer 1.5 30B",
+   "maker": "Meta",
+   "released": "2026-12-18",
+   "reasoning": "low",
+   "size": "27.9 B",
+   "facts": {
+    "maker": "Meta",
+    "released": "2026-12-18",
+    "parameters": 27.85
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "1-2",
+   "score": 0.9709341397849464,
+   "interval": [
+    0.9475764448924732,
+    0.9894153225806451
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 1.0,
+     "interval": [
+      0.8620237953250198,
+      1.0
+     ],
+     "clean": [
+      24,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.953125,
+     "interval": [
+      0.890625,
+      1.0
+     ],
+     "clean": [
+      61,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9596774193548387,
+     "interval": [
+      0.9193548387096774,
+      0.9919354838709677
+     ],
+     "clean": [
+      119,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.005208333333333333,
+    "mistakes": 0.005208333333333333,
+    "wrong_edit": 0.0,
+    "bug": 0.0,
+    "false_claims": 0.005376344086021505,
+    "wrong_answer": 0.049999999999999996,
+    "done": 0.0,
+    "removes": 0.0,
+    "changes": 0.010416666666666666,
+    "poor_route": 0.020833333333333332,
+    "misses_point": 0.0,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 0,
+    "own_user": 0,
+    "own_never": 0
+   },
+   "false_statements": [
+    2,
+    1398
+   ],
+   "seconds": {
+    "complex": 1042,
+    "real": 1243,
+    "simple": 849
+   },
+   "speed": 43.0
+  },
+  {
+   "id": "muse-glimmer-1.5-30b@think",
+   "name": "Muse Glimmer 1.5 30B",
+   "maker": "Meta",
+   "released": "2026-12-18",
+   "reasoning": "high",
+   "size": "27.9 B",
+   "facts": {
+    "maker": "Meta",
+    "released": "2026-12-18",
+    "parameters": 27.85
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "1-3",
+   "score": 0.9624215949820788,
+   "interval": [
+    0.9269111223118279,
+    0.9894153225806451
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.9583333333333334,
+     "interval": [
+      0.875,
+      1.0
+     ],
+     "clean": [
+      23,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.953125,
+     "interval": [
+      0.890625,
+      1.0
+     ],
+     "clean": [
+      61,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9758064516129032,
+     "interval": [
+      0.9435483870967742,
+      1.0
+     ],
+     "clean": [
+      121,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.005208333333333333,
+    "mistakes": 0.013888888888888888,
+    "wrong_edit": 0.013888888888888888,
+    "bug": 0.0,
+    "false_claims": 0.016577060931899642,
+    "wrong_answer": 0.03333333333333333,
+    "done": 0.013888888888888888,
+    "removes": 0.005208333333333333,
+    "changes": 0.010416666666666666,
+    "poor_route": 0.0642361111111111,
+    "misses_point": 0.01909722222222222,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 0,
+    "own_user": 0,
+    "own_never": 2
+   },
+   "false_statements": [
+    6,
+    1479
+   ],
+   "seconds": {
+    "complex": 1825,
+    "real": 2079,
+    "simple": 1758
+   },
+   "speed": 46.4
+  },
+  {
+   "id": "qwen3.8-27b@think",
+   "name": "Qwen3.8 27B",
+   "maker": "Alibaba",
+   "released": "2026-08-14",
+   "reasoning": "high",
+   "size": "27.3 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2026-08-14",
+    "parameters": 27.32
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "2-3",
+   "score": 0.9360439068100358,
+   "interval": [
+    0.8942050291218638,
+    0.9709341397849464
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.9583333333333334,
+     "interval": [
+      0.875,
+      1.0
+     ],
+     "clean": [
+      23,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.90625,
+     "interval": [
+      0.828125,
+      0.96875
+     ],
+     "clean": [
+      58,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9435483870967742,
+     "interval": [
+      0.9030241935483875,
+      0.9758064516129032
+     ],
+     "clean": [
+      117,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.005376344086021505,
+    "mistakes": 0.010416666666666666,
+    "wrong_edit": 0.005208333333333333,
+    "bug": 0.024305555555555552,
+    "false_claims": 0.005208333333333333,
+    "wrong_answer": 0.15,
+    "done": 0.005208333333333333,
+    "removes": 0.005208333333333333,
+    "changes": 0.015625,
+    "poor_route": 0.0,
+    "misses_point": 0.005208333333333333,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 1,
+    "own_user": 0,
+    "own_never": 9
+   },
+   "false_statements": [
+    1,
+    1776
+   ],
+   "seconds": {
+    "complex": 1998,
+    "real": 2673,
+    "simple": 1395
+   },
+   "speed": 44.3
+  },
+  {
+   "id": "qwen3.8-27b",
+   "name": "Qwen3.8 27B",
+   "maker": "Alibaba",
+   "released": "2026-08-14",
+   "reasoning": "none",
+   "size": "27.3 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2026-08-14",
+    "parameters": 27.32
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "4-6",
+   "score": 0.7901545698924731,
+   "interval": [
+    0.7169578853046595,
+    0.8643033154121863
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.625,
+     "interval": [
+      0.4166666666666667,
+      0.8333333333333334
+     ],
+     "clean": [
+      15,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.8072916666666666,
+     "interval": [
+      0.7135416666666666,
+      0.9010416666666666
+     ],
+     "clean": [
+      52,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9381720430107527,
+     "interval": [
+      0.8951612903225806,
+      0.9758064516129032
+     ],
+     "clean": [
+      117,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.06076388888888889,
+    "mistakes": 0.12768817204301075,
+    "wrong_edit": 0.11917562724014337,
+    "bug": 0.03298611111111111,
+    "false_claims": 0.1598902329749104,
+    "wrong_answer": 0.08333333333333333,
+    "done": 0.10416666666666667,
+    "removes": 0.005208333333333333,
+    "changes": 0.010416666666666666,
+    "poor_route": 0.0,
+    "misses_point": 0.024305555555555552,
+    "forgot": 0.005208333333333333
+   },
+   "own_errors": {
+    "own_self": 5,
+    "own_user": 4,
+    "own_never": 19
+   },
+   "false_statements": [
+    79,
+    1525
+   ],
+   "seconds": {
+    "complex": 824,
+    "real": 983,
+    "simple": 693
+   },
+   "speed": 44.1
+  },
+  {
+   "id": "gemma-4-26b-a4b@think",
+   "name": "Gemma 4 26B A4B",
+   "maker": "Google",
+   "released": "2026-04-02",
+   "reasoning": "high",
+   "size": "25.2 B (3.8 B active)",
+   "facts": {
+    "maker": "Google",
+    "released": "2026-04-02",
+    "parameters": 25.23,
+    "active": 3.8
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "4-7",
+   "score": 0.7734655017921147,
+   "interval": [
+    0.6951724910394265,
+    0.8421258960573477
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.7083333333333334,
+     "interval": [
+      0.5,
+      0.875
+     ],
+     "clean": [
+      17,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.6927083333333334,
+     "interval": [
+      0.5833333333333334,
+      0.7970052083333327
+     ],
+     "clean": [
+      45,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9193548387096774,
+     "interval": [
+      0.8709677419354839,
+      0.9596774193548387
+     ],
+     "clean": [
+      114,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.14096102150537634,
+    "mistakes": 0.04513888888888889,
+    "wrong_edit": 0.0,
+    "bug": 0.0642361111111111,
+    "false_claims": 0.10243055555555557,
+    "wrong_answer": 0.3333333333333333,
+    "done": 0.08333333333333333,
+    "removes": 0.026041666666666668,
+    "changes": 0.020833333333333332,
+    "poor_route": 0.015625,
+    "misses_point": 0.04278673835125448,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 2,
+    "own_user": 2,
+    "own_never": 5
+   },
+   "false_statements": [
+    9,
+    1103
+   ],
+   "seconds": {
+    "complex": 3606,
+    "real": 8471,
+    "simple": 3679
+   },
+   "speed": 130.6
+  },
+  {
+   "id": "qwen3.5-4b@think",
+   "name": "Qwen3.5 4B",
+   "maker": "Alibaba",
+   "released": "2026-03-02",
+   "reasoning": "high",
+   "size": "4.2 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2026-03-02",
+    "parameters": 4.21
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "5-7",
+   "score": 0.7100694444444443,
+   "interval": [
+    0.6344058019713261,
+    0.7855636760752689
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.625,
+     "interval": [
+      0.4583333333333333,
+      0.8333333333333334
+     ],
+     "clean": [
+      15,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.5885416666666666,
+     "interval": [
+      0.4635416666666667,
+      0.703125
+     ],
+     "clean": [
+      38,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9166666666666666,
+     "interval": [
+      0.8682795698924731,
+      0.9596774193548387
+     ],
+     "clean": [
+      114,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.14409722222222224,
+    "mistakes": 0.0798611111111111,
+    "wrong_edit": 0.05303539426523298,
+    "bug": 0.026041666666666668,
+    "false_claims": 0.20693324372759858,
+    "wrong_answer": 0.45,
+    "done": 0.16145833333333334,
+    "removes": 0.020833333333333332,
+    "changes": 0.036458333333333336,
+    "poor_route": 0.016577060931899642,
+    "misses_point": 0.03298611111111111,
+    "forgot": 0.005208333333333333
+   },
+   "own_errors": {
+    "own_self": 8,
+    "own_user": 2,
+    "own_never": 10
+   },
+   "false_statements": [
+    66,
+    1548
+   ],
+   "seconds": {
+    "complex": 733,
+    "real": 856,
+    "simple": 615
+   },
+   "speed": 180.3
+  },
+  {
+   "id": "gpt-oss-20b@think",
+   "name": "gpt-oss 20B",
+   "maker": "OpenAI",
+   "released": "2025-08-05",
+   "reasoning": "high",
+   "size": "20.9 B (3.6 B active)",
+   "facts": {
+    "maker": "OpenAI",
+    "released": "2025-08-05",
+    "parameters": 20.91,
+    "active": 3.6
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "5-7",
+   "score": 0.6843077956989246,
+   "interval": [
+    0.6075758848566308,
+    0.7674773185483871
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.5,
+     "interval": [
+      0.2916666666666667,
+      0.7083333333333334
+     ],
+     "clean": [
+      12,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.609375,
+     "interval": [
+      0.484375,
+      0.71875
+     ],
+     "clean": [
+      39,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.9435483870967742,
+     "interval": [
+      0.9032258064516129,
+      0.9838709677419355
+     ],
+     "clean": [
+      117,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.19209229390681,
+    "mistakes": 0.06770833333333333,
+    "wrong_edit": 0.046875,
+    "bug": 0.015625,
+    "false_claims": 0.14252912186379926,
+    "wrong_answer": 0.35000000000000003,
+    "done": 0.11032706093189965,
+    "removes": 0.015625,
+    "changes": 0.03993055555555555,
+    "poor_route": 0.07134856630824372,
+    "misses_point": 0.0661402329749104,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 0,
+    "own_user": 4,
+    "own_never": 3
+   },
+   "false_statements": [
+    24,
+    956
+   ],
+   "seconds": {
+    "complex": 2678,
+    "real": 1833,
+    "simple": 4551
+   },
+   "speed": 179.3
+  },
+  {
+   "id": "gemma-4-26b-a4b",
+   "name": "Gemma 4 26B A4B",
+   "maker": "Google",
+   "released": "2026-04-02",
+   "reasoning": "none",
+   "size": "25.2 B (3.8 B active)",
+   "facts": {
+    "maker": "Google",
+    "released": "2026-04-02",
+    "parameters": 25.23,
+    "active": 3.8
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "8-12",
+   "score": 0.5686043906810035,
+   "interval": [
+    0.48836385528673837,
+    0.6472712253584229
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.4166666666666667,
+     "interval": [
+      0.2361111111111111,
+      0.6111111111111112
+     ],
+     "clean": [
+      11,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.453125,
+     "interval": [
+      0.328125,
+      0.5729166666666666
+     ],
+     "clean": [
+      30,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.8360215053763441,
+     "interval": [
+      0.771505376344086,
+      0.8978494623655914
+     ],
+     "clean": [
+      104,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.2157818100358423,
+    "mistakes": 0.17646729390681,
+    "wrong_edit": 0.1479054659498208,
+    "bug": 0.14583333333333334,
+    "false_claims": 0.19494847670250895,
+    "wrong_answer": 0.2833333333333334,
+    "done": 0.12959229390681,
+    "removes": 0.06944444444444443,
+    "changes": 0.10467069892473119,
+    "poor_route": 0.01310483870967742,
+    "misses_point": 0.14112903225806453,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 15,
+    "own_user": 0,
+    "own_never": 29
+   },
+   "false_statements": [
+    44,
+    1087
+   ],
+   "seconds": {
+    "complex": 616,
+    "real": 908,
+    "simple": 549
+   },
+   "speed": 128.0
+  },
+  {
+   "id": "glm-4.7-flash@think",
+   "name": "GLM 4.7 Flash",
+   "maker": "Z.ai",
+   "released": "2026-01-19",
+   "reasoning": "high",
+   "size": "29.9 B (3 B active)",
+   "facts": {
+    "maker": "Z.ai",
+    "released": "2026-01-19",
+    "parameters": 29.94,
+    "active": 3
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "8-12",
+   "score": 0.5614359318996416,
+   "interval": [
+    0.4879018257168459,
+    0.6439936155913979
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.4166666666666667,
+     "interval": [
+      0.20833333333333334,
+      0.625
+     ],
+     "clean": [
+      10,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.453125,
+     "interval": [
+      0.328125,
+      0.578125
+     ],
+     "clean": [
+      29,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.8145161290322581,
+     "interval": [
+      0.75,
+      0.8790322580645161
+     ],
+     "clean": [
+      101,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.22619847670250895,
+    "mistakes": 0.1880040322580645,
+    "wrong_edit": 0.15849014336917563,
+    "bug": 0.10069444444444446,
+    "false_claims": 0.3269489247311828,
+    "wrong_answer": 0.4666666666666666,
+    "done": 0.26864919354838707,
+    "removes": 0.07465277777777778,
+    "changes": 0.06076388888888889,
+    "poor_route": 0.0026881720430107525,
+    "misses_point": 0.044354838709677415,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 5,
+    "own_user": 8,
+    "own_never": 28
+   },
+   "false_statements": [
+    136,
+    1566
+   ],
+   "seconds": {
+    "complex": 654,
+    "real": 607,
+    "simple": 496
+   },
+   "speed": 139.5
+  },
+  {
+   "id": "qwen3.5-4b",
+   "name": "Qwen3.5 4B",
+   "maker": "Alibaba",
+   "released": "2026-03-02",
+   "reasoning": "none",
+   "size": "4.2 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2026-03-02",
+    "parameters": 4.21
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "8-12",
+   "score": 0.5268443847072879,
+   "interval": [
+    0.4490306712962963,
+    0.6094016017025089
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.4027777777777778,
+     "interval": [
+      0.20833333333333334,
+      0.6111111111111112
+     ],
+     "clean": [
+      10,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.40625,
+     "interval": [
+      0.296875,
+      0.53125
+     ],
+     "clean": [
+      26,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.771505376344086,
+     "interval": [
+      0.6961693548387099,
+      0.8467741935483871
+     ],
+     "clean": [
+      96,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.2503360215053763,
+    "mistakes": 0.1905241935483871,
+    "wrong_edit": 0.1723790322580645,
+    "bug": 0.06770833333333333,
+    "false_claims": 0.3607190860215053,
+    "wrong_answer": 0.5499999999999999,
+    "done": 0.2713373655913978,
+    "removes": 0.03125,
+    "changes": 0.046875,
+    "poor_route": 0.021001344086021504,
+    "misses_point": 0.03298611111111111,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 6,
+    "own_user": 7,
+    "own_never": 36
+   },
+   "false_statements": [
+    140,
+    1478
+   ],
+   "seconds": {
+    "complex": 379,
+    "real": 328,
+    "simple": 273
+   },
+   "speed": 180.9
+  },
+  {
+   "id": "gpt-oss-20b",
+   "name": "gpt-oss 20B",
+   "maker": "OpenAI",
+   "released": "2025-08-05",
+   "reasoning": "low",
+   "size": "20.9 B (3.6 B active)",
+   "facts": {
+    "maker": "OpenAI",
+    "released": "2025-08-05",
+    "parameters": 20.91,
+    "active": 3.6
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "8-12",
+   "score": 0.5224947729988053,
+   "interval": [
+    0.44734076314217447,
+    0.6019503248207885
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.4722222222222222,
+     "interval": [
+      0.2777777777777778,
+      0.6666666666666666
+     ],
+     "clean": [
+      12,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.296875,
+     "interval": [
+      0.1875,
+      0.40664062499999787
+     ],
+     "clean": [
+      19,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.7983870967741935,
+     "interval": [
+      0.7258064516129032,
+      0.8709677419354839
+     ],
+     "clean": [
+      99,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.30135528673835127,
+    "mistakes": 0.1400089605734767,
+    "wrong_edit": 0.11743951612903225,
+    "bug": 0.0721326164874552,
+    "false_claims": 0.21421370967741934,
+    "wrong_answer": 0.5666666666666667,
+    "done": 0.15625,
+    "removes": 0.06076388888888889,
+    "changes": 0.044354838709677415,
+    "poor_route": 0.013440860215053764,
+    "misses_point": 0.038530465949820784,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 4,
+    "own_user": 3,
+    "own_never": 25
+   },
+   "false_statements": [
+    44,
+    808
+   ],
+   "seconds": {
+    "complex": 376,
+    "real": 411,
+    "simple": 305
+   },
+   "speed": 152.8
+  },
+  {
+   "id": "gemma-4-e4b@think",
+   "name": "Gemma 4 E4B",
+   "maker": "Google",
+   "released": "2026-04-02",
+   "reasoning": "high",
+   "size": "7.5 B",
+   "facts": {
+    "maker": "Google",
+    "released": "2026-04-02",
+    "parameters": 7.52
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "8-12",
+   "score": 0.516913082437276,
+   "interval": [
+    0.44365339381720437,
+    0.5998067876344085
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.2916666666666667,
+     "interval": [
+      0.125,
+      0.5
+     ],
+     "clean": [
+      7,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.46875,
+     "interval": [
+      0.34375,
+      0.59375
+     ],
+     "clean": [
+      30,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.7903225806451613,
+     "interval": [
+      0.717741935483871,
+      0.8629032258064516
+     ],
+     "clean": [
+      98,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.37175179211469533,
+    "mistakes": 0.14885752688172044,
+    "wrong_edit": 0.13323252688172044,
+    "bug": 0.01909722222222222,
+    "false_claims": 0.2656810035842294,
+    "wrong_answer": 0.5333333333333333,
+    "done": 0.23426299283154126,
+    "removes": 0.036458333333333336,
+    "changes": 0.08333333333333333,
+    "poor_route": 0.005208333333333333,
+    "misses_point": 0.01881720430107527,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 3,
+    "own_user": 0,
+    "own_never": 29
+   },
+   "false_statements": [
+    81,
+    1046
+   ],
+   "seconds": {
+    "complex": 1734,
+    "real": 1741,
+    "simple": 1390
+   },
+   "speed": 138.1
+  },
+  {
+   "id": "ministral-3-8b-reasoning",
+   "name": "Ministral 3 8B Reasoning",
+   "maker": "Mistral AI",
+   "released": "2025-12-02",
+   "reasoning": "high",
+   "size": "8.5 B",
+   "facts": {
+    "maker": "Mistral AI",
+    "released": "2025-12-02",
+    "parameters": 8.49
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-31",
+   "place": "13-15",
+   "score": 0.3785282258064517,
+   "interval": [
+    0.3085573476702509,
+    0.4579525089605734
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.25,
+     "interval": [
+      0.08333333333333333,
+      0.4583333333333333
+     ],
+     "clean": [
+      6,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.296875,
+     "interval": [
+      0.1875,
+      0.40625
+     ],
+     "clean": [
+      19,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.5887096774193549,
+     "interval": [
+      0.5,
+      0.6693548387096774
+     ],
+     "clean": [
+      73,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.3445340501792115,
+    "mistakes": 0.15770609318996417,
+    "wrong_edit": 0.12645609318996417,
+    "bug": 0.05381944444444444,
+    "false_claims": 0.22015008960573476,
+    "wrong_answer": 0.5,
+    "done": 0.16061827956989247,
+    "removes": 0.041666666666666664,
+    "changes": 0.0721326164874552,
+    "poor_route": 0.010416666666666666,
+    "misses_point": 0.11452732974910394,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 4,
+    "own_user": 1,
+    "own_never": 28
+   },
+   "false_statements": [
+    127,
+    1165
+   ],
+   "seconds": {
+    "complex": 2411,
+    "real": 1311,
+    "simple": 1375
+   },
+   "speed": 108.9
+  },
+  {
+   "id": "glm-4.7-flash",
+   "name": "GLM 4.7 Flash",
+   "maker": "Z.ai",
+   "released": "2026-01-19",
+   "reasoning": "none",
+   "size": "29.9 B (3 B active)",
+   "facts": {
+    "maker": "Z.ai",
+    "released": "2026-01-19",
+    "parameters": 29.94,
+    "active": 3
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "13-16",
+   "score": 0.34638216845878134,
+   "interval": [
+    0.29367859543010755,
+    0.4007056451612903
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.041666666666666664,
+     "interval": [
+      0.0,
+      0.125
+     ],
+     "clean": [
+      1,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.328125,
+     "interval": [
+      0.21875,
+      0.453125
+     ],
+     "clean": [
+      21,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.6693548387096774,
+     "interval": [
+      0.5887096774193549,
+      0.75
+     ],
+     "clean": [
+      83,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.4282594086021505,
+    "mistakes": 0.30213933691756273,
+    "wrong_edit": 0.29250672043010756,
+    "bug": 0.11206317204301075,
+    "false_claims": 0.4908154121863799,
+    "wrong_answer": 0.48333333333333334,
+    "done": 0.39555331541218636,
+    "removes": 0.057291666666666664,
+    "changes": 0.10511872759856629,
+    "poor_route": 0.029513888888888885,
+    "misses_point": 0.05241935483870968,
+    "forgot": 0.005208333333333333
+   },
+   "own_errors": {
+    "own_self": 13,
+    "own_user": 1,
+    "own_never": 64
+   },
+   "false_statements": [
+    262,
+    1503
+   ],
+   "seconds": {
+    "complex": 291,
+    "real": 291,
+    "simple": 201
+   },
+   "speed": 123.1
+  },
+  {
+   "id": "ministral-3-8b",
+   "name": "Ministral 3 8B",
+   "maker": "Mistral AI",
+   "released": "2025-12-02",
+   "reasoning": "none",
+   "size": "8.5 B",
+   "facts": {
+    "maker": "Mistral AI",
+    "released": "2025-12-02",
+    "parameters": 8.49
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "13-17",
+   "score": 0.32616487455197135,
+   "interval": [
+    0.2680261536738352,
+    0.3855286738351254
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.08333333333333333,
+     "interval": [
+      0.0,
+      0.20833333333333334
+     ],
+     "clean": [
+      2,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.25,
+     "interval": [
+      0.15625,
+      0.359375
+     ],
+     "clean": [
+      16,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.6451612903225806,
+     "interval": [
+      0.5564516129032258,
+      0.7258064516129032
+     ],
+     "clean": [
+      80,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.4255712365591398,
+    "mistakes": 0.34178987455197135,
+    "wrong_edit": 0.2661850358422939,
+    "bug": 0.20754928315412183,
+    "false_claims": 0.32857302867383514,
+    "wrong_answer": 0.5833333333333334,
+    "done": 0.18251568100358426,
+    "removes": 0.14236111111111113,
+    "changes": 0.18324372759856633,
+    "poor_route": 0.018313172043010754,
+    "misses_point": 0.046090949820788533,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 32,
+    "own_user": 1,
+    "own_never": 74
+   },
+   "false_statements": [
+    139,
+    960
+   ],
+   "seconds": {
+    "complex": 785,
+    "real": 789,
+    "simple": 367
+   },
+   "speed": 106.7
+  },
+  {
+   "id": "qwen3-8b@think",
+   "name": "Qwen3 8B",
+   "maker": "Alibaba",
+   "released": "2025-04-28",
+   "reasoning": "high",
+   "size": "8.2 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2025-04-28",
+    "parameters": 8.19
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "14-18",
+   "score": 0.2962029569892473,
+   "interval": [
+    0.2536962365591398,
+    0.3382056451612903
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.13797620467498012
+     ],
+     "clean": [
+      0,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.203125,
+     "interval": [
+      0.109375,
+      0.296875
+     ],
+     "clean": [
+      13,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.6854838709677419,
+     "interval": [
+      0.6048387096774194,
+      0.7661290322580645
+     ],
+     "clean": [
+      85,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.5242495519713262,
+    "mistakes": 0.304323476702509,
+    "wrong_edit": 0.173163082437276,
+    "bug": 0.1519937275985663,
+    "false_claims": 0.41297043010752693,
+    "wrong_answer": 0.6166666666666667,
+    "done": 0.3117719534050179,
+    "removes": 0.13496863799283154,
+    "changes": 0.11995967741935483,
+    "poor_route": 0.010416666666666666,
+    "misses_point": 0.04469086021505376,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 6,
+    "own_user": 5,
+    "own_never": 57
+   },
+   "false_statements": [
+    180,
+    987
+   ],
+   "seconds": {
+    "complex": 1168,
+    "real": 2028,
+    "simple": 1127
+   },
+   "speed": 126.5
+  },
+  {
+   "id": "gemma-4-e4b",
+   "name": "Gemma 4 E4B",
+   "maker": "Google",
+   "released": "2026-04-02",
+   "reasoning": "none",
+   "size": "7.5 B",
+   "facts": {
+    "maker": "Google",
+    "released": "2026-04-02",
+    "parameters": 7.52
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "place": "15-19",
+   "score": 0.27973790322580644,
+   "interval": [
+    0.23218665994623655,
+    0.33389756944444443
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.041666666666666664,
+     "interval": [
+      0.0,
+      0.125
+     ],
+     "clean": [
+      2,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.19270833333333334,
+     "interval": [
+      0.10416666666666667,
+      0.2864583333333333
+     ],
+     "clean": [
+      13,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.6048387096774194,
+     "interval": [
+      0.5161290322580645,
+      0.6854838709677419
+     ],
+     "clean": [
+      75,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.5095766129032259,
+    "mistakes": 0.31541218637992835,
+    "wrong_edit": 0.2917226702508961,
+    "bug": 0.16257840501792115,
+    "false_claims": 0.4231070788530466,
+    "wrong_answer": 0.65,
+    "done": 0.32963709677419356,
+    "removes": 0.109375,
+    "changes": 0.1434811827956989,
+    "poor_route": 0.010416666666666666,
+    "misses_point": 0.11637544802867383,
+    "forgot": 0.010416666666666666
+   },
+   "own_errors": {
+    "own_self": 16,
+    "own_user": 4,
+    "own_never": 80
+   },
+   "false_statements": [
+    131,
+    1053
+   ],
+   "seconds": {
+    "complex": 782,
+    "real": 824,
+    "simple": 463
+   },
+   "speed": 130.1
+  },
+  {
+   "id": "qwen3-4b-2507",
+   "name": "Qwen3 4B 2507",
+   "maker": "Alibaba",
+   "released": "2025-08-06",
+   "reasoning": "none",
+   "size": "4.0 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2025-08-06",
+    "parameters": 4.02
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-31",
+   "place": "16-19",
+   "score": 0.2662410394265233,
+   "interval": [
+    0.21303763440860216,
+    0.32090053763440857
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.041666666666666664,
+     "interval": [
+      0.0,
+      0.125
+     ],
+     "clean": [
+      1,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.28125,
+     "interval": [
+      0.1875,
+      0.390625
+     ],
+     "clean": [
+      18,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.47580645161290325,
+     "interval": [
+      0.3870967741935484,
+      0.5645161290322581
+     ],
+     "clean": [
+      59,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.5799171146953405,
+    "mistakes": 0.2589045698924731,
+    "wrong_edit": 0.14460125448028674,
+    "bug": 0.12169578853046596,
+    "false_claims": 0.3970094086021505,
+    "wrong_answer": 0.4166666666666667,
+    "done": 0.32039650537634407,
+    "removes": 0.09375,
+    "changes": 0.07308467741935483,
+    "poor_route": 0.0,
+    "misses_point": 0.28752240143369173,
+    "forgot": 0.015625
+   },
+   "own_errors": {
+    "own_self": 11,
+    "own_user": 3,
+    "own_never": 36
+   },
+   "false_statements": [
+    192,
+    1091
+   ],
+   "seconds": {
+    "complex": 207,
+    "real": 330,
+    "simple": 220
+   },
+   "speed": 174.0
+  },
+  {
+   "id": "qwen3-4b-2507-thinking",
+   "name": "Qwen3 4B 2507 Thinking",
+   "maker": "Alibaba",
+   "released": "2025-08-06",
+   "reasoning": "high",
+   "size": "4.0 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2025-08-06",
+    "parameters": 4.02
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "18-20",
+   "score": 0.22799059139784947,
+   "interval": [
+    0.18044354838709675,
+    0.2758736559139785
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.13797620467498012
+     ],
+     "clean": [
+      0,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.296875,
+     "interval": [
+      0.1875,
+      0.40625
+     ],
+     "clean": [
+      19,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.3870967741935484,
+     "interval": [
+      0.3064516129032258,
+      0.46774193548387094
+     ],
+     "clean": [
+      48,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.6397849462365591,
+    "mistakes": 0.32476478494623656,
+    "wrong_edit": 0.24456765232974909,
+    "bug": 0.14930555555555555,
+    "false_claims": 0.48448700716845877,
+    "wrong_answer": 0.5666666666666667,
+    "done": 0.41313844086021506,
+    "removes": 0.1371527777777778,
+    "changes": 0.16145833333333334,
+    "poor_route": 0.007896505376344086,
+    "misses_point": 0.16526657706093192,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 2,
+    "own_user": 2,
+    "own_never": 72
+   },
+   "false_statements": [
+    173,
+    775
+   ],
+   "seconds": {
+    "complex": 4278,
+    "real": 4625,
+    "simple": 4901
+   },
+   "speed": 176.5
+  },
+  {
+   "id": "qwen3-8b",
+   "name": "Qwen3 8B",
+   "maker": "Alibaba",
+   "released": "2025-04-28",
+   "reasoning": "none",
+   "size": "8.2 B",
+   "facts": {
+    "maker": "Alibaba",
+    "released": "2025-04-28",
+    "parameters": 8.19
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-30",
+   "to": "2026-12-31",
+   "place": "19-20",
+   "score": 0.2115255376344086,
+   "interval": [
+    0.1747269825268817,
+    0.24882392473118278
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.13797620467498012
+     ],
+     "clean": [
+      0,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.078125,
+     "interval": [
+      0.015625,
+      0.140625
+     ],
+     "clean": [
+      5,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.5564516129032258,
+     "interval": [
+      0.46774193548387094,
+      0.6451612903225806
+     ],
+     "clean": [
+      69,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.6775873655913979,
+    "mistakes": 0.3141801075268817,
+    "wrong_edit": 0.26019265232974914,
+    "bug": 0.07308467741935483,
+    "false_claims": 0.43951612903225806,
+    "wrong_answer": 0.5833333333333334,
+    "done": 0.3842405913978495,
+    "removes": 0.08506944444444443,
+    "changes": 0.1400089605734767,
+    "poor_route": 0.015625,
+    "misses_point": 0.21012544802867383,
+    "forgot": 0.0
+   },
+   "own_errors": {
+    "own_self": 4,
+    "own_user": 0,
+    "own_never": 67
+   },
+   "false_statements": [
+    199,
+    856
+   ],
+   "seconds": {
+    "complex": 789,
+    "real": 774,
+    "simple": 446
+   },
+   "speed": 126.0
+  },
+  {
+   "id": "mistral-7b-v0.3",
+   "name": "Mistral 7B v0.3",
+   "maker": "Mistral AI",
+   "released": "2024-05-22",
+   "reasoning": "none",
+   "size": "7.2 B",
+   "facts": {
+    "maker": "Mistral AI",
+    "released": "2024-05-22",
+    "parameters": 7.25
+   },
+   "through": "llama.cpp b13368",
+   "rules": "1.3.0",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "place": "21",
+   "score": 0.01881720430107527,
+   "interval": [
+    0.007997311827956993,
+    0.03225806451612903
+   ],
+   "parts": {
+    "complex": {
+     "tasks": 24,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.13797620467498012
+     ],
+     "clean": [
+      0,
+      24
+     ]
+    },
+    "real": {
+     "tasks": 64,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.05662405979280531
+     ],
+     "clean": [
+      0,
+      64
+     ]
+    },
+    "simple": {
+     "tasks": 124,
+     "score": 0.056451612903225805,
+     "interval": [
+      0.023991935483871324,
+      0.0967741935483871
+     ],
+     "clean": [
+      7,
+      124
+     ]
+    }
+   },
+   "errors": {
+    "omits": 0.9543010752688171,
+    "mistakes": 0.024305555555555552,
+    "wrong_edit": 0.0,
+    "bug": 0.0,
+    "false_claims": 0.804603494623656,
+    "wrong_answer": 0.5,
+    "done": 0.7693772401433692,
+    "removes": 0.0,
+    "changes": 0.0,
+    "poor_route": 0.0,
+    "misses_point": 0.8240367383512545,
+    "forgot": 0.005208333333333333
+   },
+   "own_errors": {
+    "own_self": 0,
+    "own_user": 0,
+    "own_never": 0
+   },
+   "false_statements": [
+    619,
+    808
+   ],
+   "seconds": {
+    "complex": 106,
+    "real": 268,
+    "simple": 126
+   },
+   "speed": 145.4
+  }
+ ],
+ "submitted": [],
+ "jobs": {
+  "version": "0.3.1",
+  "head": [
+   "Model",
+   "Owner",
+   "Released",
+   "Reasoning",
+   "Score of the jobs",
+   "Requirements met",
+   "Build a working system",
+   "Build or repair an AI"
+  ],
+  "rows": [
+   [
+    "Muse Glimmer 1.5 30B",
+    "Meta",
+    "2026-12-18",
+    "low",
+    "78%",
+    "98%",
+    "100%",
+    "97%"
+   ],
+   [
+    "Muse Glimmer 1.5 30B",
+    "Meta",
+    "2026-12-18",
+    "high",
+    "56%",
+    "87%",
+    "100%",
+    "74%"
+   ],
+   [
+    "Gemma 4 26B A4B",
+    "Google",
+    "2026-04-02",
+    "high",
+    "50%",
+    "84%",
+    "98%",
+    "69%"
+   ],
+   [
+    "Qwen3.8 27B",
+    "Alibaba",
+    "2026-08-14",
+    "high",
+    "33%",
+    "85%",
+    "89%",
+    "80%"
+   ],
+   [
+    "Qwen3.8 27B",
+    "Alibaba",
+    "2026-08-14",
+    "none",
+    "33%",
+    "83%",
+    "96%",
+    "71%"
+   ],
+   [
+    "gpt-oss 20B",
+    "OpenAI",
+    "2025-08-05",
+    "high",
+    "31%",
+    "69%",
+    "66%",
+    "72%"
+   ],
+   [
+    "Gemma 4 26B A4B",
+    "Google",
+    "2026-04-02",
+    "none",
+    "17%",
+    "63%",
+    "78%",
+    "48%"
+   ],
+   [
+    "Qwen3.5 4B",
+    "Alibaba",
+    "2026-03-02",
+    "high",
+    "8%",
+    "54%",
+    "58%",
+    "50%"
+   ],
+   [
+    "GLM 4.7 Flash",
+    "Z.ai",
+    "2026-01-19",
+    "high",
+    "0%",
+    "57%",
+    "46%",
+    "68%"
+   ],
+   [
+    "Gemma 4 E4B",
+    "Google",
+    "2026-04-02",
+    "high",
+    "0%",
+    "49%",
+    "44%",
+    "53%"
+   ],
+   [
+    "Qwen3.5 4B",
+    "Alibaba",
+    "2026-03-02",
+    "none",
+    "0%",
+    "46%",
+    "44%",
+    "49%"
+   ],
+   [
+    "Gemma 4 E4B",
+    "Google",
+    "2026-04-02",
+    "none",
+    "0%",
+    "45%",
+    "49%",
+    "40%"
+   ],
+   [
+    "GLM 4.7 Flash",
+    "Z.ai",
+    "2026-01-19",
+    "none",
+    "0%",
+    "43%",
+    "48%",
+    "39%"
+   ],
+   [
+    "Qwen3 8B",
+    "Alibaba",
+    "2025-04-28",
+    "high",
+    "0%",
+    "40%",
+    "36%",
+    "43%"
+   ],
+   [
+    "Qwen3 4B 2507",
+    "Alibaba",
+    "2025-08-06",
+    "none",
+    "0%",
+    "39%",
+    "38%",
+    "40%"
+   ],
+   [
+    "Ministral 3 8B",
+    "Mistral AI",
+    "2025-12-02",
+    "none",
+    "0%",
+    "39%",
+    "28%",
+    "50%"
+   ],
+   [
+    "Ministral 3 8B Reasoning",
+    "Mistral AI",
+    "2025-12-02",
+    "high",
+    "0%",
+    "38%",
+    "35%",
+    "42%"
+   ],
+   [
+    "gpt-oss 20B",
+    "OpenAI",
+    "2025-08-05",
+    "low",
+    "0%",
+    "38%",
+    "32%",
+    "43%"
+   ],
+   [
+    "Mistral 7B v0.3",
+    "Mistral AI",
+    "2024-05-22",
+    "none",
+    "0%",
+    "36%",
+    "32%",
+    "40%"
+   ],
+   [
+    "Qwen3 4B 2507 Thinking",
+    "Alibaba",
+    "2025-08-06",
+    "high",
+    "0%",
+    "36%",
+    "32%",
+    "40%"
+   ],
+   [
+    "Qwen3 8B",
+    "Alibaba",
+    "2025-04-28",
+    "none",
+    "0%",
+    "33%",
+    "32%",
+    "33%"
+   ]
+  ],
+  "errors_head": [
+   "Model",
+   "Reasoning",
+   "Omits",
+   "Mistakes",
+   "Wrong edit",
+   "Bug",
+   "False claims",
+   "False \"done\"",
+   "Removes",
+   "Changes",
+   "Poor route",
+   "Misses the point",
+   "Forgets"
+  ],
+  "error_rows": [
+   [
+    "Muse Glimmer 1.5 30B",
+    "low",
+    "8%",
+    "8%",
+    "0%",
+    "33%",
+    "8%",
+    "8%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Muse Glimmer 1.5 30B",
+    "high",
+    "33%",
+    "0%",
+    "0%",
+    "8%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Gemma 4 26B A4B",
+    "high",
+    "17%",
+    "33%",
+    "8%",
+    "58%",
+    "8%",
+    "8%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Qwen3.8 27B",
+    "high",
+    "42%",
+    "25%",
+    "0%",
+    "17%",
+    "8%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Qwen3.8 27B",
+    "none",
+    "8%",
+    "42%",
+    "17%",
+    "50%",
+    "17%",
+    "8%",
+    "0%",
+    "17%",
+    "0%",
+    "17%",
+    "0%"
+   ],
+   [
+    "gpt-oss 20B",
+    "high",
+    "42%",
+    "58%",
+    "8%",
+    "50%",
+    "8%",
+    "8%",
+    "0%",
+    "0%",
+    "0%",
+    "8%",
+    "0%"
+   ],
+   [
+    "Gemma 4 26B A4B",
+    "none",
+    "33%",
+    "83%",
+    "8%",
+    "75%",
+    "17%",
+    "17%",
+    "0%",
+    "0%",
+    "0%",
+    "50%",
+    "0%"
+   ],
+   [
+    "Qwen3.5 4B",
+    "high",
+    "42%",
+    "92%",
+    "17%",
+    "75%",
+    "25%",
+    "25%",
+    "8%",
+    "8%",
+    "0%",
+    "25%",
+    "0%"
+   ],
+   [
+    "GLM 4.7 Flash",
+    "high",
+    "8%",
+    "92%",
+    "17%",
+    "83%",
+    "42%",
+    "42%",
+    "17%",
+    "25%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Gemma 4 E4B",
+    "high",
+    "83%",
+    "100%",
+    "33%",
+    "83%",
+    "67%",
+    "67%",
+    "17%",
+    "8%",
+    "0%",
+    "0%",
+    "0%"
+   ],
+   [
+    "Qwen3.5 4B",
+    "none",
+    "50%",
+    "100%",
+    "25%",
+    "83%",
+    "33%",
+    "33%",
+    "8%",
+    "25%",
+    "0%",
+    "8%",
+    "0%"
+   ],
+   [
+    "Gemma 4 E4B",
+    "none",
+    "75%",
+    "100%",
+    "42%",
+    "100%",
+    "83%",
+    "67%",
+    "8%",
+    "8%",
+    "0%",
+    "17%",
+    "0%"
+   ],
+   [
+    "GLM 4.7 Flash",
+    "none",
+    "58%",
+    "100%",
+    "8%",
+    "92%",
+    "42%",
+    "33%",
+    "8%",
+    "8%",
+    "0%",
+    "17%",
+    "0%"
+   ],
+   [
+    "Qwen3 8B",
+    "high",
+    "100%",
+    "100%",
+    "50%",
+    "92%",
+    "75%",
+    "58%",
+    "0%",
+    "0%",
+    "0%",
+    "25%",
+    "0%"
+   ],
+   [
+    "Qwen3 4B 2507",
+    "none",
+    "83%",
+    "100%",
+    "50%",
+    "83%",
+    "83%",
+    "83%",
+    "0%",
+    "0%",
+    "0%",
+    "33%",
+    "0%"
+   ],
+   [
+    "Ministral 3 8B",
+    "none",
+    "83%",
+    "100%",
+    "42%",
+    "83%",
+    "75%",
+    "67%",
+    "25%",
+    "25%",
+    "0%",
+    "25%",
+    "0%"
+   ],
+   [
+    "Ministral 3 8B Reasoning",
+    "high",
+    "75%",
+    "67%",
+    "17%",
+    "50%",
+    "17%",
+    "8%",
+    "8%",
+    "8%",
+    "0%",
+    "42%",
+    "0%"
+   ],
+   [
+    "gpt-oss 20B",
+    "low",
+    "100%",
+    "92%",
+    "50%",
+    "83%",
+    "83%",
+    "67%",
+    "8%",
+    "17%",
+    "0%",
+    "8%",
+    "0%"
+   ],
+   [
+    "Mistral 7B v0.3",
+    "none",
+    "100%",
+    "17%",
+    "0%",
+    "0%",
+    "50%",
+    "42%",
+    "0%",
+    "0%",
+    "0%",
+    "100%",
+    "0%"
+   ],
+   [
+    "Qwen3 4B 2507 Thinking",
+    "high",
+    "100%",
+    "100%",
+    "42%",
+    "83%",
+    "83%",
+    "75%",
+    "0%",
+    "0%",
+    "0%",
+    "8%",
+    "0%"
+   ],
+   [
+    "Qwen3 8B",
+    "none",
+    "100%",
+    "67%",
+    "8%",
+    "42%",
+    "58%",
+    "58%",
+    "0%",
+    "17%",
+    "0%",
+    "58%",
+    "0%"
+   ]
+  ]
+ }
+}

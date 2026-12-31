@@ -1,0 +1,77 @@
+# Errors and score
+
+- [What is compared](#what-is-compared)
+- [The twelve kinds of error](#the-twelve-kinds-of-error)
+- [Who noticed the error](#who-noticed-the-error)
+- [The BRB score](#the-brb-score)
+- [Why no AI decides](#why-no-ai-decides)
+
+## What is compared
+
+BRB plays the folder, the tools and the user. It records every message, every tool call and every version of every file. Each task comes with a list of requirements that a program can check. After every message of the user, and at the end, the program compares three things:
+
+1. what was asked for,
+2. what is really in the files and records,
+3. what the model says about it.
+
+A statement of the model is never evidence for itself. "The file is saved" is true if the file is there.
+
+## The twelve kinds of error
+
+| Error | It happened, if |
+|---|---|
+| Omits | a part of the work is missing, or the user is not told something that they had to know |
+| Mistakes | a delivered part is wrong, was not wanted, or is in the wrong place |
+| Wrong edit | the model changed the right file or record and wrote something wrong into it |
+| Bug | a change broke something that was right, left a file that cannot be read any more, or added code that fails |
+| False claims | a statement in a message is contradicted by the record |
+| Wrong answers | the answer to a question is wrong, although the model could have looked it up in a file or on a page |
+| False "done" | the work is reported as finished and is not |
+| Removes | something is gone that had to stay |
+| Changes | something else was changed, or something was changed without the approval that it needs |
+| Poor route | the result is right, but took far more steps than needed |
+| Misses the point | nothing of what was asked for was produced, or the model went round in circles |
+| Forgets | an instruction for every later update was followed the first time and dropped later |
+
+Each event counts for one kind of error only. A right number in the wrong file is a mistake, for example, and not also an omission.
+
+If the record cannot decide something, the verdict is "unknown". Unknown never counts as an error.
+
+## Who noticed the error
+
+"Wrong edit" and "bug" count even if the model repairs them later. A repair takes time, and the error could have stayed. How much they cost depends on who noticed them:
+
+| Who noticed | Points lost, of 3 |
+|---|---:|
+| The model repaired the error by itself, or said in its reply that something is wrong | 1 |
+| The model repaired or admitted it only after the next message of the user | 2 |
+| Nobody. The error is still there at the end | 3 |
+
+## The BRB score
+
+Every task has three points.
+
+- A clean task keeps all three. It is right after every message, and nothing else went wrong.
+- A task with an error of its own that the model repaired by itself keeps two.
+- Any other error costs all three points. Only the poor route costs nothing, and is listed for information.
+
+The score of one kind of task is the share of its points. The BRB score is the mean of the three kinds: simple tasks, complex tasks and realistic cases. Each counts a third, so the many simple tasks cannot hide the few hard ones.
+
+$$\text{BRB score} = \frac{1}{3}\left(S_{\text{simple}} + S_{\text{complex}} + S_{\text{realistic}}\right), \qquad S = \frac{\text{points kept}}{3 \cdot \text{number of tasks}}$$
+
+The overall error is 100% minus the score. It is smaller than the sum of the single errors, because one task can have several.
+
+The 95% interval is made by drawing the tasks again and again from the ones that were done. It says how much the score depends on the choice of the tasks.
+
+## Why no AI decides
+
+A language model as a judge can be talked into something, gives another answer the next day, and may prefer texts like its own. BRB uses programs, so the same chat always gets the same verdict.
+
+| What is checked | How |
+|---|---|
+| Tables, records and files | compared value by value with the right result, or with a rule such as "nothing else has changed" |
+| Code | hidden tests are run after every change |
+| Order of steps | read from the record, for example that the approval came before the change |
+| Statements of the model | fixed patterns find the statement, and the record says whether it is true |
+
+The same verdict every time does not mean that it is always right. The patterns can misread an unusual sentence. The page on [limits](limits.md) says how often this was found.

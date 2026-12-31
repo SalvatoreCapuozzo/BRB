@@ -1,0 +1,12 @@
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme.light]
+primaryColor = "#1f5f6b"
+
+[theme.dark]
+primaryColor = "#7cc4cf"

@@ -1,0 +1,768 @@
+{
+  "pinned_at": "2026-12-27T14:12:43.316Z",
+  "facts_read_at": "2026-12-28T16:12:43.353Z",
+  "runtime": {
+    "name": "llama.cpp",
+    "stable_release": "v1.2.0",
+    "build": "b13368",
+    "published_at": "2026-12-16T10:53:23Z",
+    "license": "MIT",
+    "platforms": {
+      "windows-x64-cuda": [
+        {
+          "file": "llama-b13368-bin-win-cuda-12.4-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cuda-12.4-x64.zip",
+          "size": 389543210,
+          "sha256": "3295675782a69300436556f588fc56c3bd09200c6c9a259aca1114c0bcd56654"
+        },
+        {
+          "file": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-bin-win-cuda-12.4-x64.zip",
+          "size": 391443627,
+          "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+        }
+      ],
+      "windows-x64-vulkan": [
+        {
+          "file": "llama-b13368-bin-win-vulkan-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+          "size": 30696248,
+          "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07"
+        }
+      ],
+      "windows-x64-cpu": [
+        {
+          "file": "llama-b13368-bin-win-cpu-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cpu-x64.zip",
+          "size": 27446602,
+          "sha256": "6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f"
+        }
+      ],
+      "linux-x64-cuda": [
+        {
+          "file": "llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "size": 242645820,
+          "sha256": "ded84158a9ea5af84349398dee449a17ab266584a2aa77ddfd1cf8dd7729cf82"
+        },
+        {
+          "file": "cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-b13368-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "size": 594379620,
+          "sha256": "c9bd3c9415eecbd5295e160845264d153e6715977be83b3469130d2900f5bc22"
+        }
+      ],
+      "linux-x64-vulkan": [
+        {
+          "file": "llama-b13368-bin-ubuntu-vulkan-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-vulkan-x64.tar.gz",
+          "size": 29003767,
+          "sha256": "cf3808175fe69d93f2b5283a9585638603cb61a7b4e6bb7e03fc2f8994ebddd5"
+        }
+      ],
+      "linux-x64-cpu": [
+        {
+          "file": "llama-b13368-bin-ubuntu-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+          "size": 24501903,
+          "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+        }
+      ],
+      "linux-arm64-cpu": [
+        {
+          "file": "llama-b13368-bin-ubuntu-arm64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-arm64.tar.gz",
+          "size": 19904357,
+          "sha256": "d8d87879ea308f4f3e6bfcd2ed2b913e39da20d1da890958607be6aa51494580"
+        }
+      ],
+      "macos-arm64-metal": [
+        {
+          "file": "llama-b13368-bin-macos-arm64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-macos-arm64.tar.gz",
+          "size": 17629551,
+          "sha256": "615d610946ca893197d29d6fe4fced29db4a65aafc06c6883617902cdf8b066c"
+        }
+      ]
+    }
+  },
+  "models": [
+    {
+      "id": "qwen3-8b",
+      "family": "Qwen",
+      "role": "core",
+      "repo": "Qwen/Qwen3-8B-GGUF",
+      "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "size": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3-8B",
+      "base_revision_when_pinned": "b968826d9c46dd6066d109eabc6255188de91218",
+      "name": "Qwen3 8B",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2025-04-28",
+        "published": "2025-04-27",
+        "parameters": 8.19,
+        "active": null,
+        "kind": "dense",
+        "context": 40960,
+        "architecture": "qwen3"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 147456
+    },
+    {
+      "id": "mistral-7b-v0.3",
+      "family": "Mistral",
+      "role": "core",
+      "repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+      "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+      "file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+      "size": 4372812000,
+      "sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "base_revision_when_pinned": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "chat_template": {
+        "file": "templates/mistral-7b-v0.3.jinja",
+        "sha256": "c2394e3af8b302c124d420626b94d7c336b47926be3a47c2256a8fa0d1411eb6"
+      },
+      "name": "Mistral 7B v0.3",
+      "facts": {
+        "maker": "Mistral AI",
+        "released": "2024-05-22",
+        "published": "2024-05-22",
+        "parameters": 7.25,
+        "active": null,
+        "kind": "dense",
+        "context": 32768,
+        "architecture": "llama"
+      },
+      "reasoning": {},
+      "bytes_per_token": 131072
+    },
+    {
+      "id": "gemma-4-e4b",
+      "family": "Gemma",
+      "role": "core",
+      "repo": "unsloth/gemma-4-E4B-it-GGUF",
+      "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+      "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "size": 4977171584,
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "google/gemma-4-E4B-it",
+      "base_revision_when_pinned": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "name": "Gemma 4 E4B",
+      "facts": {
+        "maker": "Google",
+        "released": "2026-04-02",
+        "published": "2026-03-02",
+        "parameters": 7.52,
+        "active": null,
+        "kind": "dense",
+        "context": 131072,
+        "architecture": "gemma4"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 49152
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "family": "Gemma",
+      "role": "core",
+      "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "size": 16947541728,
+      "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "google/gemma-4-26B-A4B-it",
+      "base_revision_when_pinned": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "name": "Gemma 4 26B A4B",
+      "facts": {
+        "maker": "Google",
+        "released": "2026-04-02",
+        "published": "2026-03-11",
+        "parameters": 25.23,
+        "active": 3.8,
+        "kind": "mixture of experts",
+        "context": 262144,
+        "architecture": "gemma4"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 32000
+    },
+    {
+      "id": "muse-glimmer-1.5-30b",
+      "family": "Muse",
+      "role": "core",
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "size": 15686273440,
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+      "base_revision_when_pinned": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+      "name": "Muse Glimmer 1.5 30B",
+      "facts": {
+        "maker": "Meta",
+        "released": "2026-12-18",
+        "published": "2026-12-10",
+        "parameters": 27.85,
+        "active": null,
+        "kind": "dense",
+        "context": 1048576,
+        "architecture": "muse-glimmer"
+      },
+      "reasoning": {
+        "low": {
+          "reasoning_effort": "low"
+        },
+        "high": {
+          "reasoning_effort": "high"
+        }
+      },
+      "bytes_per_token": 14000
+    },
+    {
+      "id": "qwen3-4b-2507",
+      "family": "Qwen",
+      "role": "on-device",
+      "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+      "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "size": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_revision_when_pinned": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "name": "Qwen3 4B 2507",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2025-08-06",
+        "published": "2025-08-05",
+        "parameters": 4.02,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "qwen3"
+      },
+      "reasoning": {},
+      "bytes_per_token": 147456
+    },
+    {
+      "id": "ministral-3-8b",
+      "family": "Mistral",
+      "role": "competitor",
+      "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+      "revision": "0102285ad796bd99af90f58de616092e5630e970",
+      "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+      "size": 5198911904,
+      "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "mistralai/Ministral-3-8B-Instruct-2512",
+      "base_revision_when_pinned": "d2ff65a33fc5f72d77a65a2bc366feefd44ca320",
+      "name": "Ministral 3 8B",
+      "facts": {
+        "maker": "Mistral AI",
+        "released": "2025-12-02",
+        "published": "2025-10-31",
+        "parameters": 8.49,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "mistral3"
+      },
+      "reasoning": {},
+      "bytes_per_token": 139264
+    },
+    {
+      "id": "gpt-oss-20b",
+      "family": "gpt-oss",
+      "role": "competitor",
+      "repo": "ggml-org/gpt-oss-20b-GGUF",
+      "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+      "file": "gpt-oss-20b-MXFP4.gguf",
+      "size": 12109566624,
+      "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "openai/gpt-oss-20b",
+      "base_revision_when_pinned": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "name": "gpt-oss 20B",
+      "facts": {
+        "maker": "OpenAI",
+        "released": "2025-08-05",
+        "published": "2025-08-04",
+        "parameters": 20.91,
+        "active": 3.6,
+        "kind": "mixture of experts",
+        "context": 131072,
+        "architecture": "gpt-oss"
+      },
+      "reasoning": {
+        "low": {
+          "reasoning_effort": "low"
+        },
+        "high": {
+          "reasoning_effort": "high"
+        }
+      },
+      "bytes_per_token": 24576
+    },
+    {
+      "id": "qwen3.8-27b",
+      "family": "Qwen",
+      "role": "competitor",
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+      "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+      "size": 16564259744,
+      "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3.8-27B",
+      "base_revision_when_pinned": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "name": "Qwen3.8 27B",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2026-08-14",
+        "published": "2026-08-05",
+        "parameters": 27.32,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "qwen35"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 65536
+    },
+    {
+      "id": "glm-4.7-flash",
+      "family": "GLM",
+      "role": "competitor",
+      "repo": "unsloth/GLM-4.7-Flash-GGUF",
+      "revision": "0d32489ecb9db6d2a4fc93bd27ef01519f95474d",
+      "file": "GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+      "size": 17520169312,
+      "sha256": "b0d4fbc1211f891b4cfbf2a497160bfe06a49412420068904d426b7a13f4ba7f",
+      "license": "mit",
+      "gated": false,
+      "base_model": "zai-org/GLM-4.7-Flash",
+      "base_revision_when_pinned": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "name": "GLM 4.7 Flash",
+      "facts": {
+        "maker": "Z.ai",
+        "released": "2026-01-19",
+        "published": "2026-01-19",
+        "parameters": 29.94,
+        "active": 3,
+        "kind": "mixture of experts",
+        "context": 202752,
+        "architecture": "deepseek2"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 54144
+    },
+    {
+      "id": "qwen3-4b-2507-thinking",
+      "name": "Qwen3 4B 2507 Thinking",
+      "family": "Qwen",
+      "role": "competitor",
+      "repo": "unsloth/Qwen3-4B-Thinking-2507-GGUF",
+      "revision": "f40adb104d4d44aee52f398b60597c5866a973a3",
+      "file": "Qwen3-4B-Thinking-2507-Q4_K_M.gguf",
+      "size": 2497281152,
+      "sha256": "ddd52e18200baab281c5c46f70d544ce4d4fe4846eab1608f2fff48a64554212",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3-4B-Thinking-2507",
+      "base_revision_when_pinned": "768f209d9ea81521153ed38c47d515654e938aea",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2025-08-06",
+        "published": "2025-08-05",
+        "parameters": 4.02,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "qwen3"
+      },
+      "reasoning": {
+        "always": {}
+      },
+      "plain_calls": true,
+      "bytes_per_token": 147456
+    },
+    {
+      "id": "ministral-3-8b-reasoning",
+      "name": "Ministral 3 8B Reasoning",
+      "family": "Mistral",
+      "role": "competitor",
+      "repo": "mistralai/Ministral-3-8B-Reasoning-2512-GGUF",
+      "revision": "4413bc9b7b091ddad28101650d1395f5e045a328",
+      "file": "Ministral-3-8B-Reasoning-2512-Q4_K_M.gguf",
+      "size": 5198910368,
+      "sha256": "894aa3645ef8708a81dbe201c26105ce37c4c741252c89c5a78f81b49ac438c6",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "mistralai/Ministral-3-8B-Reasoning-2512",
+      "base_revision_when_pinned": "f92c85ca4ef2ea45cb3f5ac7445ff8243a997460",
+      "facts": {
+        "maker": "Mistral AI",
+        "released": "2025-12-02",
+        "published": "2025-10-31",
+        "parameters": 8.49,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "mistral3"
+      },
+      "reasoning": {
+        "always": {}
+      },
+      "chat_template": {
+        "file": "templates/ministral-3-8b-reasoning.jinja",
+        "sha256": "01c8687ac33388feba4d5340cc9a3ea51650bf09610ab07254671eb0dfa703ab"
+      },
+      "bytes_per_token": 139264
+    },
+    {
+      "id": "gemma-4-e2b",
+      "name": "Gemma 4 E2B",
+      "family": "Gemma",
+      "role": "suggested",
+      "repo": "unsloth/gemma-4-E2B-it-GGUF",
+      "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+      "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "size": 3106738272,
+      "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "google/gemma-4-E2B-it",
+      "base_revision_when_pinned": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "facts": {
+        "maker": "Google",
+        "released": "2026-04-02",
+        "published": "2026-03-02",
+        "parameters": 4.65,
+        "active": null,
+        "kind": "dense",
+        "context": 131072,
+        "architecture": "gemma4"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5 4B",
+      "family": "Qwen",
+      "role": "suggested",
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "size": 2740937888,
+      "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision_when_pinned": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2026-03-02",
+        "published": "2026-02-27",
+        "parameters": 4.21,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "qwen35"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      },
+      "bytes_per_token": 32768
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5 9B",
+      "family": "Qwen",
+      "role": "suggested",
+      "repo": "unsloth/Qwen3.5-9B-GGUF",
+      "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "size": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision_when_pinned": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "facts": {
+        "maker": "Alibaba",
+        "released": "2026-03-02",
+        "published": "2026-02-27",
+        "parameters": 8.95,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "qwen35"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "gemma-4-12b",
+      "name": "Gemma 4 12B",
+      "family": "Gemma",
+      "role": "suggested",
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "revision": "fc034cfff751157913579611efad8462ac1be606",
+      "file": "gemma-4-12b-it-Q4_K_M.gguf",
+      "size": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "google/gemma-4-12B-it",
+      "base_revision_when_pinned": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "facts": {
+        "maker": "Google",
+        "released": null,
+        "published": "2026-05-23",
+        "parameters": 11.91,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "gemma4"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "family": "Inkling",
+      "role": "suggested",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+      "size": 16610544608,
+      "sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "base_revision_when_pinned": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "facts": {
+        "maker": "Thinking Machines",
+        "released": null,
+        "published": "2026-11-17",
+        "parameters": 26.07,
+        "active": null,
+        "kind": "dense",
+        "context": 1048576,
+        "architecture": "inkling2_loop"
+      },
+      "reasoning": {
+        "low": {
+          "reasoning_effort": "low"
+        },
+        "high": {
+          "reasoning_effort": "high"
+        }
+      }
+    },
+    {
+      "id": "gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "family": "Gemma",
+      "role": "suggested",
+      "repo": "unsloth/gemma-4-31B-it-GGUF",
+      "revision": "c1ac76e99d5513b141e8adde7288b85c3f9c32ec",
+      "file": "gemma-4-31B-it-Q4_K_M.gguf",
+      "size": 18323733440,
+      "sha256": "38bd64c852c4b460434cc7162fa9bdcf242faf86502581a754cb72956bb17f84",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "google/gemma-4-31B-it",
+      "base_revision_when_pinned": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "facts": {
+        "maker": "Google",
+        "released": "2026-04-02",
+        "published": "2026-03-11",
+        "parameters": 30.7,
+        "active": null,
+        "kind": "dense",
+        "context": 262144,
+        "architecture": "gemma4"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6 35B A3B",
+      "family": "Qwen",
+      "role": "suggested",
+      "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+      "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+      "size": 22134528992,
+      "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3.6-35B-A3B",
+      "base_revision_when_pinned": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+      "facts": {
+        "maker": "Alibaba",
+        "released": null,
+        "published": "2026-04-15",
+        "parameters": 34.66,
+        "active": 3,
+        "kind": "mixture of experts",
+        "context": 262144,
+        "architecture": "qwen35moe"
+      },
+      "reasoning": {
+        "off": {
+          "enable_thinking": false
+        },
+        "on": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "qwen3-coder-next",
+      "name": "Qwen3 Coder Next 80B A3B",
+      "family": "Qwen",
+      "role": "suggested",
+      "repo": "unsloth/Qwen3-Coder-Next-GGUF",
+      "revision": "ce09c67b53bc8739eef83fe67b2f5d293c270632",
+      "file": "Qwen3-Coder-Next-Q4_K_M.gguf",
+      "size": 48528320544,
+      "sha256": "9e6032d2f3b50a60f17ce8bf5a1d85c71af9b53b89c7978020ae7c660f29b090",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "Qwen/Qwen3-Coder-Next",
+      "base_revision_when_pinned": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+      "facts": {
+        "maker": "Alibaba",
+        "released": null,
+        "published": "2026-01-30",
+        "parameters": 79.67,
+        "active": 3,
+        "kind": "mixture of experts",
+        "context": 262144,
+        "architecture": "qwen3next"
+      },
+      "reasoning": {}
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss 120B",
+      "family": "gpt-oss",
+      "role": "suggested",
+      "repo": "ggml-org/gpt-oss-120b-GGUF",
+      "revision": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+      "file": "gpt-oss-120b-MXFP4.gguf",
+      "size": 63387346208,
+      "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d",
+      "license": "apache-2.0",
+      "gated": false,
+      "base_model": "openai/gpt-oss-120b",
+      "base_revision_when_pinned": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "facts": {
+        "maker": "OpenAI",
+        "released": "2025-08-05",
+        "published": "2025-08-04",
+        "parameters": 116.83,
+        "active": 5.1,
+        "kind": "mixture of experts",
+        "context": 131072,
+        "architecture": "gpt-oss"
+      },
+      "reasoning": {
+        "low": {
+          "reasoning_effort": "low"
+        },
+        "high": {
+          "reasoning_effort": "high"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# what the program makes on a computer: tests, models, logs
+brb_data/
+*.gguf
+*.part
+brb.local.json
+
+# keys never belong in a repository
+.streamlit/secrets.toml
+.env
+*.pem
+
+# files of editors and systems
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

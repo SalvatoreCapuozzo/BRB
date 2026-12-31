@@ -68,6 +68,12 @@
    "rules_sha256": "f36640b44caa45015f9daeca7b22994b0c8cd2c80ac4d241be61a6a5038d3a2c",
    "running_sha256": "64141b2f8fc761e0db275e1eca3761fd36fb303c98f0bbf60dd0d0de52e2ffcd",
    "tasks_sha256": "8263992367a4a9c9ae0a392f3faf557d5c4aa3c28cd5eac0243489ab15bc71d5"
+  },
+  "0.4.0": {
+   "frozen_at": "2026-12-31T18:53:26.740Z",
+   "rules_sha256": "f36640b44caa45015f9daeca7b22994b0c8cd2c80ac4d241be61a6a5038d3a2c",
+   "running_sha256": "64141b2f8fc761e0db275e1eca3761fd36fb303c98f0bbf60dd0d0de52e2ffcd",
+   "tasks_sha256": "31b15cbda6fee65cf0abf578770942fad28b2b8782dc4aee4e13adf51016a306"
   }
  }
 }

@@ -86,7 +86,7 @@ def check_cmd(_a) -> int:
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="brb", description="BRB interface: test a local language model with the online Behavioral Reliability Benchmark")
+    p = argparse.ArgumentParser(prog="python -m brb_interface", description="BRB interface: test a local language model with the online Behavioral Reliability Benchmark")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="command")
 

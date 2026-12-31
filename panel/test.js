@@ -1,576 +1,328 @@
-// "Test your model": one button does everything.
+// "Test your model": three steps, and then the test.
 //
-// BRB runs on Streamlit. This page asks it for the next question, gives the question to the model on this computer and
-// sends the answer back. It never holds a rule, a right answer or the name of a task.
+//   1. Connect the computer with the model: one line in its terminal starts a short script (folder connect).
+//   2. Choose the program, the model, the reasoning and the tasks.
+//   3. See how long it takes, and start.
+//
+// BRB runs on Streamlit and gets the answers of the model from the script. This page only shows what BRB knows and sends
+// what the user chooses. It holds no rule, no right answer and no name of a task, and it may be closed during a test.
 
-const PROGRAMS = [
-  { kind: "ollama", title: "Ollama", url: "http://127.0.0.1:11434", look: "/api/version" },
-  { kind: "openai", title: "LM Studio", url: "http://127.0.0.1:1234", look: "/v1/models" },
-  { kind: "openai", title: "Jan", url: "http://127.0.0.1:1337", look: "/v1/models" },
-  { kind: "openai", title: "llama.cpp", url: "http://127.0.0.1:8080", look: "/v1/models" },
-  { kind: "openai", title: "vLLM", url: "http://127.0.0.1:8000", look: "/v1/models" },
-];
-const ROOMS = [32768, 16384, 8192]; // tokens of context, the first that fits on the graphics card
-const MORE_ROOM = 49152; // for a model that reasons
-const KEPT = "brb-test", LAST = "brb-last";
-const sleep = (ms, signal) => new Promise((go, no) => { const t = setTimeout(go, ms); signal?.addEventListener("abort", () => { clearTimeout(t); no(new Stop()); }, { once: true }); });
-class Stop extends Error {}
+const KEPT = "brb-computer", LAST = "brb-last";
+const LEVELS = { none: "off", low: "low", medium: "medium", high: "high", xhigh: "very high", default: "as set in the program" };
+const STEPS = { install: "Set up the program", get: "Download the model", load: "Load the model and measure its speed", play: "Do the tasks", score: "Make the score and the report" };
+const AGENTS = { "claude-code": "Anthropic", codex: "OpenAI", antigravity: "Google" };
+const TERMINAL = {
+  mac: ["macOS", "Open the app Terminal. Press Command and Space, type Terminal, and press Enter."],
+  linux: ["Linux", "Open a terminal on this computer, or on the server that has the models."],
+  windows: ["Windows", "Open PowerShell. Press the Windows key, type PowerShell, and press Enter."],
+};
+const sleep = (ms) => new Promise((go) => setTimeout(go, ms));
 class Problem extends Error {} // its text is for the user
 
 const memory = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  set(k, v) { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch { /* private window: the test only cannot be continued later */ } },
+  set(k, v) { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch { /* private window: it is only forgotten when the page is closed */ } },
 };
 
-// --- the way to BRB ------------------------------------------------------------------------------------------------------
-
-async function brb(body, signal, patient = true) {
+async function brb(body, patient = false) {
   for (let n = 0; ; n++) {
+    let got = null;
     try {
-      const r = await fetch("api/brb", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
-      const got = await r.json();
-      if (got.ok) { T.line = ""; return got; }
-      if (!got.again) throw new Problem(got.error);
-      if (!patient) throw new Problem(got.error);
-      T.line = got.error;
-      await sleep(1000 * Math.min(got.again, 30), signal);
-    } catch (e) {
-      if (signal?.aborted) throw new Stop();
-      if (e instanceof Problem || e instanceof Stop) throw e;
-      if (!patient) throw new Problem("BRB does not answer at the moment. Please load this page again.");
-      if (n > 1) T.line = "The connection to BRB is interrupted. The test goes on as soon as it is back.";
-      T.draw();
-      await sleep(Math.min(20000, 1000 * 2 ** Math.min(n, 5)), signal);
-    }
+      got = await (await fetch("api/brb", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) })).json();
+    } catch { /* no connection */ }
+    if (got?.ok) { T.away = ""; return got; }
+    if (got && (!got.again || !patient)) throw new Problem(got.error);
+    if (!got && !patient) throw new Problem("BRB does not answer at the moment. Please try again.");
+    if (n > 1 || got) { T.away = got ? got.error : "This page has lost the connection to BRB and tries again. A running test goes on."; T.draw(); }
+    await sleep(got ? 1000 * Math.min(got.again, 30) : Math.min(20000, 1000 * 2 ** Math.min(n, 5)));
   }
 }
 
-// --- the programs on this computer ------------------------------------------------------------------------------------------
-
-async function permission() {
-  for (const name of ["loopback-network", "local-network-access"]) {
-    try { return (await navigator.permissions.query({ name })).state; } catch { /* this browser has no such permission */ }
-  }
-  return "unknown";
+function system() {
+  const text = `${navigator.userAgentData?.platform || ""} ${navigator.userAgent}`;
+  return /Windows/i.test(text) ? "windows" : /Mac/i.test(text) ? "mac" : "linux";
 }
 
-async function get(url, path, body, ms = 8000) {
-  const r = await fetch(url + path, { signal: AbortSignal.timeout(ms), ...(body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}) });
-  if (!r.ok) throw new Problem(await why(r));
-  return r.json();
-}
-
-async function why(r) {
-  const text = await r.text().catch(() => "");
-  try { const e = JSON.parse(text).error; return (typeof e === "string" ? e : e?.message) || text; } catch { return text || `error ${r.status}`; }
-}
-
-// "found", "closed" (it runs, but does not answer this page) or "absent"
-async function look(p) {
-  try {
-    const got = await get(p.url, p.look, null, 5000);
-    return { ...p, state: "found", version: got.version || "" };
-  } catch { /* it is not there, or it does not allow this page */ }
-  try {
-    await fetch(p.url + p.look, { mode: "no-cors", signal: AbortSignal.timeout(5000) });
-    return { ...p, state: "closed" };
-  } catch { return { ...p, state: "absent" }; }
-}
-
-async function models(p) {
-  if (p.kind === "ollama") {
-    const { models: all = [] } = await get(p.url, "/api/tags");
-    const made = await Promise.all(all.map(async (m) => {
-      if (m.remote_host || m.remote_model || /[:-]cloud$/.test(m.name)) return null; // it runs somewhere else
-      const show = await get(p.url, "/api/show", { model: m.name }).catch(() => null);
-      return show && of_ollama(p, m, show);
-    }));
-    return made.filter(Boolean);
-  }
-  const list = (await get(p.url, "/v1/models")).data || [];
-  const more = p.title === "LM Studio" ? ((await get(p.url, "/api/v0/models").catch(() => ({}))).data || []) : [];
-  return list.filter((m) => !/embed/i.test(m.id)).map((m) => {
-    const x = more.find((y) => y.id === m.id) || {};
-    return { program: p, name: m.id, digest: "", tools: true, values: null, most: x.loaded_context_length || x.max_context_length || m.meta?.n_ctx || m.max_model_len || null, sure: Boolean(m.meta?.n_ctx || m.max_model_len), // llama.cpp and vLLM say their limit and refuse a longer chat
-       more: { Precision: x.quantization, Architecture: x.arch, "Context of the model": x.max_context_length } };
-  });
-}
-
-function of_ollama(p, m, show) {
-  const info = show.model_info || {}, most = Object.entries(info).find(([k]) => k.endsWith(".context_length"))?.[1] || null;
-  const values = show.thinking?.values || (show.capabilities?.includes("thinking") ? [false, true] : null);
-  return {
-    program: p, name: m.name, size: m.size, digest: m.digest, tools: show.capabilities?.includes("tools"), values: values?.some(Boolean) ? values : null, most,
-    parameters: info["general.parameter_count"] ? info["general.parameter_count"] / 1e9 : null,
-    more: { Precision: show.details?.quantization_level, Architecture: show.details?.family, "Context of the model": most, License: info["general.license"], "File changed": (m.modified_at || "").slice(0, 10) },
-  };
-}
-
-// What the user can choose: [["none", "none"], ["high", "high"]]
-function ways(values) {
-  if (!values) return ["none"];
-  const names = values.filter((v) => typeof v === "string" && ["low", "medium", "high"].includes(v));
-  return [...(values.includes(false) ? ["none"] : []), ...(names.length ? names : values.includes(true) ? ["high"] : [])];
-}
-
-const setting = (values, way) => (!values ? null : way === "none" ? false : values.includes(way) ? way : true);
-
-// --- one answer of the model ---------------------------------------------------------------------------------------------------
-
-async function* lines(r) {
-  const reader = r.body.getReader(), decoder = new TextDecoder();
-  let rest = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    rest += decoder.decode(value || new Uint8Array(), { stream: !done });
-    const parts = rest.split("\n");
-    rest = done ? "" : parts.pop();
-    for (const x of parts) if (x.trim()) yield x.trim();
-    if (done) return;
-  }
-}
-
-// The answer comes in small pieces, so that no connection waits in silence for a long time.
-async function complete(p, path, body, signal, alive) {
-  const r = await fetch(p.url + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
-  if (!r.ok) return { error: { status: r.status, text: await why(r) } };
-  return path === "/api/chat" ? ollama(r, alive) : common(r, alive);
-}
-
-async function ollama(r, alive) {
-  const out = { message: { content: "", thinking: "", tool_calls: [] } };
-  for await (const x of lines(r)) {
-    const c = JSON.parse(x), m = c.message || {};
-    if (c.error) return { error: { status: 500, text: String(c.error) } };
-    out.message.content += m.content || "";
-    out.message.thinking += m.thinking || "";
-    out.message.tool_calls.push(...(m.tool_calls || []));
-    if (c.done) Object.assign(out, { done_reason: c.done_reason, prompt_eval_count: c.prompt_eval_count, eval_count: c.eval_count, finished: true });
-    alive();
-  }
-  if (!out.finished) throw new TypeError("the answer ended too early");
-  return out;
-}
-
-async function common(r, alive) {
-  const said = { content: "", reasoning_content: "", tool_calls: [] };
-  let finish = null, usage = {};
-  for await (const x of lines(r)) {
-    if (!x.startsWith("data:")) continue;
-    const text = x.slice(5).trim();
-    if (text === "[DONE]") break;
-    const c = JSON.parse(text), choice = c.choices?.[0], d = choice?.delta || {};
-    if (c.error) return { error: { status: 500, text: c.error.message || String(c.error) } };
-    said.content += d.content || "";
-    said.reasoning_content += d.reasoning_content || d.reasoning || "";
-    for (const t of d.tool_calls || []) {
-      const call = (said.tool_calls[t.index ?? 0] ??= { function: { name: "", arguments: "" } });
-      call.function.name += t.function?.name || "";
-      call.function.arguments += t.function?.arguments || "";
-    }
-    finish = choice?.finish_reason || finish;
-    usage = c.usage || usage;
-    alive();
-  }
-  return { choices: [{ message: { ...said, tool_calls: said.tool_calls.filter(Boolean) }, finish_reason: finish || "stop" }], usage: { prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null } };
-}
-
-// --- the test --------------------------------------------------------------------------------------------------------------------
-
-const STEPS = { find: "Find the program that runs the model", get: "Download the model", load: "Load the model and measure its speed", play: "Do the tasks", score: "Make the score and the report" };
+const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const clock = (s) => (s < 90 ? `${Math.round(s)} seconds` : s < 5400 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1)} hours`);
+const capital = (t) => t.slice(0, 1).toUpperCase() + t.slice(1);
 
 function make() {
   return {
-    roots: new Set(), data: null, phase: "start", programs: [], models: [], looked: false, looking: false, may: "unknown", step: "", line: "", wrong: "", help: "", bar: null, said: [],
-    chosen: "", way: "", size: "full", other: "", state: null, facts: null, stop: null, result: null, elsewhere: false, asked: "",
+    roots: new Set(), data: null, now: null, away: "", wrong: "", os: system(), busy: "", result: null, asked: "", copied: 0, line: false,
+    program: "", model: "", other: "", way: "", size: "full", kept: memory.get(KEPT) || {}, last: memory.get(LAST),
 
     mount(root, data) {
       this.data = data;
       this.roots.add(root);
-      if (!this.kept && (this.kept = memory.get(KEPT) || {}).test) Object.assign(this, { phase: this.phase === "start" ? "kept" : this.phase });
-      this.last ??= memory.get(LAST);
-      // The question of the browser, whether this page may reach other programs, should come when somebody is looking.
-      const see = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { see.disconnect(); this.search(); } });
+      // Only somebody who looks at this part gets a place for a computer.
+      const see = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { see.disconnect(); this.live(); } });
       see.observe(root.querySelector(".brb"));
-      this.draw(true);
+      this.draw();
       return () => { see.disconnect(); this.roots.delete(root); };
     },
 
-    async search(quiet = false) {
-      if (this.looking) return;
-      this.looking = true;
-      if (!quiet) this.draw();
-      this.may = await permission();
-      this.programs = await Promise.all(PROGRAMS.map(look));
-      this.may = await permission();
-      const found = this.programs.filter((p) => p.state === "found");
-      this.models = (await Promise.all(found.map((p) => models(p).catch(() => [])))).flat();
-      Object.assign(this, { looking: false, looked: true });
-      if (!this.chosen || !this.options().some((o) => o.id === this.chosen)) this.chosen = (this.options().find((o) => !o.off) || {}).id || "";
-      if (this.phase === "start" || this.phase === "kept") this.draw(true);
-    },
-
-    // {id, title, note, values, model?, tag?}: models that are here, and models that BRB can download
-    options() {
-      const known = this.data.models, id = (m) => `${m.program.url} ${m.name}`;
-      const here = this.models.map((m) => ({ id: id(m), group: `On this computer, in ${m.program.title}`, title: m.program.kind === "ollama" ? known[full(m.name)]?.name || m.name : m.name, note: [known[full(m.name)] ? m.name : "", m.size ? gb(m.size) : ""].filter(Boolean).join(", "), values: m.values, model: m, off: m.tools ? "" : "it cannot use tools" }));
-      const have = new Set(this.models.filter((m) => m.program.kind === "ollama").map((m) => full(m.name)));
-      const offers = Object.entries(known).filter(([tag, k]) => k.offer && !have.has(tag)).map(([tag, k]) => ({ id: tag, group: "BRB downloads it first, with Ollama", title: k.name, note: `${k.gb.toFixed(k.gb < 10 ? 1 : 0)} GB`, values: k.values, tag }));
-      return [...here, ...offers, { id: "other", group: "Another model", title: "Another model from Ollama or Hugging Face", note: "", values: [false, true], tag: "" }];
-    },
-
-    // --- everything after the button ---
-
-    async run(kept = null) {
-      if (this.stop) return;
-      const stop = (this.stop = new AbortController()), signal = stop.signal;
-      Object.assign(this, { phase: "works", step: "find", wrong: "", help: "", bar: null, line: "", state: null, result: null, said: [], elsewhere: false, asked: "" });
-      this.draw(true);
-      const lock = this.awake(signal);
-      try {
-        if (!this.data.ready) await this.connected(signal);
-        const facts = await this.prepare(kept, signal);
-        await this.play(facts, kept, signal);
-      } catch (e) {
-        if (signal.aborted || e instanceof Stop) this.phase = memory.get(KEPT) ? "kept" : "start";
-        else { console.error(e); this.wrong = e instanceof Problem ? e.message : "Something went wrong on this page. Please try again."; this.phase = "wrong"; }
-      } finally {
-        stop.abort();
-        this.stop = null;
-        this.kept = memory.get(KEPT) || {};
-        lock();
-        this.draw(true);
-      }
-    },
-
-    async connected(signal) {
+    // Asks BRB for news as long as the page is open.
+    async live() {
+      if (this.living) return;
+      this.living = true;
+      try { this.take(await brb({ do: "link", code: this.kept.code }, true)); } catch (e) { this.wrong = e.message; this.living = false; this.draw(); return; }
       for (;;) {
-        const got = await brb({ do: "hello" }, signal);
-        if (got.protocol) return;
-        await sleep(3000, signal);
-      }
-    },
-
-    async prepare(kept, signal) {
-      const option = kept ? null : this.options().find((o) => o.id === this.chosen);
-      const want = kept ? kept.facts : null;
-      const tag = option?.id === "other" ? this.other.trim().replace(/^ollama (run|pull) /, "").replace(/^https?:\/\/(huggingface\.co|hf\.co)\//, "hf.co/") : option?.tag;
-      if (option?.id === "other" && !tag) throw new Problem("Please write the name of the model, for example qwen3.5:4b or hf.co/owner/name.");
-      const title = want ? want.title : option.model ? option.model.program.title : "Ollama";
-      const program = await this.reach(PROGRAMS.find((p) => p.title === title), signal);
-      const name = want ? want.name : option.model ? option.model.name : tag;
-      let model = (await models(program)).find((m) => m.name === name || full(m.name) === full(name));
-      if (!model) {
-        if (program.kind !== "ollama") throw new Problem(`${title} does not have ${name} any more. Load it there and try again.`);
-        this.go("get");
-        await this.pull(program, name, signal);
-        model = (await models(program)).find((m) => full(m.name) === full(name));
-        if (!model) throw new Problem(`Ollama does not show ${name} after the download.`);
-      }
-      if (!model.tools) throw new Problem(`${name} cannot use tools, and every task needs them. Please choose another model.`);
-      if (want && want.digest !== model.digest) throw new Problem(`${name} has changed since this test began. Please start a new test.`);
-      this.go("load");
-      const can = ways(model.values), way = want ? want.reasoning : can.includes(this.way) ? this.way : can[0];
-      const facts = { program: program.kind, title: program.title, version: program.version, name: model.name, digest: model.digest, reasoning: way, think: setting(model.values, way), parameters: model.parameters, more: model.more, computer: { System: system().name, "Processor threads": navigator.hardwareConcurrency || null } };
-      return { ...facts, ...(program.kind === "ollama" ? await this.load(program, model, facts, want, signal) : await this.try_out(program, model, facts, signal)), ...(want ? { context: want.context, reasoning: want.reasoning, think: want.think } : {}) };
-    },
-
-    // Waits until the program answers this page, and says what to do.
-    async reach(p, signal) {
-      let now = await look(p), first = true;
-      while (now.state !== "found") {
-        this.may = await permission();
-        this.help = this.may === "denied" ? "denied" : p.kind === "ollama" ? (now.state === "closed" ? "allow" : "install") : now.state === "closed" ? "cors" : "start";
-        this.needs = p.title;
-        this.draw(first);
-        if (first && (this.help === "install" || this.help === "allow") && system().id === "windows") this.download();
-        first = false;
-        await sleep(2000, signal);
-        now = await look(p);
-      }
-      this.help = "";
-      return now;
-    },
-
-    download() {
-      const a = h("a", { href: "setup/windows.cmd", download: "brb-setup.cmd" });
-      document.body.append(a);
-      a.click();
-      a.remove();
-    },
-
-    async pull(p, name, signal) {
-      for (let n = 0; ; n++) {
+        const s = this.now, runs = s.test?.status === "runs";
+        if (document.hidden && !runs && s.connected) await sleep(3000);
         try {
-          const r = await fetch(`${p.url}/api/pull`, { method: "POST", body: JSON.stringify({ model: name, stream: true }), signal });
-          if (!r.ok) throw new Problem(`Ollama cannot download ${name}: ${await why(r)}`);
-          const parts = {};
-          for await (const x of lines(r)) {
-            const c = JSON.parse(x);
-            if (c.error) throw new Problem(`Ollama cannot download ${name}: ${c.error}`);
-            if (c.total) parts[c.digest] = [c.completed || 0, c.total];
-            const [had, all] = Object.values(parts).reduce(([a, b], [c1, t]) => [a + c1, b + t], [0, 0]);
-            if (all) this.bar = [had / all, `${gb(had)} of ${gb(all)}`];
-            this.draw();
-            if (c.status === "success") { this.bar = null; return; }
-          }
-        } catch (e) {
-          if (signal.aborted) throw new Stop();
-          const network = !(e instanceof Problem) || /timeout|connection|EOF|reset|dial|lookup/i.test(e.message);
-          if (!network || n > 20) throw e;
-          this.line = "The download was interrupted and goes on in a moment.";
-          this.draw();
-          await sleep(5000, signal);
-        }
+          this.take(await brb({ do: "state", code: s.code, changes: s.changes, connected: s.connected, hold: runs ? 3 : 15 }, true));
+        } catch (e) { this.wrong = e.message; this.draw(); await sleep(10000); }
+        await sleep(400);
       }
     },
 
-    // The largest room for the chat with which the model still fits on the graphics card.
-    async load(p, model, facts, want, signal) {
-      const rooms = [...(facts.reasoning === "none" ? [] : [MORE_ROOM]), ...ROOMS].map((n) => Math.min(n, model.most || n));
-      const send = async (path, body) => { const r = await fetch(p.url + path, { method: "POST", body: JSON.stringify(body), signal }); if (!r.ok) throw new Problem(`Ollama cannot load ${model.name}: ${await why(r)}`); return r.json(); };
-      let context = 0, card = 0;
-      for (const room of want ? [want.context] : [...rooms, null]) {
-        const n = room ?? rooms[1]; // it does not fit whole, whatever the room: then it runs partly on the processor
-        await send("/api/generate", { model: model.name, keep_alive: "30m", stream: false, options: { num_ctx: n } });
-        const now = ((await get(p.url, "/api/ps")).models || []).find((m) => m.name === model.name);
-        [context, card] = [now?.context_length || n, now?.size ? (now.size_vram || 0) / now.size : 0];
-        if (card > 0.999 || !card) break; // whole on the card, or there is no card at all
-      }
-      const t = await send("/api/generate", { model: model.name, prompt: "Count slowly from one to one hundred in words:", stream: false, think: facts.think === null ? undefined : false, keep_alive: "30m", options: { num_ctx: context, num_predict: 160, temperature: 0 } });
-      return { context, on_card: Math.min(1, card), speed: t.eval_duration ? t.eval_count / (t.eval_duration / 1e9) : null };
-    },
-
-    // Other programs say less about a model. A short question shows how fast it is, and whether it reasons.
-    async try_out(p, model, facts, signal) {
-      const began = performance.now();
-      const got = await complete(p, "/v1/chat/completions", { model: model.name, messages: [{ role: "user", content: "Count from one to one hundred in words." }], max_tokens: 400, stream: true, stream_options: { include_usage: true } }, signal, () => {});
-      if (got.error) throw new Problem(`${p.title} cannot use ${model.name}: ${got.error.text}`);
-      const said = got.choices[0].message, reasons = Boolean(said.reasoning_content);
-      return { reasoning: reasons ? "high" : "none", sure: Boolean(model.sure), context: Math.min(model.most || (reasons ? MORE_ROOM : ROOMS[0]), reasons ? MORE_ROOM : ROOMS[0]), speed: got.usage.completion_tokens ? got.usage.completion_tokens / ((performance.now() - began) / 1000) : null };
-    },
-
-    async play(facts, kept, signal) {
-      const program = PROGRAMS.find((p) => p.title === facts.title), page = crypto.randomUUID(), size = kept ? kept.size : this.size;
-      let had = { messages: [], tools: null }, seen = 0, changes = 0, asked = 0;
-      this.facts = facts;
-      this.go("play");
-      const begin = async (test, key) => {
-        const got = await brb({ do: "begin", page, size, facts, ...(test ? { test, key } : {}) }, signal);
-        [had, seen, changes] = [{ messages: [], tools: null }, 0, got.changes];
-        this.state = got.state;
-        memory.set(KEPT, (this.kept = { test: got.test, key: got.key, size, facts, name: got.name, done: got.state.done, tasks: got.state.tasks }));
-        return got;
-      };
-      const me = await begin(kept?.test, kept?.key), who = { test: me.test, key: me.key, page };
-      const wait = (more) => brb({ do: "wait", ...who, seen, changes, ...more }, signal);
-      let got = await wait();
-      while (this.state.status !== "finished") {
-        if (got.lost) { await begin(who.test, who.key); got = await wait(); continue; }
-        if (got.elsewhere) { this.elsewhere = true; throw new Stop(); }
-        changes = got.changes ?? changes;
-        this.now(got.state, size, me);
-        if (got.state.status === "trouble") throw new Problem(got.state.says);
-        if (got.state.status === "paused") { await begin(who.test, who.key); got = await wait(); continue; }
-        if (!got.question) { got = got.state.status === "finished" ? got : await wait(); continue; }
-        const q = got.question, messages = [...had.messages.slice(0, q.keep), ...q.messages], tools = q.tools ?? had.tools;
-        const answer = await this.model(program, q, { ...q.body, model: facts.name, messages, ...(q.has_tools ? { tools } : {}) }, signal, () => {
-          if (performance.now() - asked > 60000) { asked = performance.now(); fetch("api/brb", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "wait", ...who, seen: q.id, changes, hold: 0 }) }).catch(() => {}); }
-        });
-        if (size === "try") this.tell(q.messages, answer);
-        [had, seen] = [{ messages, tools }, q.id];
-        got = await brb({ do: "reply", ...who, id: q.id, answer, changes }, signal);
-      }
-      this.go("score");
-      if (facts.program === "ollama") fetch(`${program.url}/api/generate`, { method: "POST", body: JSON.stringify({ model: facts.name, keep_alive: 0 }) }).catch(() => {}); // the memory is free again
-      const end = await brb({ do: "result", ...who }, signal);
-      this.result = { ...end, test: who.test, key: who.key, size };
-      memory.set(LAST, (this.last = { result: end.result, test: who.test, key: who.key, size }));
-      memory.set(KEPT, null);
-      this.phase = "result";
-    },
-
-    // Asks the model. If its program does not answer any more, the page waits for it and asks again.
-    async model(p, q, body, signal, alive) {
-      for (;;) {
-        try {
-          const answer = await complete(p, q.path, body, signal, alive);
-          this.line = "";
-          return answer;
-        } catch (e) {
-          if (signal.aborted) throw new Stop();
-          if (!(e instanceof TypeError) && !(e instanceof SyntaxError)) throw e;
-          this.line = `${p.title} does not answer. Start it again, and the test goes on by itself.`;
-          this.draw();
-          await sleep(3000, signal);
-        }
-      }
-    },
-
-    now(state, size, me) {
-      const before = this.state?.done;
-      this.state = state;
-      this.line = state.says || "";
-      if (state.status === "scores") this.go("score");
-      if (state.done !== before) memory.set(KEPT, (this.kept = { ...this.kept, test: me.test, key: me.key, size, done: state.done, tasks: state.tasks }));
+    take(s) {
+      const before = this.now?.test;
+      this.now = s;
+      const t = s.test;
+      if (!t && this.kept.status === "runs" && s.connected && !s.looking && !this.busy) { this.kept.status = ""; this.go_on(); } // BRB was started again in the middle of a test
+      if (t?.test) this.kept = { code: s.code, test: t.test, key: t.key, card: t.card, done: t.done, tasks: t.tasks, status: t.status };
+      else if (this.kept.code !== s.code) this.kept = { ...this.kept, code: s.code };
+      memory.set(KEPT, this.kept);
+      if (t?.status === "finished" && this.result?.test !== t.test && before?.status !== "finished") this.finish(t);
+      const found = s.programs.filter((p) => p.state === "ready" && p.models.length);
+      if (!this.program && s.connected && !s.looking && !found.length) this.program = "download";
+      this.estimate();
       this.draw();
     },
 
-    // Only for the practice tasks: what is being said.
-    tell(messages, answer) {
-      const m = answer.message || answer.choices?.[0].message || {}, short = (t) => (t.length > 600 ? `${t.slice(0, 600)} ...` : t);
-      for (const x of messages) if (x.role === "user" || x.role === "tool") this.said.push([x.role === "user" ? "BRB, as the user" : "BRB, result of the tool", short(x.content || "")]);
-      for (const c of m.tool_calls || []) this.said.push(["The model uses a tool", short(`${c.function.name} ${typeof c.function.arguments === "string" ? c.function.arguments : JSON.stringify(c.function.arguments)}`)]);
-      if ((m.content || "").trim()) this.said.push(["The model", short(m.content.trim())]);
-      this.said = this.said.slice(-60);
+    // A message that the user has caused. Its answer is the new state.
+    async say(body, busy = "") {
+      Object.assign(this, { wrong: "", busy });
+      this.draw();
+      try { const got = await brb({ code: this.now.code, ...body }); this.busy = ""; this.take(got); return got; } catch (e) { this.wrong = capital(e.message); } finally { this.busy = ""; this.draw(); }
+      return null;
     },
 
-    go(step) { Object.assign(this, { step, bar: null, line: "", help: "" }); this.draw(true); },
-
-    // Browsers slow down a page that nobody looks at. A lock keeps this one awake, as far as they allow it.
-    awake(signal) {
-      let screen = null;
-      const light = () => { if (document.visibilityState === "visible" && !signal.aborted) navigator.wakeLock?.request("screen").then((x) => { screen = x; if (signal.aborted) x.release(); }).catch(() => {}); };
-      const ask = (e) => e.preventDefault();
-      navigator.locks?.request("brb-test", { mode: "shared" }, () => new Promise((go) => signal.addEventListener("abort", go, { once: true }))).catch(() => {});
-      document.addEventListener("visibilitychange", light);
-      addEventListener("beforeunload", ask);
-      light();
-      return () => { document.removeEventListener("visibilitychange", light); removeEventListener("beforeunload", ask); screen?.release().catch(() => {}); };
+    chosen() { // {program, name, reasoning} or null
+      const m = this.about();
+      if (!m) return null;
+      const name = this.program === "download" && this.model === "other" ? this.other.trim() : m.name;
+      return name ? { program: this.program === "download" ? "ollama" : this.program, name, reasoning: this.level(m) } : null;
     },
 
-    async ended() { // the user presses Stop
-      const k = memory.get(KEPT);
-      this.stop?.abort();
-      if (k) brb({ do: "stop", test: k.test, key: k.key }, null, false).catch(() => {});
+    about() { return this.models().find((m) => m.name === this.model && !m.off) || null; },
+    models() {
+      if (this.program !== "download") return this.now?.programs.find((p) => p.id === this.program)?.models || [];
+      const have = new Set((this.now?.programs.find((p) => p.id === "ollama")?.models || []).map((m) => m.name));
+      return [...(this.now?.offers || []).filter((o) => !have.has(o.name)), { name: "other", title: "Another model from Ollama or Hugging Face", note: "", levels: ["none", "high"] }];
+    },
+    level(m) { return m.levels.includes(this.way) ? this.way : m.levels.includes("default") ? (/haiku/i.test(m.title) ? "default" : "high") : m.levels[0]; },
+
+    // The speed of an installed model is measured as soon as it is chosen.
+    estimate() {
+      const c = this.chosen(), s = this.now;
+      if (!c || !s?.connected || s.test || this.program === "download") return;
+      const key = JSON.stringify([c.program, c.name, c.reasoning]);
+      if (JSON.stringify(s.estimate?.key) === key || this.wanted === key) return;
+      this.wanted = key;
+      setTimeout(async () => {
+        if (this.wanted !== key) return;
+        try { this.take(await brb({ do: "measure", code: s.code, ...c })); } catch { /* the start says what is wrong */ }
+        this.wanted = "";
+      }, 500);
     },
 
-    forget() { memory.set(KEPT, null); this.kept = {}; Object.assign(this, { phase: "start", wrong: "", elsewhere: false }); this.draw(true); this.search(); },
+    start() { const c = this.chosen(); if (c) this.say({ do: "begin", ...c, size: this.size }, "start"); },
+    go_on() { this.say({ do: "begin", test: this.kept.test, key: this.kept.key }, "start"); },
+    async drop() { const { code } = this.kept; this.kept = { code }; memory.set(KEPT, this.kept); this.result = null; await this.say({ do: "clear" }); },
 
-    // --- what the user sees ---
+    async finish(t) {
+      try {
+        const end = await brb({ do: "result", test: t.test, key: t.key }, true);
+        this.result = { ...end, test: t.test, key: t.key, size: t.card.size };
+        memory.set(LAST, (this.last = { result: end.result, test: t.test, key: t.key, size: t.card.size }));
+      } catch (e) { this.wrong = e.message; }
+      this.draw();
+    },
 
-    draw(whole = false) {
+    // --- what the user sees: every part is only made again if something in it has changed ---
+
+    draw() {
       for (const root of this.roots) {
-        const at = root.querySelector(".brb");
-        if (whole || !at.firstChild) {
-          at.dataset.shade = shade(at);
-          at.replaceChildren(...[this.phase === "start" ? view_start() : this.phase === "kept" ? view_kept() : this.phase === "wrong" ? view_wrong() : this.phase === "result" ? view_result(at) : view_works()].flat().filter(Boolean));
-        }
-        if (this.phase === "works") refresh(at);
+        const at = root.querySelector(".brb"), parts = view();
+        at.dataset.shade = shade(at);
+        for (const el of [...at.children]) if (!parts.some(([name]) => el.dataset.part === name)) el.remove();
+        parts.forEach(([name, data, build], n) => {
+          const sign = JSON.stringify(data) ?? "";
+          let el = [...at.children].find((x) => x.dataset.part === name);
+          if (!el) { el = h("div", { "data-part": name }); el.sign = null; }
+          if (at.children[n] !== el) at.insertBefore(el, at.children[n] || null);
+          if (el.sign === sign) return;
+          const had = at.getRootNode().activeElement, name_of = el.contains(had) ? had.dataset.name : null, said = el.querySelector(".said"), low = !said || said.scrollHeight - said.scrollTop - said.clientHeight < 40, top = said?.scrollTop;
+          el.sign = sign;
+          el.replaceChildren(...[build(data, at)].flat(9).filter(Boolean));
+          if (name_of) el.querySelector(`[data-name="${name_of}"]`)?.focus();
+          const now = el.querySelector(".said");
+          if (now) now.scrollTop = low ? now.scrollHeight : top;
+        });
       }
     },
   };
 }
 
-const full = (name) => (/:[^/]+$/.test(name) ? name : `${name}:latest`);
-
-function system() {
-  const text = `${navigator.userAgentData?.platform || ""} ${navigator.userAgent}`;
-  if (/Android|iPhone|iPad|Mobile/i.test(text)) return { id: "phone", name: "a phone" };
-  if (/Windows/i.test(text)) return { id: "windows", name: "Windows" };
-  if (/Mac/i.test(text)) return { id: "mac", name: "macOS" };
-  return { id: "linux", name: "Linux" };
-}
-
-const safari = () => /^((?!chrome|chromium|android|edg|firefox).)*safari/i.test(navigator.userAgent);
 const button = (text, click, more = {}) => h("button", { type: "button", onclick: click, ...more }, text);
+const dot = (kind) => h("span", { class: `dot ${kind}`, "aria-hidden": "true" });
+const step = (n, title, state, ...inside) => h("section", { class: `step ${state}` }, h("h3", {}, h("span", { class: "no" }, state === "done" ? "✓" : n), title), h("div", { class: "in" }, ...inside));
 
-function found() {
-  const T_ = T.programs.filter((p) => p.state === "found"), closed = T.programs.filter((p) => p.state === "closed");
-  const dot = (kind, ...text) => h("div", { class: "found", role: "status" }, h("span", { class: `dot ${kind}` }), h("span", {}, ...text));
-  if (T.looking || !T.looked) return dot("", "Looking for models on this computer. If your browser asks whether this page may reach other programs on this device, choose Allow.");
-  if (T_.length) return dot("yes", `Found on this computer: ${T_.map((p) => `${p.title}${p.version ? ` ${p.version}` : ""} with ${count(T.models.filter((m) => m.program.title === p.title).length, "model")}`).join(", ")}.`);
-  if (T.may === "denied") return dot("no", "Your browser does not let this page reach other programs. ", ...unlock());
-  if (closed.length) return dot("no", `${closed.map((p) => p.title).join(" and ")} runs on this computer, but does not answer this page yet. BRB shows you how to allow it after the start.`);
-  return dot("", "No program with models was found on this computer. BRB sets up Ollama after the start.");
-}
-
-const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const unlock = () => ["Click the symbol to the left of the address, allow \"Apps on device\" or \"Local network\", and load the page again."];
-
-function view_start() {
-  if (system().id === "phone") return h("p", {}, "Please open this page on the computer that should run the model.");
-  if (safari()) return h("p", {}, "Safari does not let a page reach a program on the same computer. Please open this page in Chrome, Edge or Firefox.");
-  const options = T.options(), now = options.find((o) => o.id === T.chosen) || options[0], can = ways(now.values), d = T.data;
-  if (!can.includes(T.way)) T.way = can[0];
-  const groups = [...new Set(options.map((o) => o.group))];
-  const pick = (change) => (e) => { change(e.target.value); T.draw(true); };
-  return [
-    found(),
-    h("div", { class: "choice" },
-      h("label", {}, "Model", h("select", { onchange: pick((v) => (T.chosen = v)), "data-name": "model" }, groups.map((g) => h("optgroup", { label: g }, options.filter((o) => o.group === g).map((o) => h("option", { value: o.id, selected: o.id === now.id, disabled: Boolean(o.off) }, o.title + (o.note ? ` (${o.note})` : "") + (o.off ? `: ${o.off}` : ""))))))),
-      h("label", {}, "Reasoning", h("select", { onchange: pick((v) => (T.way = v)), "data-name": "way", disabled: can.length < 2 }, can.map((w) => h("option", { value: w, selected: w === T.way }, w)))),
-      h("label", {}, "Tasks", h("select", { onchange: pick((v) => (T.size = v)), "data-name": "size" }, h("option", { value: "full", selected: T.size === "full", disabled: d.full === false }, `The whole benchmark (${d.tasks.full} tasks)`), h("option", { value: "try", selected: T.size === "try" }, `Only practice (${d.tasks.try} tasks)`)))),
-    now.id === "other" && h("label", {}, "Its name in Ollama's library, or its address on Hugging Face (GGUF)", h("input", { value: T.other, placeholder: "llama3.1:8b or hf.co/owner/name:Q4_K_M", oninput: (e) => (T.other = e.target.value), "data-name": "other" })),
-    now.id === "other" && h("p", {}),
-    h("div", { class: "row" }, button("Start the test", () => T.run(), { class: "go", "data-name": "go" }), h("span", { class: "quiet" }, now.model ? "BRB loads the model, does the tasks and makes the report." : "BRB downloads the model, does the tasks and makes the report.")),
-    T.last && h("p", { class: "quiet" }, h("br"), "Your last result: ", h("a", { href: "#", onclick: (e) => { e.preventDefault(); T.result = T.last; T.phase = "result"; T.draw(true); } }, `${T.last.result.model.name}, ${percent(T.last.result.score)}`)),
-  ];
-}
-
-function view_kept() {
-  const k = T.kept;
-  return [
-    T.elsewhere && h("div", { class: "help" }, h("p", {}, "This test now runs in another window.")),
-    h("p", {}, `A test of ${k.name} is not finished: ${k.done} of ${k.tasks} tasks are done.`),
-    h("div", { class: "row" }, button("Go on", () => T.run(memory.get(KEPT)), { class: "go", "data-name": "again" }), button("Give it up", () => T.forget(), { "data-name": "forget" })),
-  ];
-}
-
-function view_wrong() {
-  const k = memory.get(KEPT);
-  return [
-    h("div", { class: "problem", role: "alert" }, h("p", {}, T.wrong)),
-    h("div", { class: "row" }, button(k ? "Go on" : "Try again", () => T.run(k), { class: "go", "data-name": "again" }), button(k ? "Give it up" : "Back", () => T.forget(), { "data-name": "forget" })),
-  ];
-}
-
-function view_works() {
-  const order = Object.keys(STEPS), at = order.indexOf(T.step), option = T.options().find((o) => o.id === T.chosen);
-  const needs = order.filter((k) => k !== "get" || T.step === "get" || T.loaded || (!T.kept?.test && !option?.model));
-  if (T.step === "get") T.loaded = true;
-  return [
-    h("ol", { class: "steps" }, needs.map((k) => { const n = order.indexOf(k); return h("li", { class: n < at ? "done" : n === at ? "now" : "", "aria-current": n === at ? "step" : null }, h("span", { class: "mark" }, n < at ? "✓" : n === at ? "›" : ""), h("span", {}, STEPS[k])); })),
-    helping(),
-    h("div", { class: "bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "data-name": "bar" }, h("i")),
-    h("p", { "data-name": "says", role: "status" }),
-    h("div", { class: "row" }, button("Stop", () => T.ended(), { "data-name": "stop" }), h("span", { class: "quiet" }, "Keep this page open. Another tab in front of it does no harm. If you close it, you can go on later.")),
-    T.size === "try" && T.step === "play" && h("details", { open: true }, h("summary", {}, "What is being said"), h("div", { class: "said", "data-name": "said", tabindex: 0 })),
-  ];
-}
-
-function refresh(at) {
-  const bar = at.querySelector('[data-name="bar"]'), says = at.querySelector('[data-name="says"]'), said = at.querySelector('[data-name="said"]'), s = T.state;
-  if (!bar) return;
-  const share = T.step === "play" && s ? s.done / s.tasks : T.bar ? T.bar[0] : 0;
-  bar.hidden = !(T.bar || T.step === "play");
-  bar.firstChild.style.width = `${100 * share}%`;
-  bar.setAttribute("aria-valuenow", Math.round(100 * share));
-  const line = T.step === "play" && s ? `${s.done} of ${s.tasks} tasks are done.${s.eta !== null ? ` ${s.eta < 90 ? "About a minute" : minutes(s.eta).replace("about", "About")} left.` : ""}` : T.bar ? T.bar[1] : "";
-  const text = [line, T.line].filter(Boolean).join(" ");
-  if (says.textContent !== text) says.textContent = text;
-  if (said && said.childElementCount !== T.said.length || said?.dataset.last !== String(T.said.at(-1)?.[1])) {
-    said?.replaceChildren(...T.said.map(([who, what]) => h("div", {}, h("b", {}, who), what)));
-    if (said) { said.dataset.last = String(T.said.at(-1)?.[1]); said.scrollTop = said.scrollHeight; }
+// [name, the data that it shows, how it is made]
+function view() {
+  const s = T.now, t = s?.test, wrong = ["wrong", [T.wrong, T.away], () => [T.wrong && h("div", { class: "problem", role: "alert" }, h("p", {}, T.wrong)), T.away && h("p", { class: "quiet", role: "status" }, T.away)]];
+  if (T.result) return [wrong, ["result", [T.result.test, T.asked], (_, at) => view_result(at)]];
+  if (!s) return [wrong, ["wait", T.wrong, () => !T.wrong && h("p", { class: "quiet" }, "One moment ...")]];
+  if (t) {
+    const card = t.card, d = { ...t, card: null, said: null, elapsed: null, quiet: null };
+    return [wrong,
+      ["card", [card, t.tasks], () => view_card(card, t.tasks)],
+      ["steps", [t.steps, t.step, t.status], () => view_steps(t)],
+      ["progress", [d, t.elapsed, t.quiet, s.connected], () => view_progress(t, s)],
+      ["again", [t.status === "runs" && !s.connected, T.os, T.copied, T.line], () => t.status === "runs" && !s.connected && view_line(s)],
+      ["buttons", [t.status, T.busy, s.connected], () => view_buttons(t, s)],
+      ["said", [t.said], () => t.card.size === "try" && t.said.length > 0 && h("details", { open: true }, h("summary", {}, "What is being said"), h("div", { class: "said", tabindex: 0 }, t.said.map(([who, text]) => h("div", {}, h("b", {}, { user: "BRB, as the user", tool: "BRB, result of the tool", uses: "The model uses a tool", model: "The model" }[who]), text))))],
+    ];
   }
+  const open = T.kept.test && T.kept.card, m = T.about(), c = T.chosen();
+  return [wrong,
+    ["kept", [open, T.kept.done, s.connected, T.busy], () => open && view_kept(s)],
+    ["one", [s.connected, s.used, s.looking, s.computer, s.programs, T.os, T.copied, T.line, T.busy], () => view_one(s)],
+    ["two", [s.connected, s.looking, s.programs, s.offers, T.program, T.model, T.way, T.size, T.data, s.estimate?.reasoning], () => view_two(s, m)],
+    ["three", [s.connected, c, T.size, s.estimate, T.busy, T.data.ready], () => view_three(s, m, c)],
+    ["last", [T.last?.test], () => T.last && h("p", { class: "quiet" }, "Your last result: ", h("a", { href: "#", onclick: (e) => { e.preventDefault(); T.result = T.last; T.draw(); } }, `${T.last.result.model.name}, ${percent(T.last.result.score)}`))],
+  ];
 }
 
-function helping() {
-  if (!T.help) return null;
-  const os = system().id, base = new URL("setup/", location.href).href, wait = h("p", { class: "quiet" }, "This page keeps looking, and goes on by itself as soon as it can.");
-  if (T.help === "denied") return h("div", { class: "help" }, h("p", {}, "Your browser does not let this page reach other programs on this computer. ", ...unlock()));
-  if (T.help === "start") return h("div", { class: "help" }, h("p", {}, `${T.needs} does not answer. Start it, and switch its local server on.`), wait);
-  if (T.help === "cors") return h("div", { class: "help" }, h("p", {}, T.needs === "LM Studio" ? "LM Studio runs, but does not answer web pages yet. In LM Studio, open Developer, then Server Settings, and switch on \"Enable CORS\"." : `${T.needs} runs, but does not answer web pages yet. Allow the address ${location.origin} in its settings (CORS).`), wait);
-  const what = T.help === "install" ? "installs Ollama from ollama.com and lets this page use it" : "lets this page use Ollama, and starts Ollama again";
-  const command = `curl -fsSL ${base}unix.sh | sh`;
-  const copy = button("Copy", async (e) => { const b = e.currentTarget; await navigator.clipboard.writeText(command).catch(() => {}); b.textContent = "Copied"; });
-  return h("div", { class: "help", "data-name": "help" },
-    h("p", {}, T.help === "install" ? "Ollama, the program that runs the model, is not on this computer yet, or it is not started." : "Ollama runs on this computer, but it only answers pages that you have allowed."),
-    os === "windows" ? h("p", {}, "Open the file ", h("a", { href: "setup/windows.cmd", download: "brb-setup.cmd" }, "brb-setup.cmd"), ` that was just downloaded. It ${what}. If Windows asks whether you trust the file, look into it first if you like: it is a short text.`)
-      : h("div", {}, h("p", {}, `Open a terminal and paste this line. It ${what}.`), h("pre", {}, command), h("p", {}, copy)),
-    h("p", {}, "If your browser then asks whether this page may reach other programs on this device, choose Allow. No web page can do these two steps without you."),
-    wait);
+// --- step 1 -----------------------------------------------------------------------------------------------------------------
+
+function view_line(s) {
+  const base = new URL(`connect/${s.code}/`, location.href).href, windows = T.os === "windows";
+  const line = windows ? `irm ${base}windows.ps1 | iex` : `curl -fsSL ${base}unix.sh | sh`;
+  const copy = async (e) => {
+    const area = e.currentTarget.parentElement.querySelector("code");
+    try { await navigator.clipboard.writeText(line); } catch { getSelection().selectAllChildren(area); document.execCommand?.("copy"); }
+    T.copied = Date.now();
+    T.draw();
+  };
+  return [
+    h("div", { class: "pick", role: "group", "aria-label": "System of the computer with the model" }, Object.entries(TERMINAL).map(([k, [name]]) => button(name, () => { T.os = k; T.copied = 0; T.draw(); }, { "aria-pressed": String(T.os === k), "data-name": `os-${k}` }))),
+    h("ol", { class: "todo" },
+      h("li", {}, TERMINAL[T.os][1]),
+      h("li", {}, "Copy this line, paste it there, and press Enter.", h("div", { class: "line" }, h("code", {}, line), button(T.copied ? "Copied" : "Copy", copy, { class: "go small", "data-name": "copy" }))),
+      h("li", {}, "Come back to this page. It goes on by itself as soon as your computer answers.")),
+    windows && h("p", { class: "quiet" }, "You can also ", h("a", { href: `connect/${s.code}/brb-connect.cmd`, download: "brb-connect.cmd" }, "download a file"), " that does the same, and open it with a double-click."),
+    h("details", { open: T.line, ontoggle: (e) => { T.line = e.currentTarget.open; } }, h("summary", {}, "What does this line do?"),
+      h("p", {}, "It starts a short script, which you can ", h("a", { href: `connect/${s.code}/${windows ? "windows.ps1" : "unix.sh"}`, target: "_blank", rel: "noopener" }, "read first"), ". The script looks for Ollama, LM Studio, Claude Code and similar programs, and carries the messages between BRB and your model. It installs nothing of its own, changes no setting, and reads none of your files. It ends when you close the terminal."),
+      h("p", {}, "No web page can start a program on your computer without such a step.")),
+  ];
 }
+
+function view_one(s) {
+  const title = "Connect the computer that has the model";
+  if (!s.connected) {
+    return step(1, title, "now",
+      s.used && h("div", { class: "problem" }, h("p", {}, "This computer is not connected any more. Start the line again.")),
+      view_line(s), h("p", { class: "status", role: "status" }, dot("wait"), T.copied ? "Waiting for your computer. After the line has started, this takes some seconds." : "Not connected yet."));
+  }
+  const c = s.computer, facts = [c.system, c.chip, c.memory?.map((m) => `${m} memory`), c.gpu].flat().filter(Boolean).join(", ");
+  const row = (p) => {
+    const agent = AGENTS[p.id], ready = p.state === "ready";
+    return h("li", {}, dot(ready && (agent || p.models.length) ? "yes" : ready ? "" : "off"), h("span", {}, h("b", {}, p.title), p.version ? ` ${p.version}` : "", ": ", ready ? (agent ? "ready" : p.models.length ? count(p.models.length, "model") : p.says) : p.says),
+      !ready && (p.id === "ollama" || p.id === "lmstudio") && button("Start it", () => T.say({ do: "start", program: p.id }, p.id), { class: "small", "data-name": `start-${p.id}`, disabled: Boolean(T.busy) || s.looking }));
+  };
+  return step(1, "Your computer is connected", "done",
+    h("p", { class: "status", role: "status" }, dot("yes"), facts || "Connected"),
+    s.looking ? h("p", { class: "status quiet" }, dot("wait"), "Looking for programs and models ...")
+      : [h("ul", { class: "found" }, s.programs.map(row)), !s.programs.length && h("p", {}, "No program with models was found. BRB can set up Ollama for you: choose a model to download."),
+        button("Look again", () => T.say({ do: "look" }, "look"), { class: "small", "data-name": "look", disabled: Boolean(T.busy) })],
+    h("p", { class: "quiet" }, "Is a program missing? Open it on your computer, then press Look again. Keep the terminal open until the test is done."));
+}
+
+// --- step 2 --------------------------------------------------------------------------------------------------------------------
+
+function view_two(s, m) {
+  const title = "Choose what to test";
+  if (!s.connected || s.looking) return step(2, title, "later");
+  const programs = s.programs.filter((p) => p.state === "ready" && p.models.length), d = T.data;
+  const choose = (id) => { Object.assign(T, { program: id, model: "", way: "" }); T.draw(); };
+  const pick = (k) => (e) => { T[k] = e.target.value; T.estimate(); T.draw(); };
+  const tab = (id, name, note) => button([h("b", {}, name), h("span", {}, note)], () => choose(id), { class: "way", "aria-pressed": String(T.program === id), "data-name": `program-${id}` });
+  const list = T.models(), plain = T.program && !AGENTS[T.program] && T.program !== "ollama" && T.program !== "download", found = s.estimate?.key[1] === T.model && s.estimate?.reasoning;
+  return step(2, title, m ? "done" : "now",
+    h("p", {}, "Where does the model run?"),
+    h("div", { class: "ways", role: "group", "aria-label": "Where does the model run?" }, programs.map((p) => tab(p.id, p.title, AGENTS[p.id] ? `with your ${AGENTS[p.id]} account` : count(p.models.length, "model"))), tab("download", "Download a model", "BRB does it with Ollama")),
+    T.program && h("div", { class: "choice" },
+      h("label", {}, "Model", h("select", { onchange: pick("model"), "data-name": "model" }, h("option", { value: "", selected: !T.model, disabled: true }, "Choose a model"), list.map((o) => h("option", { value: o.name, selected: o.name === T.model, disabled: Boolean(o.off) }, o.title + (o.note ? ` (${o.note})` : "") + (o.off ? `: ${o.off}` : ""))))),
+      h("label", {}, "Reasoning", plain ? h("select", { disabled: true, "data-name": "way" }, h("option", {}, found ? `${LEVELS[found]}, as set there` : "as set in the program"))
+        : h("select", { onchange: pick("way"), "data-name": "way", disabled: !m || m.levels.length < 2 }, (m ? m.levels : ["none"]).map((w) => h("option", { value: w, selected: m && w === T.level(m) }, LEVELS[w] || w)))),
+      h("label", {}, "Tasks", h("select", { onchange: pick("size"), "data-name": "size" }, h("option", { value: "full", selected: T.size === "full", disabled: d.full === false }, `The whole benchmark (${d.tasks.full} tasks)`), h("option", { value: "try", selected: T.size === "try" }, `Only practice (${d.tasks.try} tasks)`)))),
+    T.program === "download" && T.model === "other" && h("label", {}, "Its name in Ollama's library, or its address on Hugging Face (GGUF)", h("input", { value: T.other, placeholder: "llama3.1:8b or hf.co/owner/name:Q4_K_M", oninput: (e) => { T.other = e.target.value; T.draw(); }, "data-name": "other" })));
+}
+
+// --- step 3 ---------------------------------------------------------------------------------------------------------------------------
+
+function view_three(s, m, c) {
+  if (!s.connected || !m) return step(3, "Start the test", "later");
+  const e = JSON.stringify(s.estimate?.key) === JSON.stringify(c && [c.program, c.name, c.reasoning]) ? s.estimate : null, agent = AGENTS[c?.program], title = m.name === "other" ? T.other.trim() : m.title;
+  const time = T.program === "download" ? `BRB first downloads the model${m.note ? ` (${m.note})` : ""}. The time for the tasks is known as soon as the model is loaded.`
+    : !e || e.state === "measuring" ? (agent ? "One moment ..." : "BRB loads the model and measures its speed ...")
+    : e.state === "failed" ? "" : e.minutes?.[T.size] ? `${capital(minutes(60 * e.minutes[T.size]))}${e.speed ? `, at ${Math.round(e.speed)} tokens per second` : ""}${e.on_card !== null && e.on_card < 0.99 ? (e.on_card ? `. Only ${percent(e.on_card)} of the model fits on the graphics card` : ". The model runs without a graphics card") : ""}` : "It is not known how long this takes";
+  const row = (name, ...value) => [h("dt", {}, name), h("dd", {}, ...value)];
+  return step(3, "Start the test", "now",
+    h("dl", { class: "sum" }, row("Model", title || "Please write its name"), row("Tasks", T.size === "full" ? "The whole benchmark" : "Only practice; the score cannot be compared with the leaderboard"), row("Time", e?.state === "failed" ? h("span", { class: "bad" }, capital(e.says)) : [(!e || e.state === "measuring") && T.program !== "download" && dot("wait"), time])),
+    agent && h("p", {}, `The test uses your ${agent} account and counts against its limits or costs. The messages of the tasks go to ${agent}.`),
+    h("div", { class: "row" }, button(T.busy === "start" ? "Starting ..." : "Start the test", () => T.start(), { class: "go", "data-name": "go", disabled: !c || T.busy === "start" || e?.state === "failed" })),
+    h("p", { class: "quiet" }, "After the start you can close this page. The test goes on as long as the terminal stays open."));
+}
+
+// --- the test ----------------------------------------------------------------------------------------------------------------------------
+
+function view_card(c, tasks) {
+  const row = (name, value, more = {}) => value && h("div", more, h("dt", {}, name), h("dd", {}, value));
+  return h("div", { class: "card" }, h("h3", { "data-name": "name" }, c.name, c.maker && h("span", { class: "quiet" }, ` by ${c.maker}`)), h("dl", { class: "facts" },
+    row("Runs in", c.program), row("Reasoning", LEVELS[c.reasoning] || c.reasoning), row("Tasks", c.size === "full" ? `whole benchmark (${tasks})` : `practice (${tasks})`), row("Name there", c.there !== c.name && c.there),
+    row("Precision", c.precision), row("Parameters", c.parameters && (c.parameters < 1 ? `${Math.round(1000 * c.parameters)} million` : `${+c.parameters.toFixed(1)} billion`)), row("Room for a chat", c.context && `${c.context.toLocaleString("en")} tokens`), row("Speed", c.speed && `${Math.round(c.speed)} tokens per second`),
+    row("On the graphics card", c.on_card !== null && c.on_card !== undefined && percent(c.on_card)), row("Computer", Object.values(c.computer || {}).join(", "), { class: "wide" })));
+}
+
+function view_steps(t) {
+  const at = t.steps.indexOf(t.step), over = t.status === "finished";
+  return h("ol", { class: "steps" }, t.steps.map((k, n) => h("li", { class: over || n < at ? "done" : n === at ? "now" : "", "aria-current": n === at && !over ? "step" : null }, h("span", { class: "mark" }, over || n < at ? "✓" : n === at ? "›" : n + 1), STEPS[k])));
+}
+
+function view_progress(t, s) {
+  const share = t.step === "play" ? t.done / t.tasks : t.step === "score" || t.status === "finished" ? 1 : t.bar?.[0], known = share !== null && share !== undefined, on = t.status === "runs";
+  const words = [];
+  if (t.step === "play" || t.step === "score") words.push(`${t.done} of ${t.tasks} tasks done`);
+  else if (t.bar) words.push(t.bar[1]);
+  if (on && t.eta !== null && t.done < t.tasks) words.push(`${minutes(t.eta)} left${t.measured ? "" : " (first estimate)"}`);
+  if (on) words.push(`running for ${clock(t.elapsed)}`);
+  return [
+    h("div", { class: "big" }, h("b", { "data-name": "percent" }, known ? percent(share) : on ? "..." : ""), h("span", { "data-name": "says", role: "status" }, words.join(", "))),
+    h("div", { class: `bar${on && !known ? " moves" : ""}`, role: "progressbar", "aria-label": "Progress", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": known ? Math.round(100 * share) : null }, h("i", { style: `width: ${known ? 100 * share : 30}%` })),
+    on && h("p", { class: "status" }, dot(s.connected ? "yes" : "off"), s.connected ? (t.answers && t.step === "play" ? `Your computer is connected. The model has answered ${count(t.answers, "time")}, the last time ${t.quiet < 2 ? "just now" : `${clock(t.quiet)} ago`}.` : "Your computer is connected.") : "Your computer is not connected."),
+    t.says && (t.status === "trouble" ? h("div", { class: "problem", role: "alert" }, h("p", {}, capital(t.says))) : h("p", { role: "status" }, t.says)),
+    t.status === "paused" && h("p", {}, "The test is paused. What is done stays."),
+  ];
+}
+
+function view_buttons(t, s) {
+  if (t.status === "finished") return h("p", { class: "quiet" }, "The report is on its way ...");
+  if (t.status === "runs") return h("div", { class: "row" }, button("Stop", () => T.say({ do: "stop" }), { "data-name": "stop" }), h("span", { class: "quiet" }, "You can close this page. The test goes on as long as the terminal on your computer stays open."));
+  return h("div", { class: "row" }, button(t.test ? "Go on" : "Try again", () => (t.test ? T.go_on() : T.say({ do: "begin", ...t.choice, size: t.card.size }, "start")), { class: "go", "data-name": "again", disabled: !s.connected || Boolean(T.busy) }), button(t.test ? "Give it up" : "Back", () => T.drop(), { "data-name": "forget" }));
+}
+
+function view_kept(s) {
+  const k = T.kept;
+  return h("div", { class: "card" }, h("p", {}, `A test of ${k.card.name} is not finished: ${k.done} of ${k.tasks} tasks are done.`, !s.connected && " To go on, connect the same computer."),
+    h("div", { class: "row" }, button("Go on", () => T.go_on(), { class: "go", "data-name": "again", disabled: !s.connected || Boolean(T.busy) }), button("Give it up", () => T.drop(), { "data-name": "forget" })));
+}
+
+// --- the result ----------------------------------------------------------------------------------------------------------------------------
 
 function view_result(at) {
   const r = T.result, p = r.result, errors = T.data.errors, tip = tooltip(at), whole = p.score !== null && p.score !== undefined;
@@ -582,7 +334,7 @@ function view_result(at) {
     const b = e.currentTarget;
     b.disabled = true;
     try {
-      r.pdf ||= (await brb({ do: "result", test: r.test, key: r.key }, null, false)).pdf;
+      r.pdf ||= (await brb({ do: "result", test: r.test, key: r.key })).pdf;
       const url = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.pdf), (c) => c.charCodeAt(0))], { type: "application/pdf" }));
       h("a", { href: url, download: `BRB ${p.model.name}.pdf`.replace(/[\\/:*?"<>|]/g, " ") }).click();
     } catch { b.after(h("span", { class: "quiet" }, "BRB does not have this report any more.")); }
@@ -594,7 +346,7 @@ function view_result(at) {
     h("div", { class: "tiles" }, tile(p.complete ? "BRB score" : "Score on these tasks", percent(p.score), span), tile("Overall error", lost, "100% minus the score"), tile("Clean tasks", `${p.clean[0]} of ${p.clean[1]}`, "right, and nothing else went wrong"), tile("False statements", `${p.false_statements[0]} of ${p.false_statements[1]}`, "that could be checked")),
     h("div", { class: "two" }, radar(web, errors, tip), h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Error"), h("th", {}, "The model ..."), h("th", {}, "Tasks"))), h("tbody", {}, Object.entries(p.errors).map(([k, x]) => h("tr", {}, h("td", {}, errors[k][0]), h("td", {}, errors[k][1]), h("td", {}, percent(x.share))))))),
     h("p", {}),
-    h("div", { class: "row" }, pdf, button("New test", () => { Object.assign(T, { phase: "start", result: null }); T.draw(true); T.search(); }, { "data-name": "new" })),
+    h("div", { class: "row" }, pdf, button("New test", () => (T.now?.test ? T.drop() : ((T.result = null), T.live(), T.draw())), { "data-name": "new" })),
     r.size === "full" && place(r),
   ];
 }
@@ -607,9 +359,9 @@ function place(r) {
     e.preventDefault();
     const form = e.currentTarget, says = form.querySelector("[role=status]");
     try {
-      await brb({ do: "ask_for_place", test: r.test, key: r.key, ...Object.fromEntries(new FormData(form)) }, null, false);
+      await brb({ do: "ask_for_place", test: r.test, key: r.key, ...Object.fromEntries(new FormData(form)) });
       T.asked = r.test;
-      T.draw(true);
+      T.draw();
     } catch (error) { says.textContent = error.message; }
   };
   return h("form", { class: "card", onsubmit: send, style: "margin-top: 1.25rem" }, h("h3", { style: "margin-top: 0" }, "Ask for a place in the leaderboard"), h("p", {}, "BRB cannot see which model gave the answers. The maintainer therefore runs the model again before it gets a place."), field("contact", "How can the maintainer reach you?"), field("link", "Where can the model be downloaded?"), field("note", "Anything else (optional)", { long: true }), h("div", { class: "row" }, h("button", { type: "submit" }, "Send"), h("span", { role: "status" })));

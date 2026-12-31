@@ -1,10 +1,10 @@
 Behavioral Reliability Benchmark (BRB), public part
 
-Code (*.py, panel/, setup/, tests/): Apache License 2.0, see LICENSE.
+Code (*.py, panel/, connect/, tests/): Apache License 2.0, see LICENSE.
 Documents (*.md, docs/), examples (data/examples.json) and practice tasks (practice/): Creative Commons
 Attribution 4.0, see LICENSE-DOCS-AND-PRACTICE.
 
 The scored tasks and the rules are not part of this repository and are not licensed.
 
-Not included: Ollama (MIT), which setup/windows.cmd and setup/unix.sh install from ollama.com, and the models
+Not included: Ollama (MIT), which connect/windows.ps1 and connect/unix.sh install from ollama.com on request, and the models
 that Ollama downloads on request from their publishers under their own licences.

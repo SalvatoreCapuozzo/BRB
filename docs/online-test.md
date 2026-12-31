@@ -2,43 +2,74 @@
 
 | On your computer | Online |
 |---|---|
-| The model, in Ollama or a similar program | BRB: the tasks, their files, the tools and the rules |
-| The page in your browser | The record of every step, the score and the report |
+| The model, in Ollama or a similar program, or Claude Code, Codex or Antigravity | BRB: the tasks, their files, the tools and the rules |
+| The script in your terminal, which carries the messages | The record of every step, the score and the report |
+| The page in your browser, which shows what happens | |
 
-Nothing of BRB is installed on your computer. The page is a messenger between the two sides.
+Nothing of BRB is installed on your computer. The script lives in a temporary folder and deletes it when it ends.
 
 ## One step
 
-1. BRB sends the next message of the chat, or the result of a tool, to the page.
-2. The page gives the whole chat to your model.
+1. BRB sends the next message of the chat, or the result of a tool, to the script.
+2. The script gives it to your model.
 3. The model answers or asks for a tool, for example to read a file.
-4. The page sends this back. BRB runs the tool on its own copy of the files.
+4. The script sends this back. BRB runs the tool on its own copy of the files.
 
 The files of a task are never on your disk. The model sees what it asks for, as it would in a real folder. You can follow the practice tasks on the page while they run.
 
-## What the page finds and sets up
+## What the script does
 
-| Program | How the page finds it |
+The scripts for [macOS and Linux](../connect/unix.sh) and for [Windows](../connect/windows.ps1) are short and can be read. BRB can ask them for these things and no others:
+
+| Request | What happens |
 |---|---|
-| Ollama | At port 11434. It has to allow the page, which the setup file does |
-| LM Studio | At port 1234. Switch its local server on, and *Enable CORS* in the settings of the server |
+| Look around | It looks for programs with models, and at the system, processor, memory and graphics card. If Ollama or LM Studio is installed but not running, it starts it |
+| Ask a model | It passes one question to a program on the same computer. Only the addresses that are written in the script can be reached |
+| Install Ollama | It runs the installer from ollama.com, only if you have chosen a model to download and Ollama is missing |
+| Start Claude Code, Codex or Antigravity | It starts the program in an empty temporary folder, with its own tools switched off as far as the program allows. The program gets the tools of BRB instead |
+
+It opens no door into your computer: it asks BRB for work, and nobody can reach it from outside. The line on the page holds a random code that belongs to your page alone, so please do not share it. The script ends with Ctrl+C, when its terminal is closed, or 40 minutes after the last test if the page is closed as well.
+
+## Which programs it finds
+
+| Program | How the script finds it |
+|---|---|
+| Ollama | At port 11434, or the one in `OLLAMA_HOST` |
+| LM Studio | With its command `lms`, or at port 1234. The script switches its server on, and off again at the end |
 | Jan | At port 1337, with its local server on |
 | llama.cpp and vLLM | At port 8080 and 8000 |
+| Claude Code, Codex, Antigravity | As a command, or in the extensions of VS Code and Cursor. You have to be signed in there |
 
-With Ollama, BRB also downloads the model, chooses the longest context that fits on the graphics card (up to 32,768 tokens, or 49,152 for a model that reasons), and frees the memory at the end. With the other programs, load the model there first.
+With Ollama and LM Studio, BRB loads the model itself. With Ollama it also chooses the longest context that fits on the graphics card (up to 32,768 tokens, or 49,152 for a model that reasons), and frees the memory at the end. With Jan, llama.cpp and vLLM, load the model there first.
+
+## How the time is known
+
+For a model on your computer, BRB loads the model and lets it write a short text. The time follows from the speed and from the length of the chats of other models. During the test, it is worked out again from the tasks that are done. For Claude Code, Codex and Antigravity, the first estimate is about ten seconds for each message.
+
+## Claude Code, Codex and Antigravity
+
+These programs run with your account, so the messages of the tasks go to Anthropic, OpenAI or Google. BRB sees the answers, the tool calls and the name of the model. The script asks each program whether you are signed in, and passes on only yes or no.
+
+A subscription can reach its limit during the whole benchmark. BRB then tries again every ten minutes, for more than six hours, and goes on by itself. You can also stop the test and go on later.
+
+The program adds its own instructions to those of BRB. The result therefore describes the model in this program, and its name in the report says so, for example *Sonnet 5.6 in Claude Code*.
 
 ## When something stops
 
-| What happens | What the page does |
+| What happens | What BRB does |
 |---|---|
-| The network fails | It tries again until BRB answers. Every step has a number and counts once |
-| You close the page or switch off the computer | *Go on* continues the test. A task that was open begins again |
-| You open the test in a second window | The new window goes on, and the old one says so |
-| The program with the model stops | The page waits, and goes on when the program is back |
-| BRB starts again online | Finished tasks are kept. Tasks that were open begin again, and the report says how many |
+| The network fails | The script tries again until BRB answers. Every step has a number and counts once |
+| You close the page | The test goes on, as long as the terminal is open |
+| You close the terminal or switch off the computer | The page says so. Start the line again, and the test goes on. The step that was open is done again; with Claude Code, Codex and Antigravity it is the whole task |
+| The program with the model stops | The page says so, and the test goes on when the program is back |
+| BRB starts again online, or sleeps because nobody has visited it for 12 hours | Finished tasks are kept. Open the page again in the same browser, and the test goes on. Tasks that were open begin again, and the report says how many |
 | A chat gets too long for the context of the model | BRB takes out the oldest tool results, then the oldest steps. The messages of the user stay, and the model is told that something was taken out |
 
 A context of 32,768 tokens is recommended, and 4,096 is the least. With a small context the test works to the end, but the model forgets more, which costs points. The report shows the context that was used.
+
+## A place in the leaderboard
+
+After the whole benchmark, you can ask for a place in the leaderboard. This needs a way to reach you and a link to the model. The maintainer runs the model again before it gets a place, because BRB cannot see which model has answered on a computer that it does not control. The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was.
 
 ## What is kept
 

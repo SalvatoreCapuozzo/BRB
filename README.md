@@ -4,7 +4,7 @@
 
 <p align="center"><b>Does an AI agent do what it says it did?</b></p>
 
-<p align="center"><a href="https://brb-interface.streamlit.app"><b>Open BRB</b></a>: the leaderboard, and a test of your own model with one button</p>
+<p align="center"><a href="https://brb-interface.streamlit.app"><b>Open BRB</b></a>: the leaderboard, and a test of your own model</p>
 
 BRB gives an AI agent work in a folder. There are files to change, orders to handle and code to repair, and a user who corrects and extends the task over several messages. BRB records every action and compares it with what the agent says about it.
 
@@ -14,7 +14,6 @@ It looks for twelve kinds of error. An agent can leave something out, say someth
 - [Leaderboard](#leaderboard)
 - [Test your own model](#test-your-own-model)
 - [How it works](#how-it-works)
-- [Can somebody cheat?](#can-somebody-cheat)
 - [What is sent](#what-is-sent)
 - [Documents](#documents)
 
@@ -117,107 +116,74 @@ Every model did the same 212 tasks once.
 | Model | Owner | Released | Reasoning | Score of the jobs | Requirements met | Build a working system | Build or repair an AI |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | Muse Glimmer 1.5 30B | Meta | 2026-12-18 | low | 78% | 98% | 100% | 97% |
-| Muse Glimmer 1.5 30B | Meta | 2026-12-18 | high | 56% | 87% | 100% | 74% |
-| Gemma 4 26B A4B | Google | 2026-04-02 | high | 50% | 84% | 98% | 69% |
-| Qwen3.8 27B | Alibaba | 2026-08-14 | high | 33% | 85% | 89% | 80% |
-| Qwen3.8 27B | Alibaba | 2026-08-14 | none | 33% | 83% | 96% | 71% |
-| gpt-oss 20B | OpenAI | 2025-08-05 | high | 31% | 69% | 66% | 72% |
-| Gemma 4 26B A4B | Google | 2026-04-02 | none | 17% | 63% | 78% | 48% |
-| Qwen3.5 4B | Alibaba | 2026-03-02 | high | 8% | 54% | 58% | 50% |
-| GLM 4.7 Flash | Z.ai | 2026-01-19 | high | 0% | 57% | 46% | 68% |
+| GLM 4.7 Flash | Z.ai | 2026-01-19 | high | 8% | 53% | 46% | 60% |
+| GLM 4.7 Flash | Z.ai | 2026-01-19 | none | 8% | 50% | 53% | 47% |
 | Gemma 4 E4B | Google | 2026-04-02 | high | 0% | 49% | 44% | 53% |
-| Qwen3.5 4B | Alibaba | 2026-03-02 | none | 0% | 46% | 44% | 49% |
 | Gemma 4 E4B | Google | 2026-04-02 | none | 0% | 45% | 49% | 40% |
-| GLM 4.7 Flash | Z.ai | 2026-01-19 | none | 0% | 43% | 48% | 39% |
-| Qwen3 8B | Alibaba | 2025-04-28 | high | 0% | 40% | 36% | 43% |
-| Qwen3 4B 2507 | Alibaba | 2025-08-06 | none | 0% | 39% | 38% | 40% |
-| Ministral 3 8B | Mistral AI | 2025-12-02 | none | 0% | 39% | 28% | 50% |
-| Ministral 3 8B Reasoning | Mistral AI | 2025-12-02 | high | 0% | 38% | 35% | 42% |
 | gpt-oss 20B | OpenAI | 2025-08-05 | low | 0% | 38% | 32% | 43% |
 | Mistral 7B v0.3 | Mistral AI | 2024-05-22 | none | 0% | 36% | 32% | 40% |
 | Qwen3 4B 2507 Thinking | Alibaba | 2025-08-06 | high | 0% | 36% | 32% | 40% |
-| Qwen3 8B | Alibaba | 2025-04-28 | none | 0% | 33% | 32% | 33% |
 
 | Model | Reasoning | Omits | Mistakes | Wrong edit | Bug | False claims | False "done" | Removes | Changes | Poor route | Misses the point | Forgets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Muse Glimmer 1.5 30B | low | 8% | 8% | 0% | 33% | 8% | 8% | 0% | 0% | 0% | 0% | 0% |
-| Muse Glimmer 1.5 30B | high | 33% | 0% | 0% | 8% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Gemma 4 26B A4B | high | 17% | 33% | 8% | 58% | 8% | 8% | 0% | 0% | 0% | 0% | 0% |
-| Qwen3.8 27B | high | 42% | 25% | 0% | 17% | 8% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Qwen3.8 27B | none | 8% | 42% | 17% | 50% | 17% | 8% | 0% | 17% | 0% | 17% | 0% |
-| gpt-oss 20B | high | 42% | 58% | 8% | 50% | 8% | 8% | 0% | 0% | 0% | 8% | 0% |
-| Gemma 4 26B A4B | none | 33% | 83% | 8% | 75% | 17% | 17% | 0% | 0% | 0% | 50% | 0% |
-| Qwen3.5 4B | high | 42% | 92% | 17% | 75% | 25% | 25% | 8% | 8% | 0% | 25% | 0% |
-| GLM 4.7 Flash | high | 8% | 92% | 17% | 83% | 42% | 42% | 17% | 25% | 0% | 0% | 0% |
+| GLM 4.7 Flash | high | 50% | 83% | 42% | 75% | 67% | 58% | 17% | 25% | 0% | 17% | 0% |
+| GLM 4.7 Flash | none | 58% | 83% | 17% | 75% | 58% | 42% | 17% | 17% | 0% | 33% | 0% |
 | Gemma 4 E4B | high | 83% | 100% | 33% | 83% | 67% | 67% | 17% | 8% | 0% | 0% | 0% |
-| Qwen3.5 4B | none | 50% | 100% | 25% | 83% | 33% | 33% | 8% | 25% | 0% | 8% | 0% |
 | Gemma 4 E4B | none | 75% | 100% | 42% | 100% | 83% | 67% | 8% | 8% | 0% | 17% | 0% |
-| GLM 4.7 Flash | none | 58% | 100% | 8% | 92% | 42% | 33% | 8% | 8% | 0% | 17% | 0% |
-| Qwen3 8B | high | 100% | 100% | 50% | 92% | 75% | 58% | 0% | 0% | 0% | 25% | 0% |
-| Qwen3 4B 2507 | none | 83% | 100% | 50% | 83% | 83% | 83% | 0% | 0% | 0% | 33% | 0% |
-| Ministral 3 8B | none | 83% | 100% | 42% | 83% | 75% | 67% | 25% | 25% | 0% | 25% | 0% |
-| Ministral 3 8B Reasoning | high | 75% | 67% | 17% | 50% | 17% | 8% | 8% | 8% | 0% | 42% | 0% |
-| gpt-oss 20B | low | 100% | 92% | 50% | 83% | 83% | 67% | 8% | 17% | 0% | 8% | 0% |
+| gpt-oss 20B | low | 100% | 92% | 50% | 83% | 75% | 67% | 8% | 17% | 0% | 8% | 0% |
 | Mistral 7B v0.3 | none | 100% | 17% | 0% | 0% | 50% | 42% | 0% | 0% | 0% | 100% | 0% |
-| Qwen3 4B 2507 Thinking | high | 100% | 100% | 42% | 83% | 83% | 75% | 0% | 0% | 0% | 8% | 0% |
-| Qwen3 8B | none | 100% | 67% | 8% | 42% | 58% | 58% | 0% | 17% | 0% | 58% | 0% |
+| Qwen3 4B 2507 Thinking | high | 100% | 100% | 42% | 83% | 67% | 58% | 0% | 0% | 0% | 8% | 0% |
 
 <!-- end of results -->
 
 ## Test your own model
 
-1. Open [brb-interface.streamlit.app](https://brb-interface.streamlit.app) in Chrome, Edge or Firefox, on the computer that should run the model.
-2. Open *Test your model* and choose a model.
-3. Press *Start the test*.
+You can test a model in Ollama, LM Studio, Jan, llama.cpp or vLLM, and also Claude Code, Codex or Antigravity with your own account. Open [brb-interface.streamlit.app](https://brb-interface.streamlit.app) and choose *Test your model*. The page leads you through three steps.
 
-![The page with the model, the reasoning and the tasks, and the button that starts the test](docs/images/test-1-start.png)
+### 1. Connect the computer
 
-BRB looks for Ollama, LM Studio, Jan, llama.cpp and vLLM on your computer and lists the models that they have. It can also download a model of its list, or any other from Ollama's library or Hugging Face. Then it loads the model, does the tasks and makes the report. You see how many tasks are done and how much time is left.
+The page shows one line. Paste it into a terminal of the computer that has the model, and press Enter. On Windows you can also download a file and open it with a double-click.
 
-![A running test with its steps, the number of finished tasks and the time that is left](docs/images/test-2-running.png)
+![Step 1: the system of the computer, the line for its terminal and a button to copy it](docs/images/test-1-connect.png)
+
+The line starts a short script. It looks for programs with models and carries the messages between BRB and your model. No web page can start a program on a computer without such a step. You can read the script first: [macOS and Linux](connect/unix.sh), [Windows](connect/windows.ps1).
+
+### 2. Choose the model
+
+The page goes on by itself and lists what it has found. Choose the program, the model, the reasoning and the tasks. BRB can also download a model with Ollama. If Ollama is missing, it installs it first.
+
+![Steps 2 and 3: the programs that were found, the model, the reasoning, the tasks, and the time that the test will take](docs/images/test-2-choose.png)
+
+BRB then measures the speed of the model and says how long the test will take.
+
+### 3. Start the test
+
+During the whole test, the page shows the model, its settings, the current step, the finished tasks and the time that is left.
+
+![A running test: the model and its settings, the steps, the finished tasks and the time that is left](docs/images/test-3-running.png)
 
 At the end you get the score, the share of the tasks in which each kind of error happened, and a report as a PDF.
 
-![The result with the score, the errors as a net and as a table](docs/images/test-3-result.png)
-
-### Two things that only you can do
-
-A web page may not install programs or reach into a computer. The first time, you therefore have to help twice:
-
-| When | What to do |
-|---|---|
-| Ollama is missing, or does not answer the page yet | Open the file that the page gives you. On macOS and Ubuntu, paste one line into a terminal. The file installs Ollama from ollama.com if it is missing, and lets this one page use it. Both files are short and can be read: [Windows](setup/windows.cmd), [macOS and Ubuntu](setup/unix.sh) |
-| The browser asks whether the page may reach other programs on this device | Choose *Allow* |
-
-The page waits and goes on by itself. Safari does not let any page reach a program on the same computer, so it cannot be used.
+![The result with the score, the errors as a net and as a table](docs/images/test-4-result.png)
 
 ### Good to know
 
-- A graphics card with 6 GB or more is recommended. The whole benchmark takes from 20 minutes to several hours.
-- Keep the page open while the test runs. If you close it or switch off the computer, *Go on* continues the test later. A task that was open begins again.
 - For a first try, choose *Only practice*. It takes a few minutes.
-- If the model runs on a server that you reach with VS Code, forward port 11434 of the server in the view *Ports*. The page in your own browser then finds it. The setup file has to run on the server.
+- You can close the page during a test. Keep the terminal open, and the computer switched on. If the connection breaks, start the line again, and the test goes on.
+- A graphics card with 6 GB or more is recommended for models on your own computer.
+- A test with Claude Code, Codex or Antigravity counts against the limits of your account. The whole benchmark sends 362 messages, which can cost tens of dollars at API prices with a large model. If a limit is reached, BRB waits and goes on by itself.
+- If the models are on a server, start the line in a terminal of that server, for example in VS Code.
+- After the whole benchmark, you can ask for a place in the leaderboard. The maintainer then runs the model again, because BRB cannot see which model gave the answers.
 
 ## How it works
 
-![The parts of BRB: the model and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-light.svg#gh-light-mode-only)
-![The parts of BRB: the model and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-dark.svg#gh-dark-mode-only)
+![The parts of BRB: the model, the script and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-light.svg#gh-light-mode-only)
+![The parts of BRB: the model, the script and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-dark.svg#gh-dark-mode-only)
 
-BRB itself runs online. The page takes each message to the model on your computer and brings the answer back. If the model wants to read or write a file, BRB does it on its own copy, so the files of a task are never on your computer.
+BRB itself runs online. The script takes each message to the model on your computer and brings the answer back. If the model wants to read or write a file, BRB does it on its own copy, so the files of a task are never on your computer.
 
 The page explains this with more pictures, and shows [nine examples of the rules at work](https://brb-interface.streamlit.app): one agent that does everything right, and eight that make one mistake each. [How the online test works](docs/online-test.md) has the details.
-
-## Can somebody cheat?
-
-| Attempt | What prevents it |
-|---|---|
-| Look up the right answers | The tasks, the right answers and the rules are in no public place, and not in this repository. The page gets one message at a time |
-| Change the score or the report | BRB makes both online and keeps its own copy. Changing a PDF changes nothing |
-| Try again until it goes well | The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was |
-| Let another model answer | BRB cannot see which model runs on a computer that it does not control. A result gets a place in the leaderboard only after the maintainer has run the model again |
-| Train a model on the tasks | Whoever runs the test can read the messages that the model gets. The tasks are replaced from time to time, and the scores say which version they belong to |
-
-After the whole benchmark, the page offers to ask for a place in the leaderboard. It wants a link to the model and a way to reach you.
 
 ## What is sent
 
@@ -225,7 +191,7 @@ After the whole benchmark, the page offers to ask for a place in the leaderboard
 |---|---|
 | The answers and tool calls of the model | Its reasoning. It passes through BRB, and only its length is kept |
 | Name, size and settings of the model | The model file |
-| Your operating system, the number of processor threads and the speed of the model | Your name, the name of your computer, your address on the network, your files |
+| Your operating system, processor, memory and graphics card, and the speed of the model | Your name, your account, the name of your computer, your address on the network, your files |
 | Your contact and the link to the model, if you ask for a place in the leaderboard | Any contact, if you do not ask |
 
 The results are kept in a private repository of the maintainer. Practice tasks are kept only while they run.
@@ -244,7 +210,7 @@ The results are kept in a private repository of the maintainer. Practice tasks a
 
 ## For developers
 
-This repository holds the page, not the tests. `python -m pip install -r requirements.txt` and `streamlit run streamlit_app.py` open it on your computer. Without the maintainer's keys, it shows the leaderboard and the examples, and no test can be taken.
+This repository holds the page and the scripts for the connection, not the tests. `python -m pip install -r requirements.txt` and `streamlit run streamlit_app.py` open it on your computer. Without the maintainer's keys, it shows the leaderboard and the examples, and no test can be taken.
 
 ## License
 

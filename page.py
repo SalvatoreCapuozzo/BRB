@@ -84,14 +84,14 @@ with wrong:
 
 with own:
     offer = private_side.offer()
-    st.markdown(f"Choose a model and press the button. BRB runs online, and your model answers on your computer. A test with all {sum(count.values())} tasks takes from 20 minutes to several hours, depending on the model and the computer.")
+    st.markdown("Test a model that runs on your computer, or Claude Code, Codex or Antigravity with your own account. BRB runs online, gives the tasks and checks the work. At the end you get the score, the errors and a report as a PDF.")
     if private_side.closed():
         st.info(private_side.CLOSED)
-    panel("test")(key="test", data={"models": load("models"), "errors": errors, "ready": bool(offer), "full": offer["full"] if offer else True, "tasks": offer["tasks"] if offer else {"full": sum(count.values()), "try": 7}})
+    panel("test")(key="test", data={"errors": errors, "ready": bool(offer), "full": offer["full"] if offer else True, "tasks": offer["tasks"] if offer else {"full": sum(count.values()), "try": 7}})
 
 with how:
     st.subheader("Where everything runs")
-    st.markdown("BRB runs online, on Streamlit. Your computer only runs the model. This page connects the two: it takes each message from BRB, gives it to the model and brings the answer back. The files of a task are never on your computer. The model asks for a tool, for example to write a file, and BRB does it on its own copy.")
+    st.markdown("BRB runs online, on Streamlit. Your computer only runs the model. A short script, which you start in a terminal, connects the two: it takes each message from BRB, gives it to the model and brings the answer back. The files of a task are never on your computer. The model asks for a tool, for example to write a file, and BRB does it on its own copy. Claude Code, Codex and Antigravity work in the same way: they get only the tools of BRB, and their own tools are switched off.")
     picture("how-online", "The parts of BRB and what passes between them")
     st.subheader("What happens in a task")
     st.markdown("BRB plays the user. It sends a message, and the model works with tools until it answers. Then BRB compares everything and sends the next message, which often corrects or extends the first one.")
@@ -133,17 +133,6 @@ with how:
     st.subheader("How the score is made")
     st.markdown("Each task counts 1, 2/3 or 0. The mean of each kind of task is taken first, and the BRB score is the mean of the three. So the many simple tasks do not outweigh the few complex ones.")
     picture("how-score", "From single tasks to the BRB score")
-    st.subheader("Can somebody cheat?")
-    st.markdown(f"""
-| Attempt | What prevents it |
-|---|---|
-| Look up the right answers | The tasks, the right answers and the rules are in no public place. This page gets one message at a time, and never a verdict on a single task |
-| Change the score or the report | BRB makes both online and keeps its own copy. Changing a PDF changes nothing |
-| Try again until it goes well | The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was |
-| Let another model answer | BRB cannot see which model runs on a computer that it does not control. A result therefore gets a place in the leaderboard only after the maintainer has run the model again |
-| Train a model on the tasks | Whoever runs the test can read the messages that the model gets. The tasks are replaced from time to time, and the scores say which version they belong to |
-
-The numbers on this page belong to version {d['rules'].get('version', '')} of the rules and were published on {d['date']}. The [fingerprints]({address['repository']}/blob/main/docs/hashes.json) of the rules and tasks show later that nothing was changed.
-""")
+    st.markdown(f"The numbers on this page belong to version {d['rules'].get('version', '')} of the rules and were published on {d['date']}. The [fingerprints]({address['repository']}/blob/main/docs/hashes.json) of the rules and tasks show later that nothing was changed.")
     st.subheader("What is stored")
-    st.markdown("Practice tasks are kept only while they run. For the whole benchmark, BRB stores the chats, the name and settings of the model, your operating system, the speed of the model and the reports in a private place. It does not store your name or your address on the network. If you ask for a place in the leaderboard, it also stores the contact that you write.")
+    st.markdown("Practice tasks are kept only while they run. For the whole benchmark, BRB stores the chats, the name and settings of the model, the reports, and what your computer is: its system, processor, memory and graphics card, and the speed of the model. All of this is in a private place. It does not store your name, your account or your address on the network. If you ask for a place in the leaderboard, it also stores the contact that you write.")

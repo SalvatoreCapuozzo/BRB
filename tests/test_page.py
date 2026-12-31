@@ -1,4 +1,4 @@
-"""The page, its data, its scripts and the files that set Ollama up."""
+"""The page, its data, its scripts and the ways into the app."""
 import asyncio
 import json
 import re
@@ -43,28 +43,34 @@ def test_the_examples_show_one_clean_task_and_errors(page):
         assert not page.segmented_control[0].set_value(e["name"]).run().exception
 
 
-def test_every_offered_model_has_a_size_and_ways_to_reason():
-    offers = {k: m for k, m in data("models").items() if m.get("offer")}
-    assert len(offers) >= 5 and all(m["gb"] > 0 and (m["values"] is None or any(m["values"])) for m in offers.values())
+def test_the_scripts_hold_the_address_of_the_app_and_the_code_of_the_page():
+    from streamlit_app import CONNECT, HOME, address, connect
+
+    def get(name, code="c" * 24, host=""):
+        return asyncio.run(connect(Request({"type": "http", "method": "GET", "path_params": {"name": name, "code": code}, "headers": [(b"host", host.encode())]}))).body.decode()
+
+    for name in CONNECT:
+        for host, where in (("brb.example", f"{HOME}/~/+"), ("localhost:8501", "http://localhost:8501"), ("localhost:1\" & calc", f"{HOME}/~/+")):
+            text = get(name, host=host)
+            assert where in text and "c" * 24 in text and "__ADDRESS__" not in text and "__CODE__" not in text and "calc" not in text
+    assert address("evil.example") == f"{HOME}/~/+" and "not complete" in get("page.py") and "not complete" in get("unix.sh", code="$(calc)" + "c" * 20)
+    assert get("brb-connect.cmd").count("\r\n") == get("brb-connect.cmd").count("\n")
 
 
-def test_the_setup_files_hold_the_address_of_the_page():
-    from streamlit_app import HOME, SETUP, page_of, setup
+def test_without_keys_the_script_and_the_programs_get_an_empty_answer():
+    import streamlit_app as app
 
-    def get(name, host=""):
-        return asyncio.run(setup(Request({"type": "http", "method": "GET", "path_params": {"name": name}, "headers": [(b"host", host.encode())]}))).body.decode()
+    def post(route, data, path=None, query=b""):
+        async def receive():
+            return {"type": "http.request", "body": data, "more_body": False}
 
-    for name in SETUP:
-        for host, address in (("brb.example", HOME), ("localhost:8501", "http://localhost:8501"), ("localhost:1\" & calc", HOME)):
-            text = get(name, host)
-            assert address in text and "__PAGE__" not in text and "calc" not in text
-    assert page_of("evil.example") == HOME and json.loads(get("page.py"))["ok"] is False
-    assert (ROOT / "setup" / "windows.cmd").read_bytes().count(b"\r\n") == (ROOT / "setup" / "windows.cmd").read_bytes().count(b"\n")
+        return asyncio.run(route(Request({"type": "http", "method": "POST", "path_params": path or {}, "query_string": query, "headers": []}, receive)))
 
-
-@pytest.mark.skipif(not shutil.which("sh"), reason="there is no sh here")
-def test_the_setup_script_for_macos_and_ubuntu_can_be_read():
-    assert subprocess.run(["sh", "-n", "setup/unix.sh"], cwd=ROOT).returncode == 0 and b"\r" not in (ROOT / "setup" / "unix.sh").read_bytes()
+    assert post(app.link, b"\xff\x00", {"code": "c" * 24, "what": "next"}, b"number=0&status=-").body == b""
+    assert post(app.tools, b'{"id": 1, "method": "ping"}', {"token": "x"}).body == b""
+    for body in (b"no", b"[" * 100_000, b'{"do": "script"}', b'{"do": "tools"}', b"[1]"):
+        got = post(app.brb, body)
+        assert got.status_code == 200 and json.loads(got.body)["ok"] is False
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="there is no Node.js here")
@@ -76,7 +82,7 @@ def test_the_scripts_of_the_page_can_be_read(tmp_path, name):
     assert done.returncode == 0, done.stderr
 
 
-def test_the_page_asks_only_this_computer_and_brb():
+def test_the_page_asks_only_brb():
     """The scripts name no other place on the network."""
     text = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "panel").glob("*.js"))
-    assert {m for m in re.findall(r"https?://([\w.-]+)", text)} <= {"127.0.0.1", "www.w3.org"}
+    assert {m for m in re.findall(r"https?://([\w.-]+)", text)} <= {"www.w3.org"}

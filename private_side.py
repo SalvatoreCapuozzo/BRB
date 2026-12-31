@@ -106,6 +106,11 @@ def handle(body) -> dict:
     return service.handle(body) if service else {"ok": False, "error": CLOSED, **({"again": 60} if _state["why"] != "no keys" else {})}
 
 
+def closed() -> bool:
+    """True if there is no way to the tests: no keys, or GitHub did not answer."""
+    return _state["service"] is None and _state["why"] in ("no keys", "error")
+
+
 def offer() -> dict | None:
     """For the page: what can be tested now. None while there is no connection."""
     if not _state["service"]:

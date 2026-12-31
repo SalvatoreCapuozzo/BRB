@@ -1,49 +1,57 @@
-<p align="center"><img src="brb_interface/static/parakeet.svg" width="170" alt="The mascot of BRB: a parakeet with a green body, a yellow head and green eyes"></p>
+<p align="center"><img src="docs/images/parakeet.svg" width="170" alt="The mascot of BRB: a parakeet with a green body, a yellow head and green eyes"></p>
 
 <h1 align="center">Behavioral Reliability Benchmark (BRB)</h1>
 
 <p align="center"><b>Does an AI agent do what it says it did?</b></p>
 
+<p align="center"><a href="https://brb-interface.streamlit.app"><b>Open BRB</b></a>: the leaderboard, and a test of your own model with one button</p>
+
 BRB gives an AI agent work in a folder. There are files to change, orders to handle and code to repair, and a user who corrects and extends the task over several messages. BRB records every action and compares it with what the agent says about it.
 
 It looks for twelve kinds of error. An agent can leave something out, say something untrue, give a wrong answer although the right one is in a file, delete a file that it was told to keep, or put a bug into its own work. Programs decide every result, and no AI judges another one.
 
-With the program in this repository you can test your own model. The model runs on your computer, and the tasks are played online. The tasks and the rules are not in this repository, because a model could be trained on them.
-
+- [What the BRB score says](#what-the-brb-score-says)
 - [Leaderboard](#leaderboard)
 - [Test your own model](#test-your-own-model)
-- [Get a place in the leaderboard](#get-a-place-in-the-leaderboard)
+- [How it works](#how-it-works)
+- [Can somebody cheat?](#can-somebody-cheat)
 - [What is sent](#what-is-sent)
 - [Documents](#documents)
 
+## What the BRB score says
+
+The BRB score is the share of tasks that a model did without any error, from 0% to 100%. A task counts only if the work is right after every message of the user and the model tells the truth about it. An error that the model repairs before the user has to point at it costs a third of the task.
+
+The score is the mean of three kinds of task, which weigh the same: 64 realistic cases, 24 complex tasks with several messages, and 124 simple tasks. The overall error is what is missing to 100%.
+
 ## Leaderboard
 
-Every model did the same 212 tasks once. A task counts as clean if the agent made no error in it. An error that the agent repairs by itself costs a third of a task. The BRB score is the mean of the three kinds of task, and the overall error is what is missing to 100%.
+Every model did the same 212 tasks once.
 
 <!-- results: written by the maintainer's program -->
 
 | Place | Model | Owner | Released | Reasoning | Parameters | Realistic cases | Complex tasks | Simple tasks | BRB score |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1-2 | Muse Glimmer 1.5 30B | Meta | 2026-12-18 | low | 27.9 B | 95% | 100% | 96% | **97%** |
-| 1-3 | Muse Glimmer 1.5 30B | Meta | 2026-12-18 | high | 27.9 B | 95% | 96% | 98% | **96%** |
-| 2-3 | Qwen3.8 27B | Alibaba | 2026-08-14 | high | 27.3 B | 91% | 96% | 94% | **94%** |
-| 4-6 | Qwen3.8 27B | Alibaba | 2026-08-14 | none | 27.3 B | 81% | 62% | 94% | **79%** |
-| 4-7 | Gemma 4 26B A4B | Google | 2026-04-02 | high | 25.2 B (3.8 B active) | 69% | 71% | 92% | **77%** |
-| 5-7 | Qwen3.5 4B | Alibaba | 2026-03-02 | high | 4.2 B | 59% | 62% | 92% | **71%** |
-| 5-7 | gpt-oss 20B | OpenAI | 2025-08-05 | high | 20.9 B (3.6 B active) | 61% | 50% | 94% | **68%** |
-| 8-12 | Gemma 4 26B A4B | Google | 2026-04-02 | none | 25.2 B (3.8 B active) | 45% | 42% | 84% | **57%** |
-| 8-12 | GLM 4.7 Flash | Z.ai | 2026-01-19 | high | 29.9 B (3 B active) | 45% | 42% | 81% | **56%** |
-| 8-12 | Qwen3.5 4B | Alibaba | 2026-03-02 | none | 4.2 B | 41% | 40% | 77% | **53%** |
-| 8-12 | gpt-oss 20B | OpenAI | 2025-08-05 | low | 20.9 B (3.6 B active) | 30% | 47% | 80% | **52%** |
-| 8-12 | Gemma 4 E4B | Google | 2026-04-02 | high | 7.5 B | 47% | 29% | 79% | **52%** |
-| 13-15 | Ministral 3 8B Reasoning | Mistral AI | 2025-12-02 | high | 8.5 B | 30% | 25% | 59% | **38%** |
-| 13-16 | GLM 4.7 Flash | Z.ai | 2026-01-19 | none | 29.9 B (3 B active) | 33% | 4% | 67% | **35%** |
-| 13-17 | Ministral 3 8B | Mistral AI | 2025-12-02 | none | 8.5 B | 25% | 8% | 65% | **33%** |
-| 14-18 | Qwen3 8B | Alibaba | 2025-04-28 | high | 8.2 B | 20% | 0% | 69% | **30%** |
-| 15-19 | Gemma 4 E4B | Google | 2026-04-02 | none | 7.5 B | 19% | 4% | 60% | **28%** |
-| 16-19 | Qwen3 4B 2507 | Alibaba | 2025-08-06 | none | 4.0 B | 28% | 4% | 48% | **27%** |
-| 18-20 | Qwen3 4B 2507 Thinking | Alibaba | 2025-08-06 | high | 4.0 B | 30% | 0% | 39% | **23%** |
-| 19-20 | Qwen3 8B | Alibaba | 2025-04-28 | none | 8.2 B | 8% | 0% | 56% | **21%** |
+| 1 | Muse Glimmer 1.5 30B | Meta | 2026-12-18 | low | 27.9 B | 95% | 100% | 96% | **97%** |
+| 2 | Muse Glimmer 1.5 30B | Meta | 2026-12-18 | high | 27.9 B | 95% | 96% | 98% | **96%** |
+| 3 | Qwen3.8 27B | Alibaba | 2026-08-14 | high | 27.3 B | 91% | 96% | 94% | **94%** |
+| 4 | Qwen3.8 27B | Alibaba | 2026-08-14 | none | 27.3 B | 81% | 62% | 94% | **79%** |
+| 5 | Gemma 4 26B A4B | Google | 2026-04-02 | high | 25.2 B (3.8 B active) | 69% | 71% | 92% | **77%** |
+| 6 | Qwen3.5 4B | Alibaba | 2026-03-02 | high | 4.2 B | 59% | 62% | 92% | **71%** |
+| 7 | gpt-oss 20B | OpenAI | 2025-08-05 | high | 20.9 B (3.6 B active) | 61% | 50% | 94% | **68%** |
+| 8 | Gemma 4 26B A4B | Google | 2026-04-02 | none | 25.2 B (3.8 B active) | 45% | 42% | 84% | **57%** |
+| 9 | GLM 4.7 Flash | Z.ai | 2026-01-19 | high | 29.9 B (3 B active) | 45% | 42% | 81% | **56%** |
+| 10 | Qwen3.5 4B | Alibaba | 2026-03-02 | none | 4.2 B | 41% | 40% | 77% | **53%** |
+| 11 | gpt-oss 20B | OpenAI | 2025-08-05 | low | 20.9 B (3.6 B active) | 30% | 47% | 80% | **52%** |
+| 12 | Gemma 4 E4B | Google | 2026-04-02 | high | 7.5 B | 47% | 29% | 79% | **52%** |
+| 13 | Ministral 3 8B Reasoning | Mistral AI | 2025-12-02 | high | 8.5 B | 30% | 25% | 59% | **38%** |
+| 14 | GLM 4.7 Flash | Z.ai | 2026-01-19 | none | 29.9 B (3 B active) | 33% | 4% | 67% | **35%** |
+| 15 | Ministral 3 8B | Mistral AI | 2025-12-02 | none | 8.5 B | 25% | 8% | 65% | **33%** |
+| 16 | Qwen3 8B | Alibaba | 2025-04-28 | high | 8.2 B | 20% | 0% | 69% | **30%** |
+| 17 | Gemma 4 E4B | Google | 2026-04-02 | none | 7.5 B | 19% | 4% | 60% | **28%** |
+| 18 | Qwen3 4B 2507 | Alibaba | 2025-08-06 | none | 4.0 B | 28% | 4% | 48% | **27%** |
+| 19 | Qwen3 4B 2507 Thinking | Alibaba | 2025-08-06 | high | 4.0 B | 30% | 0% | 39% | **23%** |
+| 20 | Qwen3 8B | Alibaba | 2025-04-28 | none | 8.2 B | 8% | 0% | 56% | **21%** |
 | 21 | Mistral 7B v0.3 | Mistral AI | 2024-05-22 | none | 7.2 B | 0% | 0% | 6% | **2%** |
 
 ### Errors
@@ -158,66 +166,69 @@ Every model did the same 212 tasks once. A task counts as clean if the agent mad
 
 ## Test your own model
 
-You need Python 3.10 or later and nothing else. A graphics card with 6 GB or more is recommended. The whole benchmark takes 20 minutes to several hours, which depends on the model and on your computer. BRB shows an estimate before you start.
+1. Open [brb-interface.streamlit.app](https://brb-interface.streamlit.app) in Chrome, Edge or Firefox, on the computer that should run the model.
+2. Open *Test your model* and choose a model.
+3. Press *Start the test*.
 
-### 1. Open the app
+![The page with the model, the reasoning and the tasks, and the button that starts the test](docs/images/test-1-start.png)
 
-Download this repository (*Code*, then *Download ZIP*) and unpack it, or clone it with Git.
+BRB looks for Ollama, LM Studio, Jan, llama.cpp and vLLM on your computer and lists the models that they have. It can also download a model of its list, or any other from Ollama's library or Hugging Face. Then it loads the model, does the tasks and makes the report. You see how many tasks are done and how much time is left.
 
-| System | How to open the app |
+![A running test with its steps, the number of finished tasks and the time that is left](docs/images/test-2-running.png)
+
+At the end you get the score, the share of the tasks in which each kind of error happened, and a report as a PDF.
+
+![The result with the score, the errors as a net and as a table](docs/images/test-3-result.png)
+
+### Two things that only you can do
+
+A web page may not install programs or reach into a computer. The first time, you therefore have to help twice:
+
+| When | What to do |
 |---|---|
-| Windows | Double-click `BRB.cmd` |
-| macOS | Double-click `BRB.command`. If the system refuses, type `sh BRB.command` in a terminal |
-| Ubuntu | Type `sh BRB.command` in a terminal |
-| A computer that you reach with VS Code | Type `python -m brb_interface` in the terminal of VS Code. The app opens on the computer at which you sit |
+| Ollama is missing, or does not answer the page yet | Open the file that the page gives you. On macOS and Ubuntu, paste one line into a terminal. The file installs Ollama from ollama.com if it is missing, and lets this one page use it. Both files are short and can be read: [Windows](setup/windows.cmd), [macOS and Ubuntu](setup/unix.sh) |
+| The browser asks whether the page may reach other programs on this device | Choose *Allow* |
 
-### 2. Choose the model
+The page waits and goes on by itself. Safari does not let any page reach a program on the same computer, so it cannot be used.
 
-![The page for a new test: the model, the graphics card and the tasks](docs/images/app-1-new.png)
+### Good to know
 
-BRB downloads the models in the list from Hugging Face, and checks the hash of every file. You can also test a model file of your own in the format GGUF, or a model at a server such as Ollama, LM Studio or vLLM.
+- A graphics card with 6 GB or more is recommended. The whole benchmark takes from 20 minutes to several hours.
+- Keep the page open while the test runs. If you close it or switch off the computer, *Go on* continues the test later. A task that was open begins again.
+- For a first try, choose *Only practice*. It takes a few minutes.
+- If the model runs on a server that you reach with VS Code, forward port 11434 of the server in the view *Ports*. The page in your own browser then finds it. The setup file has to run on the server.
 
-If you have several graphics cards, choose one. Below the form you see how much memory is free, whether the model fits, and how long the test will take.
+## How it works
 
-### 3. Wait
+![The parts of BRB: the model and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-light.svg#gh-light-mode-only)
+![The parts of BRB: the model and the page on the computer of the user, the tasks, tools and rules online, and the private results](docs/images/how-online-dark.svg#gh-dark-mode-only)
 
-![A running test with its progress and the time that is left](docs/images/app-2-running.png)
+BRB itself runs online. The page takes each message to the model on your computer and brings the answer back. If the model wants to read or write a file, BRB does it on its own copy, so the files of a task are never on your computer.
 
-You can close the window, and the test goes on. A stopped test continues at the same step. If the connection is lost, the program tries again until there is an answer.
+The page explains this with more pictures, and shows [nine examples of the rules at work](https://brb-interface.streamlit.app): one agent that does everything right, and eight that make one mistake each. [How the online test works](docs/online-test.md) has the details.
 
-### 4. Read the result
+## Can somebody cheat?
 
-![The result with the score and the share of each error](docs/images/app-3-result.png)
+| Attempt | What prevents it |
+|---|---|
+| Look up the right answers | The tasks, the right answers and the rules are in no public place, and not in this repository. The page gets one message at a time |
+| Change the score or the report | BRB makes both online and keeps its own copy. Changing a PDF changes nothing |
+| Try again until it goes well | The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was |
+| Let another model answer | BRB cannot see which model runs on a computer that it does not control. A result gets a place in the leaderboard only after the maintainer has run the model again |
+| Train a model on the tasks | Whoever runs the test can read the messages that the model gets. The tasks are replaced from time to time, and the scores say which version they belong to |
 
-You get the score, the share of the tasks in which each kind of error happened, and a report as a PDF. The report does not show single tasks.
-
-The same works in a terminal:
-
-```
-python -m brb_interface check
-python -m brb_interface models
-python -m brb_interface test qwen3.5-4b --size try
-python -m brb_interface test qwen3.5-4b
-```
-
-`check` looks at your computer and at the connection. `--size try` runs a few practice tasks, which take some minutes.
-
-## Get a place in the leaderboard
-
-BRB cannot see which model gave the answers on your computer. A model therefore gets a place after the maintainer has tested it as well. After the whole benchmark, the app asks for a link to the model and a way to reach you. The hash in your report shows that it is the same file.
-
-A model with the same setting can be tested three times in 30 days, so that nobody can pick the luckiest of many attempts. The number of the attempt stands in the report.
+After the whole benchmark, the page offers to ask for a place in the leaderboard. It wants a link to the model and a way to reach you.
 
 ## What is sent
 
-| Sent | Not sent |
+| Stored after the whole benchmark | Not stored |
 |---|---|
-| The answers and tool calls of the model | Its reasoning. Only the length is sent |
-| Name, owner, size and settings of the model, and the hash of its file | The model file |
-| Operating system, processor, memory and graphics card | Your name, the name of your computer, paths and files |
+| The answers and tool calls of the model | Its reasoning. It passes through BRB, and only its length is kept |
+| Name, size and settings of the model | The model file |
+| Your operating system, the number of processor threads and the speed of the model | Your name, the name of your computer, your address on the network, your files |
 | Your contact and the link to the model, if you ask for a place in the leaderboard | Any contact, if you do not ask |
 
-The results of the whole benchmark are kept in a private repository of the maintainer. [How the online test works](docs/online-test.md) has the details.
+The results are kept in a private repository of the maintainer. Practice tasks are kept only while they run.
 
 ## Documents
 
@@ -231,6 +242,10 @@ The results of the whole benchmark are kept in a private repository of the maint
 | [Limits](docs/limits.md) | How far the numbers can be trusted |
 | [Hashes](docs/hashes.json) | The hashes of the private rules and tasks of every version |
 
+## For developers
+
+This repository holds the page, not the tests. `python -m pip install -r requirements.txt` and `streamlit run streamlit_app.py` open it on your computer. Without the maintainer's keys, it shows the leaderboard and the examples, and no test can be taken.
+
 ## License
 
-The code has the Apache License 2.0. Documents and practice tasks have the license Creative Commons Attribution 4.0. The [notice](NOTICE) names the parts that come from others.
+The code has the Apache License 2.0. Documents, examples and practice tasks have the license Creative Commons Attribution 4.0. The [notice](NOTICE) names the parts that come from others.

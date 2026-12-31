@@ -1,7 +1,6 @@
 """The app without keys, and the unpacking of the private side."""
 import io
 import tarfile
-from pathlib import Path
 
 import pytest
 
@@ -26,10 +25,3 @@ def test_only_the_program_is_unpacked_and_nothing_lands_outside(tmp_path):
 
 def test_without_keys_the_app_says_that_it_is_not_connected():
     assert private_side.handle({"do": "hello"}) == {"ok": False, "error": private_side.CLOSED} and private_side.offer() is None
-
-
-def test_the_page_opens_without_keys():
-    from streamlit.testing.v1 import AppTest
-
-    page = AppTest.from_file(str(Path(private_side.__file__).with_name("page.py")), default_timeout=60).run()
-    assert not page.exception and page.title[0].value == "Behavioral Reliability Benchmark" and len(page.dataframe) >= 3

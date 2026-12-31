@@ -1,16 +1,10 @@
 Behavioral Reliability Benchmark (BRB), public part
 
-Code (brb_interface/, tests/, *.py): Apache License 2.0, see LICENSE.
-Documents (*.md, docs/) and practice tasks (practice/): Creative Commons Attribution 4.0, see
-LICENSE-DOCS-AND-PRACTICE.
+Code (*.py, panel/, setup/, tests/): Apache License 2.0, see LICENSE.
+Documents (*.md, docs/), examples (data/examples.json) and practice tasks (practice/): Creative Commons
+Attribution 4.0, see LICENSE-DOCS-AND-PRACTICE.
 
 The scored tasks and the rules are not part of this repository and are not licensed.
 
-Included from others:
-- brb_interface/manifests/templates/mistral-7b-v0.3.jinja: chat template from
-  mistralai/Mistral-7B-Instruct-v0.3 (Apache-2.0), changed as its first line says.
-- brb_interface/manifests/templates/ministral-3-8b-reasoning.jinja: chat template from
-  mistralai/Ministral-3-8B-Reasoning-2512 (Apache-2.0), changed as its first line says.
-
-Not included, downloaded on request from their publishers under their own licences: llama.cpp (MIT) and
-the model weights listed in brb_interface/manifests/models.json.
+Not included: Ollama (MIT), which setup/windows.cmd and setup/unix.sh install from ollama.com, and the models
+that Ollama downloads on request from their publishers under their own licences.

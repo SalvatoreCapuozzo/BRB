@@ -8,11 +8,9 @@ __pycache__/
 build/
 dist/
 
-# what the program makes on a computer: tests, models, logs
+# results and models never belong here
 brb_data/
 *.gguf
-*.part
-brb.local.json
 
 # keys never belong in a repository
 .streamlit/secrets.toml

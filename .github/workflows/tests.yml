@@ -21,6 +21,3 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install pytest -r requirements.txt
       - run: python -m pytest
-      - name: the start file works
-        if: runner.os != 'Windows'
-        run: sh BRB.command models

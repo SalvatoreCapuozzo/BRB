@@ -10,3 +10,5 @@ primaryColor = "#1f5f6b"
 
 [theme.dark]
 primaryColor = "#7cc4cf"
+backgroundColor = "#191919"
+secondaryBackgroundColor = "#2a2a2a"

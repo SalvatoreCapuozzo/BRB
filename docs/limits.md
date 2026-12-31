@@ -7,4 +7,5 @@
 - The tested files are compressed (mostly four bits for each number). The full versions of the same models may do better.
 - The model has only the tools of BRB. In a product such as Claude Code or Codex the same model gets other instructions and tools, and can behave differently.
 - In a test at home, BRB cannot see which model has answered. Such a result is shown to the person who made it, and gets no place in the leaderboard before the maintainer has repeated it.
-- In the whole jobs of version 0.3.1, a full context ended 63 of 252 jobs without points. These jobs will be repeated with a program that shortens long chats. The table of the whole jobs does not count for the BRB score, where this happened in 1 of 4,452 chats.
+- The leaderboard was made with llama.cpp and the chat template of each model's maker. Ollama and other programs prepare the chat and the list of tools in their own way, and may use another compression. The same model can therefore get another score on the page than in the leaderboard. The report names the program and its version.
+- The table of the whole jobs does not count for the BRB score. It still shows version 0.3.1, in which a full context ended 63 of 252 jobs without points. These jobs are being repeated with a program that shortens long chats.

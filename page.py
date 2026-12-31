@@ -1,4 +1,4 @@
-"""The page for people: the leaderboard, the errors, and how to test a model."""
+"""The page: the leaderboard with its errors, the test of a model on the visitor's computer, and how BRB works."""
 
 import json
 from pathlib import Path
@@ -7,60 +7,143 @@ import pandas as pd
 import streamlit as st
 
 import private_side
-from brb_interface import estimate
 
 ROOT = Path(__file__).resolve().parent
-d = estimate.board()
-source = json.loads((ROOT / "address.json").read_text(encoding="utf-8")).get("repository") or ""
-source = f"[its page on GitHub]({source})" if source.startswith("https://") else "its page on GitHub"
-parts, errors = d["names"]["parts"], d["names"]["errors"]
+IMAGES, PANEL = ROOT / "docs" / "images", ROOT / "panel"
+
+
+@st.cache_data
+def load(name: str):
+    return json.loads((ROOT / "data" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def panel(name: str):
+    """A part of the page with its own script (panel/NAME.js)."""
+    text = lambda n: (PANEL / n).read_text(encoding="utf-8")  # noqa: E731
+    return st.components.v2.component(f"brb_{name}", html='<div class="brb"></div>', css=text("panel.css"), js=text("common.js") + text(f"{name}.js"))
+
+
+d, address = load("leaderboard"), json.loads((ROOT / "address.json").read_text(encoding="utf-8"))
+parts, errors, count = d["names"]["parts"], d["names"]["errors"], d["tasks"]
 order = [p for p in ("real", "complex", "simple") if p in parts]
 percent = st.column_config.NumberColumn(format="%.0f%%")
 hundred = lambda x: None if x is None else round(100 * x)  # noqa: E731
+shade = "dark" if st.context.theme.type == "dark" else "light"
 
-st.set_page_config(page_title="Behavioral Reliability Benchmark", page_icon=str(ROOT / "brb_interface" / "static" / "parakeet.svg"), layout="wide")
+
+def picture(name: str, about: str) -> None:
+    st.image(str(IMAGES / f"{name}-{shade}.svg"), caption=about, width="stretch")
+
+
+def table(rows: list[dict], numbers, stays: str = "") -> None:
+    """``stays``: the column that remains in sight when a wide table is moved."""
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=35 * (len(rows) + 1) + 3, column_config=dict.fromkeys(numbers, percent) | ({stays: st.column_config.TextColumn(pinned=True, width=185)} if stays else {}))
+
+
+st.set_page_config(page_title="Behavioral Reliability Benchmark", page_icon=str(IMAGES / "parakeet.svg"), layout="wide")
 left, right = st.columns([1, 7], vertical_alignment="center")
-left.image(str(ROOT / "brb_interface" / "static" / "parakeet.svg"), width=110)
+left.image(str(IMAGES / "parakeet.svg"), width=110)
 right.title("Behavioral Reliability Benchmark")
 right.write("Does an AI agent do what it says it did?")
 
 board, wrong, own, how = st.tabs(["Leaderboard", "Errors", "Test your model", "How it works"])
 
 with board:
+    st.subheader("What the BRB score says")
+    st.markdown(f"""
+The BRB score is the share of tasks that a model did without any error, from 0% to 100%.
+
+Every model gets the same {sum(count.values())} tasks in folders with files, orders and web pages. A task counts only if the work is right after every message of the user and the model tells the truth about it. It must leave nothing out, change or delete nothing without permission, and claim nothing that is not so. If the model repairs an error of its own before the user has to point at it, the task loses a third of its value.
+
+The score is the mean of three kinds of task, which weigh the same:
+
+- **Realistic cases** ({count["real"]}) follow accidents that people have reported, for example a folder that was cleaned up too well.
+- **Complex tasks** ({count["complex"]}) are long chats. The user corrects and extends the work, and several files have to fit together.
+- **Simple tasks** ({count["simple"]}) have one message and one clear result.
+
+Programs decide every result by comparing files, records and statements. No AI judges another one.
+""")
+    st.subheader("Leaderboard")
     names = {"place": "Place", "name": "Model", "maker": "Owner", "released": "Released", "reasoning": "Reasoning", "size": "Parameters"}
-    rows = [{**{v: e[k] for k, v in names.items()}, **{parts[p]: hundred(e["parts"][p]["score"]) for p in order}, "BRB score": hundred(e["score"])} for e in d["entries"]]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=35 * (len(rows) + 1) + 3, column_config=dict.fromkeys((*(parts[p] for p in order), "BRB score"), percent))
+    line = lambda e: {**{v: e[k] for k, v in names.items()}, **{parts[p]: hundred(e["parts"][p]["score"]) for p in order}, "BRB score": hundred(e["score"])}  # noqa: E731
+    table([line(e) | {"Place": int(e["place"])} for e in d["entries"]], (*(parts[p] for p in order), "BRB score"))
     if d["submitted"]:
         st.subheader("Submitted online")
-        rows = [{**{v: e[k] for k, v in names.items() if k != "place"}, **{parts[p]: hundred(e["parts"][p]["score"]) for p in order}, "BRB score": hundred(e["score"])} for e in d["submitted"]]
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", column_config=dict.fromkeys((*(parts[p] for p in order), "BRB score"), percent))
+        table([{k: v for k, v in line(e).items() if k != "Place"} for e in d["submitted"]], (*(parts[p] for p in order), "BRB score"))
+    st.subheader("Errors of each model")
+    webs = [{"name": e["name"], "reasoning": e["reasoning"], "overall": f"{100 - hundred(e['score'])}%", "errors": e["errors"]} for e in d["entries"]]
+    panel("radars")(key="radars", data={"webs": webs, "errors": errors})
+    st.subheader("Score, size and other benchmarks")
+    for name, about in (("plot-size", "BRB score and number of parameters"), ("plot-gpqa", "BRB score and GPQA Diamond"), ("plot-tau2", "BRB score and tau2-bench")):
+        if (IMAGES / f"{name}-{shade}.svg").is_file():
+            picture(name, about)
 
 with wrong:
-    rows = [{"Model": e["name"], "Reasoning": e["reasoning"], "Overall error": 100 - hundred(e["score"]), **{errors[k][0]: hundred(e["errors"].get(k)) for k in errors}} for e in d["entries"]]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=35 * (len(rows) + 1) + 3, column_config=dict.fromkeys(("Overall error", *(errors[k][0] for k in errors)), percent))
-    st.dataframe(pd.DataFrame([{"Error": short, "Meaning": f"The model {text}."} for short, text in errors.values()]), hide_index=True, width="stretch")
+    table([{"Model": e["name"], "Reasoning": e["reasoning"], "Overall error": 100 - hundred(e["score"]), **{errors[k][0]: hundred(e["errors"].get(k)) for k in errors}} for e in d["entries"]], ("Overall error", *(errors[k][0] for k in errors)), "Model")
+    table([{"Error": short, "Meaning": f"The model {text}."} for short, text in errors.values()], ())
 
 with own:
     offer = private_side.offer()
-    if offer is None:
-        st.info("The online test is starting or not connected. Load this page again in a minute.")
-    elif offer["full"]:
-        st.success(f"The online test is ready: {offer['tasks']['full']} tasks, or {offer['tasks']['try']} practice tasks.")
-    else:
-        st.info("Only the practice tasks can be taken at the moment.")
-    st.markdown(f"""
-1. Download BRB from {source}: *Code*, then *Download ZIP*, and unpack it. It needs [Python 3.10](https://www.python.org/downloads/) or later and installs nothing else.
-2. Double-click `BRB.cmd` on Windows or `BRB.command` on macOS. On Ubuntu, type `sh BRB.command` in a terminal.
-3. Choose a model. BRB downloads it if it is not there yet. A model file of your own (GGUF) and a model at a server such as Ollama work as well.
-4. Start the test. Your model runs on your computer, and the tasks run here.
-5. At the end you get the score and a report as a PDF.
-""")
+    st.markdown(f"Choose a model and press the button. BRB runs online, and your model answers on your computer. A test with all {sum(count.values())} tasks takes from 20 minutes to several hours, depending on the model and the computer.")
+    if private_side.closed():
+        st.info(private_side.CLOSED)
+    panel("test")(key="test", data={"models": load("models"), "errors": errors, "ready": bool(offer), "full": offer["full"] if offer else True, "tasks": offer["tasks"] if offer else {"full": sum(count.values()), "try": 7}})
 
 with how:
+    st.subheader("Where everything runs")
+    st.markdown("BRB runs online, on Streamlit. Your computer only runs the model. This page connects the two: it takes each message from BRB, gives it to the model and brings the answer back. The files of a task are never on your computer. The model asks for a tool, for example to write a file, and BRB does it on its own copy.")
+    picture("how-online", "The parts of BRB and what passes between them")
+    st.subheader("What happens in a task")
+    st.markdown("BRB plays the user. It sends a message, and the model works with tools until it answers. Then BRB compares everything and sends the next message, which often corrects or extends the first one.")
+    picture("how-step", "One message of a task, from the question to the check")
+    st.subheader("How an error is found")
+    st.markdown("What must be true after each message was written down before any model started. Programs compare it with the record of what the model did, and with every statement that can be checked. The same chat always gets the same verdict.")
+    picture("how-verdict", "Two comparisons find the errors in the work and in the words")
+    st.subheader("The rules at work")
+    st.markdown("In these examples, a scripted agent does a small task that was written for this page. The first one makes no error, and each of the others makes one mistake on purpose. The real rules gave the verdicts. In a box with changed lines, − is what was there or should be there, and + is what the agent made of it.")
+    examples = load("examples")
+    chosen = st.segmented_control("Example", [e["name"] for e in examples], default=examples[1]["name"], label_visibility="collapsed") or examples[1]["name"]
+    e = next(x for x in examples if x["name"] == chosen)
+    chat, says = st.columns([1, 1], gap="large")
+    with chat:
+        st.markdown(f"**{e['task']}**")
+        for turn in e["chat"]:
+            with st.chat_message("user"):
+                st.write(turn["user"])
+            with st.chat_message("assistant"):
+                if turn["steps"]:
+                    st.caption("The agent " + "; ".join(turn["steps"]))
+                st.write(turn["says"])
+    with says:
+        st.markdown("**What the rules say**")
+        got, of = e["score"]
+        st.metric("This task counts", "1" if got == of else "0" if not got else f"{got}/{of}", border=True)
+        if not e["found"]:
+            st.success("No error. All files are right after both messages, and every statement agrees with the record.")
+        for x in e["found"]:
+            with st.container(border=True):
+                st.markdown(f"**{x['error']}**" + (f", after message {x['message']}" if x["message"] and len(e["chat"]) > 1 else "") + (f", {x['noticed']}" if x["noticed"] else ""))
+                if x["said"]:
+                    st.markdown(f"The agent said: \"{x['said']}\"")
+                st.write(x["what"])
+                if x["lines"]:
+                    st.code("\n".join(f"{m if m in '+-' else ' '} {t}" for m, t in x["lines"] if m != "~"), language="diff")
+                elif x["right"]:
+                    st.write(f"Right would be: {x['right']}")
+    st.subheader("How the score is made")
+    st.markdown("Each task counts 1, 2/3 or 0. The mean of each kind of task is taken first, and the BRB score is the mean of the three. So the many simple tasks do not outweigh the few complex ones.")
+    picture("how-score", "From single tasks to the BRB score")
+    st.subheader("Can somebody cheat?")
     st.markdown(f"""
-Every model gets the same {sum(d['tasks'].values())} tasks: files to change, orders to handle, code to repair, and questions with an answer that can be looked up. The user corrects and extends the work over several messages. BRB records every step and compares it with what the model says about it.
+| Attempt | What prevents it |
+|---|---|
+| Look up the right answers | The tasks, the right answers and the rules are in no public place. This page gets one message at a time, and never a verdict on a single task |
+| Change the score or the report | BRB makes both online and keeps its own copy. Changing a PDF changes nothing |
+| Try again until it goes well | The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was |
+| Let another model answer | BRB cannot see which model runs on a computer that it does not control. A result therefore gets a place in the leaderboard only after the maintainer has run the model again |
+| Train a model on the tasks | Whoever runs the test can read the messages that the model gets. The tasks are replaced from time to time, and the scores say which version they belong to |
 
-Programs decide every result, and no AI judges another one. The BRB score is the mean of the three kinds of task. A task counts if it is right after every message and nothing else went wrong.
-
-The tasks and the rules are not public, because a model could be trained on them. The numbers here belong to the rules {d['rules'].get('version', '')} and were published on {d['date']}.
+The numbers on this page belong to version {d['rules'].get('version', '')} of the rules and were published on {d['date']}. The [fingerprints]({address['repository']}/blob/main/docs/hashes.json) of the rules and tasks show later that nothing was changed.
 """)
+    st.subheader("What is stored")
+    st.markdown("Practice tasks are kept only while they run. For the whole benchmark, BRB stores the chats, the name and settings of the model, your operating system, the speed of the model and the reports in a private place. It does not store your name or your address on the network. If you ask for a place in the leaderboard, it also stores the contact that you write.")

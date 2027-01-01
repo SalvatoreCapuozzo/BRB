@@ -4,14 +4,14 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Google. Rele
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **27.97%** | **47.79%** | **90 of 212** | **131 of 1053** |
+| **27.80%** | **47.85%** | **90 of 212** | **131 of 1053** |
 | 95% interval 23-33% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
 | Kind | Tasks | Clean | Score | 95% interval |
 |---|---:|---:|---:|---:|
-| Realistic cases | 64 | 13 | 19% | 10-30% |
+| Realistic cases | 64 | 13 | 19% | 9-28% |
 | Complex tasks | 24 | 2 | 4% | 0-12% |
 | Simple tasks | 124 | 75 | 60% | 52-69% |
 
@@ -89,7 +89,7 @@ Of the 100 errors that the model put into its own work, it noticed 16 by itself 
 | Model released | 2026-04-02 |
 | First task started | 2026-12-30 15:22 UTC |
 | Last task ended | 2026-12-30 15:55 UTC |
-| Report made | 2027-01-01 10:11 UTC |
+| Report made | 2027-01-01 |
 | Working time | 33 minutes |
 | Tool calls | 1,464 |
 | Tokens written by the model | 123,881 |
@@ -102,9 +102,9 @@ Of the 100 errors that the model put into its own work, it noticed 16 by itself 
 |  |  |
 |---|---|
 | BRB | 0.1.0 |
-| Rules | 1.3.0, frozen on 2026-12-31 |
-| SHA-256 of the rules | fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3 |
-| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
+| Rules | 1.4.0, frozen on 2027-01-01 |
+| SHA-256 of the rules | a66fba00819a2a56067db12e95bde8842fca82f09cd8bab7ea9830394a3d3c27 |
+| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2027-01-01. The model did not repeat them |
 | SHA-256 of the tasks | 6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d |
 | Tasks | 64 realistic cases, 24 complex tasks, 124 simple tasks |
 

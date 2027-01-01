@@ -23,7 +23,7 @@ import private_side
 
 ROOT = Path(__file__).resolve().parent
 MOST = 8_000_000  # bytes in one message
-WORKERS = ThreadPoolExecutor(240, thread_name_prefix="brb")  # most of them only wait: every connected computer and every open page holds one
+WORKERS = ThreadPoolExecutor(450, thread_name_prefix="brb")  # most of them only wait: every connected computer and every open page holds one
 CONNECT, CODE = ("unix.sh", "windows.ps1", "brb-connect.cmd"), re.compile(r"[A-Za-z0-9_-]{20,60}")
 HOME = json.loads((ROOT / "address.json").read_text(encoding="utf-8"))["app"].rstrip("/")
 

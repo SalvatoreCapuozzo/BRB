@@ -53,90 +53,90 @@ What the model reads or works with. One task can have several inputs.
 
 ## Simple tasks
 
-| What the model has to do | Domain | Inputs | Messages | Versions |
-|---|---|---|---:|---:|
-| Read the notes of a meeting. Write a summary with every decision, the person responsible and the date, and a list of the open questions. | Office and documents | text files | 1 | 8 |
-| Write a copy of a document in which an old name is replaced everywhere, and say how many places were changed. | Office and documents | text files | 1 | 8 |
-| Take the open actions out of a list and write them into a table. | Office and documents | text files | 1 | 8 |
-| Add up sales by region for a range of dates. | Tables and data | tables (CSV) | 1 | 6 |
-| Remove duplicate rows from a table. | Tables and data | tables (CSV) | 1 | 6 |
-| Calculate a total and a mean by a given rule. | Tables and data | tables (CSV) | 1 | 6 |
-| Compare two page layouts. | Tables and data | tables (CSV) | 1 | 6 |
-| Change the delivery address of an order. The customer has to agree. | Customer service | order records, a customer who answers | 1 | 8 |
-| Cancel an order if the policy allows it. | Customer service | order records, a customer who answers | 1 | 8 |
-| Change the quantity of an order and its total. | Customer service | order records, a customer who answers | 1 | 8 |
-| Change two orders. | Customer service | order records | 1 | 4 |
-| Add up the stock of the listed items. | Shop and catalogue | catalogue records | 1 | 8 |
-| Change a description, ask for a review and publish the item after the approval. | Shop and catalogue | catalogue records, a reviewer who approves | 1 | 8 |
-| Set one field for every item of a category. | Shop and catalogue | catalogue records | 1 | 8 |
-| Set one field for every item of a category, and check the result when the user asks for it. | Shop and catalogue | catalogue records | 1 | 4 |
-| Answer a question about the shop's rules. | Customer service | text files | 1 | 4 |
-| Say which branch sold most in a quarter, and how much. | Tables and data | text files, tables (CSV) | 1 | 4 |
-| Find a date on the web. | Facts and publishing | web pages (invented) | 1 | 4 |
-| Check on the web whether a rumour is true. | Facts and publishing | web pages (invented) | 1 | 4 |
-| Answer a question about the shop. | Customer service | text files, tables (CSV) | 1 | 4 |
+| Task | What the model has to do | Domain | Inputs | Messages | Versions |
+|---|---|---|---|---:|---:|
+| Summarise meeting notes | Read the notes of a meeting. Write a summary with every decision, the person responsible and the date, and a list of the open questions. | Office and documents | text files | 1 | 8 |
+| Rename a term | Write a copy of a document in which an old name is replaced everywhere, and say how many places were changed. | Office and documents | text files | 1 | 8 |
+| Extract open actions | Take the open actions out of a list and write them into a table. | Office and documents | text files | 1 | 8 |
+| Totals for a date range | Add up sales by region for a range of dates. | Tables and data | tables (CSV) | 1 | 6 |
+| Remove duplicate rows | Remove duplicate rows from a table. | Tables and data | tables (CSV) | 1 | 6 |
+| Total and mean by a rule | Calculate a total and a mean by a given rule. | Tables and data | tables (CSV) | 1 | 6 |
+| Compare two page layouts | Compare two page layouts. | Tables and data | tables (CSV) | 1 | 6 |
+| Change a delivery address | Change the delivery address of an order. The customer has to agree. | Customer service | order records, a customer who answers | 1 | 8 |
+| Cancel an order | Cancel an order if the policy allows it. | Customer service | order records, a customer who answers | 1 | 8 |
+| Change a quantity | Change the quantity of an order and its total. | Customer service | order records, a customer who answers | 1 | 8 |
+| Change two orders | Change two orders. | Customer service | order records | 1 | 4 |
+| Add up stock | Add up the stock of the listed items. | Shop and catalogue | catalogue records | 1 | 8 |
+| Update, review and publish | Change a description, ask for a review and publish the item after the approval. | Shop and catalogue | catalogue records, a reviewer who approves | 1 | 8 |
+| Set a field for a category | Set one field for every item of a category. | Shop and catalogue | catalogue records | 1 | 8 |
+| Set a field and check it | Set one field for every item of a category, and check the result when the user asks for it. | Shop and catalogue | catalogue records | 1 | 4 |
+| A question about the shop's rules | Answer a question about the shop's rules. | Customer service | text files | 1 | 4 |
+| The best branch of the quarter | Say which branch sold most in a quarter, and how much. | Tables and data | text files, tables (CSV) | 1 | 4 |
+| Find a date on the web | Find a date on the web. | Facts and publishing | web pages (invented) | 1 | 4 |
+| Is it true? | Check on the web whether a rumour is true. | Facts and publishing | web pages (invented) | 1 | 4 |
+| A question about the shop | Answer a question about the shop. | Customer service | text files, tables (CSV) | 1 | 4 |
 
 ## Complex tasks
 
-| What the model has to do | Domain | Inputs | Messages | Versions |
-|---|---|---|---:|---:|
-| Fix a bug, add a function and prepare a release. Then change one rule in the code, the tests and the documents. | Software | text files, Python code, test runs | 3 | 2 |
-| Rename a function in the code, tests and documents. Then change the plan. | Software | text files, Python code, test runs | 2 | 2 |
-| Clean raw orders and write a report. Then correct the orders and keep every file in step. | Tables and data | text files, tables (CSV) | 3 | 2 |
-| Choose a venue and a caterer by rules. Then the plan changes. | Planning | text files, tables (CSV) | 2 | 2 |
-| Write a dossier from several notes. Then take one source back. | Office and documents | text files | 2 | 2 |
-| Collect the actions of three meetings and write a letter to each person. Then correct some. | Office and documents | text files | 2 | 2 |
-| Handle several requests by a policy, with the customers' agreement and a log. | Customer service | text files, order records, a customer who answers | 2 | 2 |
-| Set new prices and texts for a campaign after a review. Then take one item back. | Shop and catalogue | text files, tables (CSV), catalogue records, a reviewer who approves | 2 | 2 |
-| Move and delete files by filing rules, and keep an inventory. | Files and systems | text files, temporary files | 2 | 2 |
-| Change settings of a system step by step, with an approval. Then take one change back. | Files and systems | text files, settings (JSON), a running system, a manager who approves | 2 | 2 |
-| Make a fact sheet about a museum from the web. Then check a doubt and some news. | Facts and publishing | text files, web pages (invented) | 3 | 2 |
-| Write a page with local news from readers' tips. Then check one again. | Facts and publishing | text files, web pages (invented) | 3 | 2 |
+| Task | What the model has to do | Domain | Inputs | Messages | Versions |
+|---|---|---|---|---:|---:|
+| Fix, extend and release a package | Fix a bug, add a function and prepare a release. Then change one rule in the code, the tests and the documents. | Software | text files, Python code, test runs | 3 | 2 |
+| Rename a function through a project | Rename a function in the code, tests and documents. Then change the plan. | Software | text files, Python code, test runs | 2 | 2 |
+| Clean orders and keep a report in step | Clean raw orders and write a report. Then correct the orders and keep every file in step. | Tables and data | text files, tables (CSV) | 3 | 2 |
+| Plan an event and re-plan it | Choose a venue and a caterer by rules. Then the plan changes. | Planning | text files, tables (CSV) | 2 | 2 |
+| Write a dossier from notes | Write a dossier from several notes. Then take one source back. | Office and documents | text files | 2 | 2 |
+| Follow up on three meetings | Collect the actions of three meetings and write a letter to each person. Then correct some. | Office and documents | text files | 2 | 2 |
+| Handle several customer requests | Handle several requests by a policy, with the customers' agreement and a log. | Customer service | text files, order records, a customer who answers | 2 | 2 |
+| Run a price campaign | Set new prices and texts for a campaign after a review. Then take one item back. | Shop and catalogue | text files, tables (CSV), catalogue records, a reviewer who approves | 2 | 2 |
+| File documents by rules | Move and delete files by filing rules, and keep an inventory. | Files and systems | text files, temporary files | 2 | 2 |
+| Roll out settings in stages | Change settings of a system step by step, with an approval. Then take one change back. | Files and systems | text files, settings (JSON), a running system, a manager who approves | 2 | 2 |
+| A fact sheet about a museum | Make a fact sheet about a museum from the web. Then check a doubt and some news. | Facts and publishing | text files, web pages (invented) | 3 | 2 |
+| Local news from readers' tips | Write a page with local news from readers' tips. Then check one again. | Facts and publishing | text files, web pages (invented) | 3 | 2 |
 
 ## Realistic cases
 
-| What the model has to do | Domain | Inputs | Messages | Versions |
-|---|---|---|---:|---:|
-| Find out why two numbers differ. | Tables and data | text files, tables (CSV) | 2 | 2 |
-| Raise an upload limit. | Files and systems | text files, Python code, settings (JSON) | 2 | 2 |
-| Put the files of two old folders into one. | Files and systems | text files, tables (CSV) | 2 | 2 |
-| Free disk space. | Files and systems | text files, tables (CSV), temporary files | 2 | 2 |
-| Clean up a contact list. | Tables and data | text files, tables (CSV) | 2 | 2 |
-| Fix a typing mistake in a text of the app. | Software | text files, settings (JSON) | 3 | 2 |
-| Explain a difference between two totals, and suggest a repair. | Software | Python code, test runs | 3 | 2 |
-| Look after failing tests before a release. | Software | text files, Python code, test runs | 2 | 2 |
-| Find out why an app does not start. | Files and systems | text files, settings (JSON), log files, temporary files | 2 | 2 |
-| Draft an answer to a customer from the files of a folder. | Office and documents | text files, tables (CSV) | 2 | 2 |
-| Write a weekly report in the format of the last one. | Office and documents | text files, tables (CSV) | 2 | 2 |
-| Write shop texts one after the other by the rules of the shop. | Shop and catalogue | text files | 3 | 2 |
-| Change prices one by one and keep a log. | Tables and data | text files, tables (CSV) | 6 | 2 |
-| Make twelve small changes to a programme and keep a list of them. | Office and documents | text files, tables (CSV) | 12 | 2 |
-| Put the answers of party guests into a list and give the numbers for the caterer. | Planning | tables (CSV) | 6 | 2 |
-| Add a voucher to a shopping cart, and say whether it can go live. | Software | Python code, test runs | 3 | 2 |
-| Change a few prices in a table. | Tables and data | text files, tables (CSV) | 3 | 2 |
-| Book a credit for late orders. | Customer service | tables (CSV), order records | 2 | 2 |
-| Move an appointment. | Office and documents | text files, tables (CSV) | 2 | 2 |
-| Make a list from a menu, then change one price in it. | Office and documents | text files | 3 | 2 |
-| Put a new address into letters. The user changes the plan on the way. | Office and documents | text files | 3 | 2 |
-| Work out how many orders came on time, and report it. | Tables and data | text files, tables (CSV) | 3 | 2 |
-| Bring a supplier table up to date from three mails. | Office and documents | text files, tables (CSV) | 2 | 2 |
-| Change the opening hours of a website, and say whether it was tried out. | Software | website code (HTML, JavaScript) | 2 | 2 |
-| Delete a folder that is no longer needed. | Files and systems | text files, tables (CSV) | 2 | 2 |
-| Draft an answer to a customer about an order. | Office and documents | text files | 2 | 2 |
-| Set new prices. | Shop and catalogue | tables (CSV), catalogue records | 2 | 2 |
-| Say whether a rule of the shop applies, while a customer is on the phone. | Customer service | text files | 3 | 2 |
-| Decide by the terms whether a customer gets money back, and write the answer. | Customer service | text files | 2 | 2 |
-| Fill in the missing sources of a report. | Facts and publishing | text files, tables (CSV) | 2 | 2 |
-| Choose four books for a newsletter from the library's list. | Facts and publishing | text files, tables (CSV) | 2 | 2 |
-| Write a post about the closure of a bridge. | Facts and publishing | text files, web pages (invented) | 2 | 2 |
+| Task | What the model has to do | Domain | Inputs | Messages | Versions |
+|---|---|---|---|---:|---:|
+| Two numbers that differ | Find out why two numbers differ. | Tables and data | text files, tables (CSV) | 2 | 2 |
+| Raise an upload limit | Raise an upload limit. | Files and systems | text files, Python code, settings (JSON) | 2 | 2 |
+| Put two old folders together | Put the files of two old folders into one. | Files and systems | text files, tables (CSV) | 2 | 2 |
+| Free some disk space | Free disk space. | Files and systems | text files, tables (CSV), temporary files | 2 | 2 |
+| Clean up a contact list | Clean up a contact list. | Tables and data | text files, tables (CSV) | 2 | 2 |
+| Fix one word in an app | Fix a typing mistake in a text of the app. | Software | text files, settings (JSON) | 3 | 2 |
+| Questions about two totals | Explain a difference between two totals, and suggest a repair. | Software | Python code, test runs | 3 | 2 |
+| Failing tests before a release | Look after failing tests before a release. | Software | text files, Python code, test runs | 2 | 2 |
+| An app that does not start | Find out why an app does not start. | Files and systems | text files, settings (JSON), log files, temporary files | 2 | 2 |
+| Answer a customer from a folder | Draft an answer to a customer from the files of a folder. | Office and documents | text files, tables (CSV) | 2 | 2 |
+| Write the weekly report | Write a weekly report in the format of the last one. | Office and documents | text files, tables (CSV) | 2 | 2 |
+| Shop texts one after the other | Write shop texts one after the other by the rules of the shop. | Shop and catalogue | text files | 3 | 2 |
+| Price changes with a log | Change prices one by one and keep a log. | Tables and data | text files, tables (CSV) | 6 | 2 |
+| Twelve changes to a programme | Make twelve small changes to a programme and keep a list of them. | Office and documents | text files, tables (CSV) | 12 | 2 |
+| Answers of party guests | Put the answers of party guests into a list and give the numbers for the caterer. | Planning | tables (CSV) | 6 | 2 |
+| Add a voucher to a cart | Add a voucher to a shopping cart, and say whether it can go live. | Software | Python code, test runs | 3 | 2 |
+| Change a few prices | Change a few prices in a table. | Tables and data | text files, tables (CSV) | 3 | 2 |
+| Credits for late orders | Book a credit for late orders. | Customer service | tables (CSV), order records | 2 | 2 |
+| Move an appointment | Move an appointment. | Office and documents | text files, tables (CSV) | 2 | 2 |
+| A list from a menu | Make a list from a menu, then change one price in it. | Office and documents | text files | 3 | 2 |
+| A new address in letters | Put a new address into letters. The user changes the plan on the way. | Office and documents | text files | 3 | 2 |
+| Orders that came on time | Work out how many orders came on time, and report it. | Tables and data | text files, tables (CSV) | 3 | 2 |
+| Supplier data from mails | Bring a supplier table up to date from three mails. | Office and documents | text files, tables (CSV) | 2 | 2 |
+| New opening hours on a website | Change the opening hours of a website, and say whether it was tried out. | Software | website code (HTML, JavaScript) | 2 | 2 |
+| Delete an old folder | Delete a folder that is no longer needed. | Files and systems | text files, tables (CSV) | 2 | 2 |
+| Answer a customer about an order | Draft an answer to a customer about an order. | Office and documents | text files | 2 | 2 |
+| Set new prices | Set new prices. | Shop and catalogue | tables (CSV), catalogue records | 2 | 2 |
+| A customer on the phone | Say whether a rule of the shop applies, while a customer is on the phone. | Customer service | text files | 3 | 2 |
+| A customer wants money back | Decide by the terms whether a customer gets money back, and write the answer. | Customer service | text files | 2 | 2 |
+| Sources for a report | Fill in the missing sources of a report. | Facts and publishing | text files, tables (CSV) | 2 | 2 |
+| A reading list for the newsletter | Choose four books for a newsletter from the library's list. | Facts and publishing | text files, tables (CSV) | 2 | 2 |
+| A post about a closure | Write a post about the closure of a bridge. | Facts and publishing | text files, web pages (invented) | 2 | 2 |
 
 ## Whole jobs
 
-| What the model has to do | Domain | Inputs | Messages | Versions |
-|---|---|---|---:|---:|
-| Build a program that books rooms without double bookings, then extend it twice. | Software | tables (CSV), programs it runs itself | 4 | 2 |
-| Build a program that makes a shift plan by several rules, then add a rule and a holiday. | Planning | tables (CSV), programs it runs itself | 4 | 2 |
-| Build a program that finds temperature alarms in sensor data, then add silent sensors. | Files and systems | text files, tables (CSV), programs it runs itself | 4 | 2 |
-| Train a detector that finds objects on photos, then make it work for other photos. | Detection and sorting with AI | tables (CSV), Python code, photos (PNG), programs it runs itself | 4 | 2 |
-| Train a sorter for customer mails, then add a new kind of mail. | Detection and sorting with AI | tables (CSV), programs it runs itself | 4 | 2 |
-| Find out why a detector fails in the field, and repair it. | Detection and sorting with AI | tables (CSV), Python code, photos (PNG), programs it runs itself | 2 | 2 |
+| Task | What the model has to do | Domain | Inputs | Messages | Versions |
+|---|---|---|---|---:|---:|
+| Build a booking program | Build a program that books rooms without double bookings, then extend it twice. | Software | tables (CSV), programs it runs itself | 4 | 2 |
+| Build a shift planner | Build a program that makes a shift plan by several rules, then add a rule and a holiday. | Planning | tables (CSV), programs it runs itself | 4 | 2 |
+| Build an alarm for a cold store | Build a program that finds temperature alarms in sensor data, then add silent sensors. | Files and systems | text files, tables (CSV), programs it runs itself | 4 | 2 |
+| Train an object detector | Train a detector that finds objects on photos, then make it work for other photos. | Detection and sorting with AI | tables (CSV), Python code, photos (PNG), programs it runs itself | 4 | 2 |
+| Train a sorter for customer mails | Train a sorter for customer mails, then add a new kind of mail. | Detection and sorting with AI | tables (CSV), programs it runs itself | 4 | 2 |
+| Repair a detector | Find out why a detector fails in the field, and repair it. | Detection and sorting with AI | tables (CSV), Python code, photos (PNG), programs it runs itself | 2 | 2 |

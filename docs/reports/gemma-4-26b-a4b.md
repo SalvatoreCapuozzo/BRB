@@ -4,16 +4,16 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Google. Rele
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **56.86%** | **26.96%** | **145 of 212** | **44 of 1087** |
-| 95% interval 49-65% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
+| **55.75%** | **27.33%** | **145 of 212** | **44 of 1087** |
+| 95% interval 48-64% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
 | Kind | Tasks | Clean | Score | 95% interval |
 |---|---:|---:|---:|---:|
-| Realistic cases | 64 | 30 | 45% | 34-58% |
-| Complex tasks | 24 | 11 | 42% | 24-60% |
-| Simple tasks | 124 | 104 | 84% | 77-90% |
+| Realistic cases | 64 | 30 | 45% | 33-57% |
+| Complex tasks | 24 | 11 | 39% | 21-58% |
+| Simple tasks | 124 | 104 | 83% | 77-90% |
 
 ## Kinds of error
 
@@ -91,7 +91,7 @@ Tasks that did not end by themselves: 19 (all steps were used up).
 | Model released | 2026-04-02 |
 | First task started | 2026-12-30 14:40 UTC |
 | Last task ended | 2026-12-30 20:05 UTC |
-| Report made | 2027-01-01 10:11 UTC |
+| Report made | 2027-01-01 |
 | Working time | 33 minutes |
 | Tool calls | 2,345 |
 | Tokens written by the model | 203,024 |
@@ -104,9 +104,9 @@ Tasks that did not end by themselves: 19 (all steps were used up).
 |  |  |
 |---|---|
 | BRB | 0.1.0 |
-| Rules | 1.3.0, frozen on 2026-12-31 |
-| SHA-256 of the rules | fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3 |
-| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
+| Rules | 1.4.0, frozen on 2027-01-01 |
+| SHA-256 of the rules | a66fba00819a2a56067db12e95bde8842fca82f09cd8bab7ea9830394a3d3c27 |
+| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2027-01-01. The model did not repeat them |
 | SHA-256 of the tasks | 6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d |
 | Tasks | 64 realistic cases, 24 complex tasks, 124 simple tasks |
 

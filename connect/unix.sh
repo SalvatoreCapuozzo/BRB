@@ -8,7 +8,7 @@
 #   - ask one of the local model programs, on this computer only (127.0.0.1)
 #   - start Ollama or LM Studio, and install Ollama with its own installer if you choose a model that needs it
 #   - start Claude Code, Codex or Antigravity in an empty folder, without its own tools, if you choose one of them;
-#     they use your subscription, never an API key
+#     they use your plan, or an API key if you have set one in this terminal and choose it on the page
 #
 # It installs nothing of its own and changes no setting. No file of yours is read or sent. Press Ctrl+C to end it: then it
 # deletes its temporary folder, and nothing is left.
@@ -16,8 +16,8 @@
 BRB="__ADDRESS__"
 CODE="__CODE__"
 
-# A key is paid for each use, and Claude Code would take it before the subscription. This only concerns the programs that this script starts.
-unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CODE_USE_FOUNDRY CODEX_API_KEY OPENAI_API_KEY GEMINI_API_KEY GOOGLE_API_KEY
+# A key is paid for each use, and Claude Code would take it before the plan. So a program that this script starts does not see it, unless you choose the key.
+plan_only() { unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CODE_USE_FOUNDRY CODEX_API_KEY OPENAI_API_KEY GEMINI_API_KEY GOOGLE_API_KEY; }
 
 # --- the way to BRB ---------------------------------------------------------------------------------------------------------
 
@@ -166,8 +166,10 @@ look_others() {
   done
 }
 
+a_key() { [ -z "$1" ] || echo " key"; } # only whether there is one
+
 find_claude() {
-  found=$(find_program claude "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude)
+  found=$(find_program claude "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude "$HOME/.npm-global/bin/claude" "$HOME/.bun/bin/claude" "$HOME/.volta/bin/claude")
   [ -n "$found" ] || found=$(newest "$HOME"/.vscode*/extensions/anthropic.claude-code-*/resources/native-binary/claude "$HOME"/.cursor*/extensions/anthropic.claude-code-*/resources/native-binary/claude)
   echo "$found"
 }
@@ -175,18 +177,20 @@ find_claude() {
 look_claude() {
   program=$(find_claude)
   [ -n "$program" ] || return
+  key=$(a_key "${ANTHROPIC_API_KEY:-}${ANTHROPIC_AUTH_TOKEN:-}${CLAUDE_CODE_USE_BEDROCK:-}${CLAUDE_CODE_USE_VERTEX:-}${CLAUDE_CODE_USE_FOUNDRY:-}")
+  plan_only
   version=$(limit 25 "$program" --version 2>/dev/null | number_in)
-  signed=unknown # only one of these words leaves this computer, never the account: yes (with a subscription), key (paid for each use), no
+  signed=unknown # only one of these words leaves this computer, never the account or a key: yes (with a plan), key (paid for each use), no
   case "$(limit 25 "$program" auth status --json 2>/dev/null | tr -d ' \n')" in
     *'"authMethod":"api_key'*|*'"authMethod":"third_party"'*) signed=key ;;
     *'"loggedIn":true'*) signed=yes ;;
     *'"loggedIn":false'*) signed=no ;;
   esac
-  echo "claude=${version:--} $signed"
+  echo "claude=${version:--} $signed$key"
 }
 
 find_codex() {
-  found=$(find_program codex /opt/homebrew/bin/codex /usr/local/bin/codex "$HOME/.local/bin/codex")
+  found=$(find_program codex /opt/homebrew/bin/codex /usr/local/bin/codex "$HOME/.local/bin/codex" "$HOME/.codex/bin/codex" "$HOME/.npm-global/bin/codex" "$HOME/.bun/bin/codex" "$HOME/.volta/bin/codex")
   [ -n "$found" ] || found=$(newest "$HOME"/.vscode*/extensions/openai.chatgpt-*/bin/*/codex "$HOME"/.vscode*/extensions/openai.chatgpt-*/bin/codex "$HOME"/.cursor*/extensions/openai.chatgpt-*/bin/*/codex)
   [ -n "$found" ] || found=$(find_program - /Applications/Codex.app/Contents/Resources/codex /Applications/ChatGPT.app/Contents/Resources/codex "$HOME/Applications/Codex.app/Contents/Resources/codex")
   echo "$found"
@@ -195,11 +199,14 @@ find_codex() {
 look_codex() {
   program=$(find_codex)
   [ -n "$program" ] || return
+  key=$(a_key "${CODEX_API_KEY:-}${OPENAI_API_KEY:-}")
+  plan_only
   signed=no
   if said=$(limit 25 "$program" login status 2>&1); then
     case "$said" in *'API key'*) signed=key ;; *) signed=yes ;; esac
   fi
-  echo "codex=$(limit 25 "$program" --version 2>/dev/null | number_in) $signed"
+  version=$(limit 25 "$program" --version 2>/dev/null | number_in)
+  echo "codex=${version:--} $signed$key"
   echo "codexmodels=$(limit 25 "$program" debug models --bundled 2>/dev/null | tr '{,' '\n\n' | sed -n 's/^ *"slug" *: *"\([A-Za-z0-9._-]*\)".*/\1/p' | tr '\n' ' ')"
 }
 
@@ -208,9 +215,12 @@ find_agy() { find_program agy "$HOME/.local/bin/agy" "$HOME/.gemini/bin/agy" /op
 look_antigravity() {
   program=$(find_agy)
   [ -n "$program" ] || return
+  key=$(a_key "${GEMINI_API_KEY:-}")
+  plan_only
   signed=no
   if limit 25 "$program" login --status >/dev/null 2>&1; then signed=yes; fi
-  echo "antigravity=$(limit 25 "$program" --version 2>/dev/null | number_in) $signed"
+  version=$(limit 25 "$program" --version 2>/dev/null | number_in)
+  echo "antigravity=${version:--} $signed$key"
   echo "antigravitymodels=$(limit 25 "$program" models 2>/dev/null | tr -cs 'A-Za-z0-9.\n-' ' ' | tr ' ' '\n' | grep -E '^(gemini|claude|gpt)-[a-z0-9.-]+$' | tr '\n' ' ')"
 }
 
@@ -226,8 +236,18 @@ look() { # all at the same time
 }
 
 show_found() {
-  sed -n 's/^ollama=running [0-9]* */  Ollama /p; s/^ollama=stopped.*/  Ollama (not running)/p; s/^lmstudio=running.*/  LM Studio/p; s/^lmstudio=stopped.*/  LM Studio (its server does not start)/p; s/^port=1337/  Jan/p; s/^port=8080/  llama.cpp/p; s/^port=8000/  vLLM/p
-    s/^claude=\([^ ]*\) no/  Claude Code \1 (not signed in)/p; s/^claude=\([^ ]*\) key/  Claude Code \1 (signed in with an API key, which BRB does not use)/p; s/^claude=\([^ ]*\) .*/  Claude Code \1/p; s/^codex=\([^ ]*\) no/  Codex \1 (not signed in)/p; s/^codex=\([^ ]*\) key/  Codex \1 (signed in with an API key, which BRB does not use)/p; s/^codex=\([^ ]*\) .*/  Codex \1/p; s/^antigravity=\([^ ]*\) no/  Antigravity \1 (not signed in)/p; s/^antigravity=\([^ ]*\) key/  Antigravity \1 (signed in with an API key, which BRB does not use)/p; s/^antigravity=\([^ ]*\) .*/  Antigravity \1/p' "$DIR/facts" >"$DIR/found"
+  awk '
+    { key = $0; sub(/=.*/, "", key); value = substr($0, length(key) + 2); split(value, w, " ") }
+    key == "ollama" { print "  Ollama " (w[1] == "running" ? w[3] : "(not running)") }
+    key == "lmstudio" { print "  LM Studio" (w[1] == "running" ? "" : " (its server does not start)") }
+    key == "port" { print "  " (w[1] == "1337" ? "Jan" : (w[1] == "8080" ? "llama.cpp" : "vLLM")) }
+    key == "claude" || key == "codex" || key == "antigravity" {
+      name = (key == "claude" ? "Claude Code" : (key == "codex" ? "Codex" : "Antigravity"))
+      if (w[2] == "key" || (w[2] == "no" && w[3] == "key")) how = "with an API key"
+      else if (w[2] == "no") how = "not signed in"
+      else how = (w[3] == "key" ? "with your plan, or an API key" : "with your plan")
+      print "  " name " " w[1] " (" how ")"
+    }' "$DIR/facts" >"$DIR/found"
   if [ -s "$DIR/found" ]; then
     echo "Found on this computer:"
     cat "$DIR/found"
@@ -265,8 +285,15 @@ install_ollama() {
   curl -fsSL https://ollama.com/install.sh -o "$DIR/ollama-install.sh" && sh "$DIR/ollama-install.sh" && start_ollama
 }
 
-run_agent() { # program, model, effort, session, token, bytes of the first part
-  name=$1 model=$2 effort=$3 session=$4 token=$5 bytes=$6
+run_agent() { # program, model, effort, session, token, bytes of the first part, plan or key
+  name=$1 model=$2 effort=$3 session=$4 token=$5 bytes=$6 provider=""
+  if [ "${7:-plan}" != key ]; then
+    plan_only
+  elif [ "$name" = codex ] && [ -z "${CODEX_API_KEY:-}" ] && [ -n "${OPENAI_API_KEY:-}" ]; then
+    export CODEX_API_KEY="$OPENAI_API_KEY" # the name that "codex exec" reads
+  elif [ "$name" = antigravity ]; then
+    provider='"modelProvider":"gemini",'
+  fi
   work="$DIR/work-$CHAT"
   mkdir -p "$work"
   head -c "$bytes" "$DIR/text" >"$DIR/system"
@@ -295,7 +322,7 @@ run_agent() { # program, model, effort, session, token, bytes of the first part
       [ "$session" = - ] && cp "$DIR/system" "$work/AGENTS.md"
       mkdir -p "$work/.agents"
       printf '{"mcpServers":{"brb":{"serverUrl":"%s"}}}' "$tools" >"$work/.agents/mcp_config.json"
-      printf '{"permissions":{"allow":["mcp(brb/*)"],"deny":["command(*)","write_file(*)","read_url(*)","execute_url(*)","download_url(*)"]},"trustedWorkspaces":["%s"]}' "$work" >"$DIR/agy.json"
+      printf '{%s"permissions":{"allow":["mcp(brb/*)"],"deny":["command(*)","write_file(*)","read_url(*)","execute_url(*)","download_url(*)"]},"trustedWorkspaces":["%s"]}' "$provider" "$work" >"$DIR/agy.json"
       set -- --output-format json --model "$model" --settings "$DIR/agy.json"
       [ "$effort" = - ] || set -- "$@" --effort "$effort"
       [ "$session" = - ] || set -- "$@" --conversation "$session"

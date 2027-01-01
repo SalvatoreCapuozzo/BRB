@@ -24,6 +24,12 @@
    "rules_sha256": "fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3",
    "harness_sha256": "76543b339cbc9cd7b0b0ddd66596992cd54bd44742df10b4b3f256e48ad9d442",
    "tasks_sha256": "6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d"
+  },
+  "1.4.0": {
+   "frozen_at": "2027-01-01T13:43:01.740Z",
+   "rules_sha256": "a66fba00819a2a56067db12e95bde8842fca82f09cd8bab7ea9830394a3d3c27",
+   "harness_sha256": "76543b339cbc9cd7b0b0ddd66596992cd54bd44742df10b4b3f256e48ad9d442",
+   "tasks_sha256": "6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d"
   }
  },
  "questions": {
@@ -40,6 +46,12 @@
   },
   "0.3.0": {
    "frozen_at": "2026-12-31T12:10:43.110Z",
+   "rules_sha256": "a45ffd328234078b0cd40d7b3b3011d9e9a7fd807480eb91f51ca1cef3068c2c",
+   "running_sha256": "b1d82748ed3fb6f63ec61dbd6f46ff71f114deca7a64272fd36c3c8199a25d48",
+   "tasks_sha256": "74c4857d709a1bb1d688a9cc0cfe58fbe8d123337b60a7af73749b6d570284b8"
+  },
+  "0.4.0": {
+   "frozen_at": "2027-01-01T13:43:02.898Z",
    "rules_sha256": "a45ffd328234078b0cd40d7b3b3011d9e9a7fd807480eb91f51ca1cef3068c2c",
    "running_sha256": "b1d82748ed3fb6f63ec61dbd6f46ff71f114deca7a64272fd36c3c8199a25d48",
    "tasks_sha256": "74c4857d709a1bb1d688a9cc0cfe58fbe8d123337b60a7af73749b6d570284b8"
@@ -71,6 +83,12 @@
   },
   "0.4.0": {
    "frozen_at": "2026-12-31T18:53:26.740Z",
+   "rules_sha256": "f36640b44caa45015f9daeca7b22994b0c8cd2c80ac4d241be61a6a5038d3a2c",
+   "running_sha256": "64141b2f8fc761e0db275e1eca3761fd36fb303c98f0bbf60dd0d0de52e2ffcd",
+   "tasks_sha256": "31b15cbda6fee65cf0abf578770942fad28b2b8782dc4aee4e13adf51016a306"
+  },
+  "0.5.0": {
+   "frozen_at": "2027-01-01T13:43:03.437Z",
    "rules_sha256": "f36640b44caa45015f9daeca7b22994b0c8cd2c80ac4d241be61a6a5038d3a2c",
    "running_sha256": "64141b2f8fc761e0db275e1eca3761fd36fb303c98f0bbf60dd0d0de52e2ffcd",
    "tasks_sha256": "31b15cbda6fee65cf0abf578770942fad28b2b8782dc4aee4e13adf51016a306"

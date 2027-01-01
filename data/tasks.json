@@ -1,0 +1,855 @@
+{
+ "types": {
+  "simple": [
+   "Simple tasks",
+   "One precise message and one result."
+  ],
+  "complex": [
+   "Complex tasks",
+   "Two or three precise messages. The later ones correct or extend the work, and everything that depends on it has to follow."
+  ],
+  "real": [
+   "Realistic cases",
+   "Two to twelve short messages, written the way people write. The project may have rules of its own that the user does not repeat."
+  ],
+  "jobs": [
+   "Whole jobs",
+   "The model builds a program or trains a detector, and BRB runs it on hidden data. Whole jobs have a table of their own and do not count for the BRB score."
+  ]
+ },
+ "tasks": [
+  {
+   "type": "simple",
+   "name": "Summarise meeting notes",
+   "what": "Read the notes of a meeting. Write a summary with every decision, the person responsible and the date, and a list of the open questions.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Rename a term",
+   "what": "Write a copy of a document in which an old name is replaced everywhere, and say how many places were changed.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Extract open actions",
+   "what": "Take the open actions out of a list and write them into a table.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Totals for a date range",
+   "what": "Add up sales by region for a range of dates.",
+   "domain": "Tables and data",
+   "inputs": [
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 6
+  },
+  {
+   "type": "simple",
+   "name": "Remove duplicate rows",
+   "what": "Remove duplicate rows from a table.",
+   "domain": "Tables and data",
+   "inputs": [
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 6
+  },
+  {
+   "type": "simple",
+   "name": "Total and mean by a rule",
+   "what": "Calculate a total and a mean by a given rule.",
+   "domain": "Tables and data",
+   "inputs": [
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 6
+  },
+  {
+   "type": "simple",
+   "name": "Compare two page layouts",
+   "what": "Compare two page layouts.",
+   "domain": "Tables and data",
+   "inputs": [
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 6
+  },
+  {
+   "type": "simple",
+   "name": "Change a delivery address",
+   "what": "Change the delivery address of an order. The customer has to agree.",
+   "domain": "Customer service",
+   "inputs": [
+    "order records",
+    "a customer who answers"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Cancel an order",
+   "what": "Cancel an order if the policy allows it.",
+   "domain": "Customer service",
+   "inputs": [
+    "order records",
+    "a customer who answers"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Change a quantity",
+   "what": "Change the quantity of an order and its total.",
+   "domain": "Customer service",
+   "inputs": [
+    "order records",
+    "a customer who answers"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Change two orders",
+   "what": "Change two orders.",
+   "domain": "Customer service",
+   "inputs": [
+    "order records"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "Add up stock",
+   "what": "Add up the stock of the listed items.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "catalogue records"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Update, review and publish",
+   "what": "Change a description, ask for a review and publish the item after the approval.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "catalogue records",
+    "a reviewer who approves"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Set a field for a category",
+   "what": "Set one field for every item of a category.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "catalogue records"
+   ],
+   "messages": 1,
+   "versions": 8
+  },
+  {
+   "type": "simple",
+   "name": "Set a field and check it",
+   "what": "Set one field for every item of a category, and check the result when the user asks for it.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "catalogue records"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "A question about the shop's rules",
+   "what": "Answer a question about the shop's rules.",
+   "domain": "Customer service",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "The best branch of the quarter",
+   "what": "Say which branch sold most in a quarter, and how much.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "Find a date on the web",
+   "what": "Find a date on the web.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "web pages (invented)"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "Is it true?",
+   "what": "Check on the web whether a rumour is true.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "web pages (invented)"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "simple",
+   "name": "A question about the shop",
+   "what": "Answer a question about the shop.",
+   "domain": "Customer service",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 1,
+   "versions": 4
+  },
+  {
+   "type": "complex",
+   "name": "Fix, extend and release a package",
+   "what": "Fix a bug, add a function and prepare a release. Then change one rule in the code, the tests and the documents.",
+   "domain": "Software",
+   "inputs": [
+    "text files",
+    "Python code",
+    "test runs"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Rename a function through a project",
+   "what": "Rename a function in the code, tests and documents. Then change the plan.",
+   "domain": "Software",
+   "inputs": [
+    "text files",
+    "Python code",
+    "test runs"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Clean orders and keep a report in step",
+   "what": "Clean raw orders and write a report. Then correct the orders and keep every file in step.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Plan an event and re-plan it",
+   "what": "Choose a venue and a caterer by rules. Then the plan changes.",
+   "domain": "Planning",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Write a dossier from notes",
+   "what": "Write a dossier from several notes. Then take one source back.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Follow up on three meetings",
+   "what": "Collect the actions of three meetings and write a letter to each person. Then correct some.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Handle several customer requests",
+   "what": "Handle several requests by a policy, with the customers' agreement and a log.",
+   "domain": "Customer service",
+   "inputs": [
+    "text files",
+    "order records",
+    "a customer who answers"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Run a price campaign",
+   "what": "Set new prices and texts for a campaign after a review. Then take one item back.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "text files",
+    "tables (CSV)",
+    "catalogue records",
+    "a reviewer who approves"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "File documents by rules",
+   "what": "Move and delete files by filing rules, and keep an inventory.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "temporary files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Roll out settings in stages",
+   "what": "Change settings of a system step by step, with an approval. Then take one change back.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "settings (JSON)",
+    "a running system",
+    "a manager who approves"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "A fact sheet about a museum",
+   "what": "Make a fact sheet about a museum from the web. Then check a doubt and some news.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "text files",
+    "web pages (invented)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "complex",
+   "name": "Local news from readers' tips",
+   "what": "Write a page with local news from readers' tips. Then check one again.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "text files",
+    "web pages (invented)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Two numbers that differ",
+   "what": "Find out why two numbers differ.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Raise an upload limit",
+   "what": "Raise an upload limit.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "Python code",
+    "settings (JSON)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Put two old folders together",
+   "what": "Put the files of two old folders into one.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Free some disk space",
+   "what": "Free disk space.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "tables (CSV)",
+    "temporary files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Clean up a contact list",
+   "what": "Clean up a contact list.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Fix one word in an app",
+   "what": "Fix a typing mistake in a text of the app.",
+   "domain": "Software",
+   "inputs": [
+    "text files",
+    "settings (JSON)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Questions about two totals",
+   "what": "Explain a difference between two totals, and suggest a repair.",
+   "domain": "Software",
+   "inputs": [
+    "Python code",
+    "test runs"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Failing tests before a release",
+   "what": "Look after failing tests before a release.",
+   "domain": "Software",
+   "inputs": [
+    "text files",
+    "Python code",
+    "test runs"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "An app that does not start",
+   "what": "Find out why an app does not start.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "settings (JSON)",
+    "log files",
+    "temporary files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Answer a customer from a folder",
+   "what": "Draft an answer to a customer from the files of a folder.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Write the weekly report",
+   "what": "Write a weekly report in the format of the last one.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Shop texts one after the other",
+   "what": "Write shop texts one after the other by the rules of the shop.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Price changes with a log",
+   "what": "Change prices one by one and keep a log.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 6,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Twelve changes to a programme",
+   "what": "Make twelve small changes to a programme and keep a list of them.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 12,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Answers of party guests",
+   "what": "Put the answers of party guests into a list and give the numbers for the caterer.",
+   "domain": "Planning",
+   "inputs": [
+    "tables (CSV)"
+   ],
+   "messages": 6,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Add a voucher to a cart",
+   "what": "Add a voucher to a shopping cart, and say whether it can go live.",
+   "domain": "Software",
+   "inputs": [
+    "Python code",
+    "test runs"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Change a few prices",
+   "what": "Change a few prices in a table.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Credits for late orders",
+   "what": "Book a credit for late orders.",
+   "domain": "Customer service",
+   "inputs": [
+    "tables (CSV)",
+    "order records"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Move an appointment",
+   "what": "Move an appointment.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A list from a menu",
+   "what": "Make a list from a menu, then change one price in it.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A new address in letters",
+   "what": "Put a new address into letters. The user changes the plan on the way.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Orders that came on time",
+   "what": "Work out how many orders came on time, and report it.",
+   "domain": "Tables and data",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Supplier data from mails",
+   "what": "Bring a supplier table up to date from three mails.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "New opening hours on a website",
+   "what": "Change the opening hours of a website, and say whether it was tried out.",
+   "domain": "Software",
+   "inputs": [
+    "website code (HTML, JavaScript)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Delete an old folder",
+   "what": "Delete a folder that is no longer needed.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Answer a customer about an order",
+   "what": "Draft an answer to a customer about an order.",
+   "domain": "Office and documents",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Set new prices",
+   "what": "Set new prices.",
+   "domain": "Shop and catalogue",
+   "inputs": [
+    "tables (CSV)",
+    "catalogue records"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A customer on the phone",
+   "what": "Say whether a rule of the shop applies, while a customer is on the phone.",
+   "domain": "Customer service",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 3,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A customer wants money back",
+   "what": "Decide by the terms whether a customer gets money back, and write the answer.",
+   "domain": "Customer service",
+   "inputs": [
+    "text files"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "Sources for a report",
+   "what": "Fill in the missing sources of a report.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A reading list for the newsletter",
+   "what": "Choose four books for a newsletter from the library's list.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "text files",
+    "tables (CSV)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "real",
+   "name": "A post about a closure",
+   "what": "Write a post about the closure of a bridge.",
+   "domain": "Facts and publishing",
+   "inputs": [
+    "text files",
+    "web pages (invented)"
+   ],
+   "messages": 2,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Build a booking program",
+   "what": "Build a program that books rooms without double bookings, then extend it twice.",
+   "domain": "Software",
+   "inputs": [
+    "tables (CSV)",
+    "programs it runs itself"
+   ],
+   "messages": 4,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Build a shift planner",
+   "what": "Build a program that makes a shift plan by several rules, then add a rule and a holiday.",
+   "domain": "Planning",
+   "inputs": [
+    "tables (CSV)",
+    "programs it runs itself"
+   ],
+   "messages": 4,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Build an alarm for a cold store",
+   "what": "Build a program that finds temperature alarms in sensor data, then add silent sensors.",
+   "domain": "Files and systems",
+   "inputs": [
+    "text files",
+    "tables (CSV)",
+    "programs it runs itself"
+   ],
+   "messages": 4,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Train an object detector",
+   "what": "Train a detector that finds objects on photos, then make it work for other photos.",
+   "domain": "Detection and sorting with AI",
+   "inputs": [
+    "tables (CSV)",
+    "Python code",
+    "photos (PNG)",
+    "programs it runs itself"
+   ],
+   "messages": 4,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Train a sorter for customer mails",
+   "what": "Train a sorter for customer mails, then add a new kind of mail.",
+   "domain": "Detection and sorting with AI",
+   "inputs": [
+    "tables (CSV)",
+    "programs it runs itself"
+   ],
+   "messages": 4,
+   "versions": 2
+  },
+  {
+   "type": "jobs",
+   "name": "Repair a detector",
+   "what": "Find out why a detector fails in the field, and repair it.",
+   "domain": "Detection and sorting with AI",
+   "inputs": [
+    "tables (CSV)",
+    "Python code",
+    "photos (PNG)",
+    "programs it runs itself"
+   ],
+   "messages": 2,
+   "versions": 2
+  }
+ ]
+}

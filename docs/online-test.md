@@ -46,11 +46,23 @@ With Ollama and LM Studio, BRB loads the model itself. With Ollama it also choos
 
 For a model on your computer, BRB loads the model and lets it write a short text. The time follows from the speed and from the length of the chats of other models. During the test, it is worked out again after every task from the time that the model really needed. Some tasks take much longer than others, so BRB counts each task with the length that it usually has. The page shows hours and minutes, and the time of day when the test should be ready. For Claude Code, Codex and Antigravity, the first estimate is about ten seconds for each message.
 
+## Many users at the same time
+
+Up to 30 tests run at the same time, and every one has its own tasks and files. The models run on the computers of their users, so one test does not slow down another. When all places are taken, a new test waits in a line. The page shows its number and when a place should be free, and the test then starts by itself.
+
+A test that is stopped gives its place to the next one. So does a computer that has been out of reach for three minutes while others wait. Its test goes on from the same step when it comes back.
+
+## What the page shows during a test
+
+The page names the current task. The [list of all tasks](tasks.md) says what each one is about. When a task is finished, the rules check it, and the page shows for a few seconds which kinds of error they found. Below it, a counter for each kind grows with the test. One task can have several errors.
+
 ## Claude Code, Codex and Antigravity
 
-These programs run with your subscription, for example Claude Pro or ChatGPT Plus, and the messages of the tasks go to Anthropic, OpenAI or Google. BRB sees the answers, the tool calls and the name of the model.
+These programs run with your own account, and the messages of the tasks go to Anthropic, OpenAI or Google. BRB sees the answers, the tool calls and the name of the model.
 
-An API key is billed for each use, so BRB never uses one. The script starts the programs without the keys that are set on your computer. It asks each program how you are signed in and passes on only one word: yes, no, or key. With a key only, the page asks you to sign in with your subscription first.
+BRB looks for a plan first, for example Claude Pro or ChatGPT Plus, and chooses it if there is one. The script then starts the program without the API keys that are set on your computer, because a key is billed for each use. If you want to pay with a key, set it in the terminal before you paste the line, and choose *API key* under *Paid with*. The names are `ANTHROPIC_API_KEY`, `CODEX_API_KEY` or `OPENAI_API_KEY`, and `GEMINI_API_KEY`. The key stays on your computer: the script passes on only how you are signed in and whether there is a key.
+
+If a program is missing, the page shows the lines that install it and sign you in. BRB needs the command line programs `claude`, `codex` and `agy`. The desktop apps of ChatGPT and Antigravity alone are not enough.
 
 A subscription can reach its limit during the whole benchmark. BRB then tries again every ten minutes, for more than six hours, and goes on by itself. You can also stop the test and go on later.
 
@@ -64,6 +76,7 @@ The program adds its own instructions to those of BRB. The result therefore desc
 | You close the page | The test goes on, as long as the terminal is open |
 | You close the terminal or switch off the computer | The page says so. Start the line again, and the test goes on. The step that was open is done again; with Claude Code, Codex and Antigravity it is the whole task |
 | The program with the model stops | The page says so and counts down 10 seconds. Then the test goes on by itself, or at once with *Go on now*. After ten rounds without any progress it stops and keeps what is done; with a subscription after three, because every try uses your plan |
+| The model writes the same words again and again, and Ollama ends the answer with the error 500, "token repeat limit reached" | BRB keeps what the model had written until then. It counts as an answer that was cut off, and the test goes on |
 | The model gives an answer that BRB cannot read, for example hundreds of tool calls at once | The page shows what was wrong and how the answer looked, with a button to copy it. BRB asks the same question again. After three such answers in a row, the step counts as unreadable, as in every other run |
 | BRB starts again online, or sleeps because nobody has visited it for 12 hours | Finished tasks are kept. Open the page again in the same browser, and the test goes on. Tasks that were open begin again, and the report says how many |
 | A chat gets too long for the context of the model | BRB takes out the oldest tool results, then the oldest steps. The messages of the user stay, and the model is told that something was taken out |
@@ -76,21 +89,23 @@ Before the test, the page asks whose model it is:
 
 | Choice | Owner in the leaderboard | Proposed by |
 |---|---|---|
-| A model as its maker published it | the maker, for example Alibaba | your GitHub name, if you give it |
+| A model as its maker published it | the maker, for example Alibaba | your GitHub name |
 | A model that you have changed, for example fine-tuned | the maker of the original | your GitHub name, with the name of the original |
 | A model that you have made yourself | your GitHub name | your GitHub name |
 
-For a changed or own model, the GitHub name is needed. BRB cannot check that the name is yours. The maintainer does this before a model gets a place.
+Your GitHub name is needed in every case, and GitHub has to know it. BRB cannot check that the name is yours. The maintainer does this before a model gets a place.
+
+For the whole benchmark, BRB also needs an email address, so that the maintainer can write to you about the model. If your GitHub profile shows an address, BRB takes that one. Otherwise the page asks for it.
 
 ## A place in the leaderboard
 
-After the whole benchmark, you can ask for a place in the leaderboard. This needs a way to reach you and a link to the model. The maintainer runs the model again before it gets a place, because BRB cannot see which model has answered on a computer that it does not control. The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was.
+After the whole benchmark, you can ask for a place in the leaderboard. This needs a link to the model, except for Claude Code, Codex and Antigravity. The maintainer runs the model again before it gets a place, because BRB cannot see which model has answered on a computer that it does not control. The same model can take the whole benchmark three times in 30 days, and each report says which attempt it was.
 
 ## What is kept
 
 The practice tasks are kept only while they run. For the whole benchmark, the record of the chats, the description of the model and the reports go to a private repository of the maintainer. They are used to check results and to improve the rules.
 
-If you ask for a place in the leaderboard, your contact is kept there as well. It is used only to reach you about this model and is deleted afterwards.
+Your GitHub name and your email address are kept there as well. The address is used only to reach you about this model and never appears on the page or in a report. Write to the maintainer if it should be deleted.
 
 ## Why the tasks are hidden
 

@@ -6,9 +6,9 @@ toolbarMode = "minimal"
 gatherUsageStats = false
 
 [theme.light]
-primaryColor = "#1f5f6b"
+primaryColor = "#17713a"
 
 [theme.dark]
-primaryColor = "#7cc4cf"
+primaryColor = "#33b45a"
 backgroundColor = "#191919"
 secondaryBackgroundColor = "#2a2a2a"

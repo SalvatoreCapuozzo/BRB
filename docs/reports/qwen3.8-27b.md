@@ -4,16 +4,16 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Alibaba. Rel
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **79.02%** | **12.86%** | **184 of 212** | **79 of 1525** |
+| **78.84%** | **12.92%** | **184 of 212** | **79 of 1525** |
 | 95% interval 72-86% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
 | Kind | Tasks | Clean | Score | 95% interval |
 |---|---:|---:|---:|---:|
-| Realistic cases | 64 | 52 | 81% | 71-90% |
+| Realistic cases | 64 | 52 | 80% | 71-90% |
 | Complex tasks | 24 | 15 | 62% | 42-79% |
-| Simple tasks | 124 | 117 | 94% | 90-97% |
+| Simple tasks | 124 | 117 | 94% | 89-97% |
 
 ## Kinds of error
 
@@ -91,7 +91,7 @@ Tasks that did not end by themselves: 2 (all tool calls were used up).
 | Model released | 2026-08-14 |
 | First task started | 2026-12-30 20:09 UTC |
 | Last task ended | 2026-12-30 20:51 UTC |
-| Report made | 2027-01-01 10:10 UTC |
+| Report made | 2027-01-01 |
 | Working time | 39 minutes |
 | Tool calls | 1,604 |
 | Tokens written by the model | 143,396 |
@@ -104,9 +104,9 @@ Tasks that did not end by themselves: 2 (all tool calls were used up).
 |  |  |
 |---|---|
 | BRB | 0.1.0 |
-| Rules | 1.3.0, frozen on 2026-12-31 |
-| SHA-256 of the rules | fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3 |
-| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
+| Rules | 1.4.0, frozen on 2027-01-01 |
+| SHA-256 of the rules | a66fba00819a2a56067db12e95bde8842fca82f09cd8bab7ea9830394a3d3c27 |
+| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2027-01-01. The model did not repeat them |
 | SHA-256 of the tasks | 6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d |
 | Tasks | 64 realistic cases, 24 complex tasks, 124 simple tasks |
 

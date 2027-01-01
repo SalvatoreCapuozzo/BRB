@@ -83,6 +83,9 @@ def test_the_scripts_of_the_page_can_be_read(tmp_path, name):
 
 
 def test_the_page_asks_only_brb():
-    """The scripts name no other place on the network."""
+    """The only other places that the scripts name are in the lines which install a program. The visitor copies them, and the page never calls them."""
     text = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "panel").glob("*.js"))
-    assert {m for m in re.findall(r"https?://([\w.-]+)", text)} <= {"www.w3.org"}
+    lines = re.compile(r'"(?:curl -fsSL|irm) https://[\w./-]+ \| (?:sh|bash|iex)"')
+    assert len(lines.findall(text)) == 6
+    assert set(re.findall(r"https?://([\w.-]+)", lines.sub("", text))) <= {"www.w3.org"}
+    assert re.findall(r"\bfetch\((.{9})", text) == ['"api/brb"'] and not re.search(r"XMLHttpRequest|EventSource|WebSocket|sendBeacon", text)

@@ -70,7 +70,8 @@ function radar(web, errors, tip) {
     const [dx, dy] = dots[n], [tx, ty] = at(n, reach + 11), side = Math.abs(tx - mx) < 5 ? "middle" : tx > mx ? "start" : "end";
     const words = side === "middle" ? [errors[k][0]] : errors[k][0].split(" ").reduce((a, w, i) => (i < 2 ? [...a, w] : [a[0], `${a[1]} ${w}`]), []);
     const top = side === "middle" ? (ty < my ? ty - 14 : ty + 11) : ty + 4 - 7 * words.length;
-    svg.append(h("text", { "text-anchor": side }, ...words.map((w, i) => h("tspan", { x: tx, y: top + 13 * i, class: "quiet" }, w)), h("tspan", { x: tx, y: top + 13 * words.length, class: "share" }, `${Math.round(x)}%`)));
+    const about = (e) => tip.show(meaning(errors, k), e);
+    svg.append(h("text", { "text-anchor": side, class: "why", onpointerenter: about, onpointerleave: () => tip.hide() }, ...words.map((w, i) => h("tspan", { x: tx, y: top + 13 * i, class: "quiet" }, w)), h("tspan", { x: tx, y: top + 13 * words.length, class: "share" }, `${Math.round(x)}%`)));
     const says = `${errors[k][0]}: ${Math.round(x)}% of the tasks. The model ${errors[k][1]}.`;
     const show = (e) => tip.show(says, e), hide = () => tip.hide();
     svg.append(h("g", { tabindex: 0, "aria-label": says, onpointerenter: show, onpointermove: show, onpointerleave: hide, onfocus: show, onblur: hide }, h("circle", { cx: dx, cy: dy, r: 12, fill: "transparent" }), h("circle", { cx: dx, cy: dy, r: 3.5, fill: colour })));
@@ -78,11 +79,22 @@ function radar(web, errors, tip) {
   return svg;
 }
 
+// Shows a text while the pointer or the keyboard is on ``el``, for example what an error means.
+function explain(el, text, tip) {
+  const show = (e) => tip.show(text, e), hide = () => tip.hide();
+  el.setAttribute("tabindex", 0);
+  el.classList.add("why");
+  for (const [on, does] of [["pointerenter", show], ["pointerleave", hide], ["focus", show], ["blur", hide]]) el.addEventListener(on, does);
+  return el;
+}
+const meaning = (errors, k) => `${errors[k][0]}: the model ${errors[k][1]}.`;
+
 // A line of text beside the pointer.
 function tooltip(root) {
   const box = h("div", { class: "tip", role: "status", hidden: true });
   root.append(box);
   return {
+    box,
     show(text, event) {
       box.textContent = text;
       box.hidden = false;

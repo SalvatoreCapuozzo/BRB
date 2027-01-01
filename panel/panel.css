@@ -46,6 +46,12 @@
 
 .brb .choice { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: .9rem; margin-bottom: 1rem; }
 @media (max-width: 760px) { .brb .choice { grid-template-columns: minmax(0, 1fr); } }
+.brb .whose { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); margin: 0 0 .5rem; }
+.brb .whose p { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 760px) { .brb .whose { grid-template-columns: minmax(0, 1fr); } }
+.brb .odd pre { max-height: 14rem; overflow: auto; margin: 0 0 1rem; padding: .6rem .9rem; border: 1px solid var(--st-border-color, #8884); border-radius: 8px; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.brb details > .odd:first-of-type { margin-top: .75rem; }
+.brb [data-name="goes"], .brb .big span { font-variant-numeric: tabular-nums; }
 .brb label { display: block; font-size: .875rem; }
 .brb select, .brb input, .brb textarea { box-sizing: border-box; width: 100%; margin-top: .25rem; padding: .55rem .6rem; font: inherit; font-size: 1rem; color: inherit; background: var(--st-secondary-background-color); border: 1px solid var(--st-border-color, #8884); border-radius: 8px; }
 .brb select option, .brb select optgroup { color: var(--st-text-color); background: var(--st-background-color); }

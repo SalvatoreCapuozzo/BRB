@@ -6,7 +6,8 @@
 #   - look for Ollama, LM Studio, Jan, llama.cpp, vLLM, Claude Code, Codex and Antigravity, and at the size of this computer
 #   - ask one of the local model programs, on this computer only (127.0.0.1)
 #   - start Ollama or LM Studio, and install Ollama with its own installer if you choose a model that needs it
-#   - start Claude Code, Codex or Antigravity in an empty folder, without its own tools, if you choose one of them
+#   - start Claude Code, Codex or Antigravity in an empty folder, without its own tools, if you choose one of them;
+#     they use your subscription, never an API key
 #
 # It installs nothing of its own and changes no setting. No file of yours is read or sent. Close the window or press Ctrl+C to
 # end it: then it deletes its temporary folder, and nothing is left.
@@ -90,6 +91,8 @@ function Start-Hidden([string]$program, [string[]]$words, [string]$folder) {
   if ($folder) { $start.WorkingDirectory = $folder }
   # a chat that starts another chat: these marks of the outer one would confuse the inner one
   foreach ($name in 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_SSE_PORT', 'CLAUDE_CODE_EXECPATH', 'AI_AGENT', 'CLAUDE_PID', 'CLAUDE_EFFORT') { $start.EnvironmentVariables.Remove($name) }
+  # a key is paid for each use, and Claude Code would take it before the subscription
+  foreach ($name in 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY', 'CODEX_API_KEY', 'OPENAI_API_KEY', 'GEMINI_API_KEY', 'GOOGLE_API_KEY') { $start.EnvironmentVariables.Remove($name) }
   $start.EnvironmentVariables['MCP_TIMEOUT'] = '60000'
   $start.EnvironmentVariables['MCP_TOOL_TIMEOUT'] = '600000'
   [System.Diagnostics.Process]::Start($start)
@@ -103,9 +106,10 @@ function Ask-Program([string]$program, [string[]]$words, [int]$seconds = 25) { #
     $p = Start-Hidden $program $words $HOME
     $p.StandardInput.Close()
     $out = $p.StandardOutput.ReadToEndAsync()
-    $null = $p.StandardError.ReadToEndAsync()
+    $err = $p.StandardError.ReadToEndAsync()
     if (-not $p.WaitForExit($seconds * 1000)) { Stop-Tree $p; return $null }
-    return @{ code = $p.ExitCode; text = $(if ($out.Wait(3000)) { $out.Result } else { '' }) }
+    $text = if ($out.Wait(3000)) { $out.Result } else { '' }
+    return @{ code = $p.ExitCode; text = $(if ($text.Trim()) { $text } elseif ($err.Wait(3000)) { $err.Result } else { '' }) } # Codex tells its state on the error channel
   } catch { return $null }
 }
 
@@ -165,21 +169,21 @@ function Look-Around { # lines like "ollama=running 11434 0.40.1"
 
   $number = { param($said) if ("$($said.text)" -match '\d+\.\d+[\d.]*') { $Matches[0] } else { '-' } }
   if ($program = Find-Claude) {
-    $signed = 'unknown' # only yes or no leaves this computer, never the account
+    $signed = 'unknown' # only one of these words leaves this computer, never the account: yes (with a subscription), key (paid for each use), no
     $said = (Ask-Program $program @('auth', 'status', '--json')).text
-    if ($said -match '"loggedIn"\s*:\s*true' -or $env:ANTHROPIC_API_KEY -or $env:ANTHROPIC_AUTH_TOKEN) { $signed = 'yes' } elseif ($said -match '"loggedIn"\s*:\s*false') { $signed = 'no' }
+    if ($said -match '"authMethod"\s*:\s*"(api_key|third_party)') { $signed = 'key' } elseif ($said -match '"loggedIn"\s*:\s*true') { $signed = 'yes' } elseif ($said -match '"loggedIn"\s*:\s*false') { $signed = 'no' }
     $facts.Add("claude=$(& $number (Ask-Program $program @('--version'))) $signed")
   }
   if ($program = Find-Codex) {
     $status = Ask-Program $program @('login', 'status')
-    $signed = if (($status -and $status.code -eq 0) -or $env:CODEX_API_KEY) { 'yes' } else { 'no' }
+    $signed = if (-not $status -or $status.code) { 'no' } elseif ($status.text -match 'API key') { 'key' } else { 'yes' }
     $facts.Add("codex=$(& $number (Ask-Program $program @('--version'))) $signed")
     $names = [regex]::Matches("$((Ask-Program $program @('debug', 'models', '--bundled')).text)", '"slug"\s*:\s*"([A-Za-z0-9._-]+)"') | ForEach-Object { $_.Groups[1].Value }
     if ($names) { $facts.Add("codexmodels=$($names -join ' ')") }
   }
   if ($program = Find-Agy) {
     $status = Ask-Program $program @('login', '--status')
-    $signed = if (($status -and $status.code -eq 0) -or $env:GEMINI_API_KEY) { 'yes' } else { 'no' }
+    $signed = if ($status -and $status.code -eq 0) { 'yes' } else { 'no' }
     $facts.Add("antigravity=$(& $number (Ask-Program $program @('--version'))) $signed")
     $names = [regex]::Matches("$((Ask-Program $program @('models')).text)", '(?m)(?<![\w.-])(?:gemini|claude|gpt)-[a-z0-9.-]*[a-z0-9]') | ForEach-Object { $_.Value } | Select-Object -Unique
     if ($names) { $facts.Add("antigravitymodels=$($names -join ' ')") }
@@ -191,7 +195,7 @@ function Show-Found {
   $names = @{ 'port=1337' = 'Jan'; 'port=8080' = 'llama.cpp'; 'port=8000' = 'vLLM'; 'lmstudio=stopped' = 'LM Studio (its server does not start)' }
   $lines = foreach ($line in $Me.Facts -split "`n") {
     if ($line -match '^ollama=running \d+ (.+)$') { "Ollama $($Matches[1])" } elseif ($line -match '^ollama=stopped') { 'Ollama (not running)' } elseif ($line -match '^lmstudio=running') { 'LM Studio' } elseif ($names[$line]) { $names[$line] }
-    elseif ($line -match '^(claude|codex|antigravity)=(\S+) (\w+)$') { @{ claude = 'Claude Code'; codex = 'Codex'; antigravity = 'Antigravity' }[$Matches[1]] + " $($Matches[2])" + $(if ($Matches[3] -eq 'no') { ' (not signed in)' }) }
+    elseif ($line -match '^(claude|codex|antigravity)=(\S+) (\w+)$') { @{ claude = 'Claude Code'; codex = 'Codex'; antigravity = 'Antigravity' }[$Matches[1]] + " $($Matches[2])" + $(if ($Matches[3] -eq 'no') { ' (not signed in)' } elseif ($Matches[3] -eq 'key') { ' (signed in with an API key, which BRB does not use)' }) }
   }
   if ($lines) { Write-Host 'Found on this computer:'; $lines | ForEach-Object { Write-Host "  $_" } } else { Write-Host 'No program with models was found. BRB can install Ollama for you.' }
 }

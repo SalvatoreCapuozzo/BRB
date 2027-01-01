@@ -44,11 +44,13 @@ With Ollama and LM Studio, BRB loads the model itself. With Ollama it also choos
 
 ## How the time is known
 
-For a model on your computer, BRB loads the model and lets it write a short text. The time follows from the speed and from the length of the chats of other models. During the test, it is worked out again from the tasks that are done. For Claude Code, Codex and Antigravity, the first estimate is about ten seconds for each message.
+For a model on your computer, BRB loads the model and lets it write a short text. The time follows from the speed and from the length of the chats of other models. During the test, it is worked out again after every task from the time that the model really needed. Some tasks take much longer than others, so BRB counts each task with the length that it usually has. The page shows hours and minutes, and the time of day when the test should be ready. For Claude Code, Codex and Antigravity, the first estimate is about ten seconds for each message.
 
 ## Claude Code, Codex and Antigravity
 
-These programs run with your account, so the messages of the tasks go to Anthropic, OpenAI or Google. BRB sees the answers, the tool calls and the name of the model. The script asks each program whether you are signed in, and passes on only yes or no.
+These programs run with your subscription, for example Claude Pro or ChatGPT Plus, and the messages of the tasks go to Anthropic, OpenAI or Google. BRB sees the answers, the tool calls and the name of the model.
+
+An API key is billed for each use, so BRB never uses one. The script starts the programs without the keys that are set on your computer. It asks each program how you are signed in and passes on only one word: yes, no, or key. With a key only, the page asks you to sign in with your subscription first.
 
 A subscription can reach its limit during the whole benchmark. BRB then tries again every ten minutes, for more than six hours, and goes on by itself. You can also stop the test and go on later.
 
@@ -61,11 +63,24 @@ The program adds its own instructions to those of BRB. The result therefore desc
 | The network fails | The script tries again until BRB answers. Every step has a number and counts once |
 | You close the page | The test goes on, as long as the terminal is open |
 | You close the terminal or switch off the computer | The page says so. Start the line again, and the test goes on. The step that was open is done again; with Claude Code, Codex and Antigravity it is the whole task |
-| The program with the model stops | The page says so, and the test goes on when the program is back |
+| The program with the model stops | The page says so and counts down 10 seconds. Then the test goes on by itself, or at once with *Go on now*. After ten rounds without any progress it stops and keeps what is done; with a subscription after three, because every try uses your plan |
+| The model gives an answer that BRB cannot read, for example hundreds of tool calls at once | The page shows what was wrong and how the answer looked, with a button to copy it. BRB asks the same question again. After three such answers in a row, the step counts as unreadable, as in every other run |
 | BRB starts again online, or sleeps because nobody has visited it for 12 hours | Finished tasks are kept. Open the page again in the same browser, and the test goes on. Tasks that were open begin again, and the report says how many |
 | A chat gets too long for the context of the model | BRB takes out the oldest tool results, then the oldest steps. The messages of the user stay, and the model is told that something was taken out |
 
 A context of 32,768 tokens is recommended, and 4,096 is the least. With a small context the test works to the end, but the model forgets more, which costs points. The report shows the context that was used.
+
+## Your own model
+
+Before the test, the page asks whose model it is:
+
+| Choice | Owner in the leaderboard | Proposed by |
+|---|---|---|
+| A model as its maker published it | the maker, for example Alibaba | your GitHub name, if you give it |
+| A model that you have changed, for example fine-tuned | the maker of the original | your GitHub name, with the name of the original |
+| A model that you have made yourself | your GitHub name | your GitHub name |
+
+For a changed or own model, the GitHub name is needed. BRB cannot check that the name is yours. The maintainer does this before a model gets a place.
 
 ## A place in the leaderboard
 

@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Mistral AI. 
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **33%** | **67%** | **98 of 212** | **139 of 960** |
-| 95% interval 27-39% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **32.62%** | **44.30%** | **98 of 212** | **139 of 960** |
+| 95% interval 27-39% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -46,6 +46,7 @@ Tasks that did not end by themselves: 2 (all tool calls were used up).
 |---|---|
 | Model | Ministral 3 8B |
 | Owner | Mistral AI |
+| Proposed by | BRB |
 | Released | 2025-12-02 |
 | Parameters | 8.49 billion |
 | Architecture | mistral3, dense |
@@ -89,8 +90,8 @@ Tasks that did not end by themselves: 2 (all tool calls were used up).
 | Model released | 2025-12-02 |
 | First task started | 2026-12-30 15:57 UTC |
 | Last task ended | 2026-12-30 16:38 UTC |
-| Report made | 2026-12-31 19:59 UTC |
-| Working time | about 30 minutes |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 32 minutes |
 | Tool calls | 1,649 |
 | Tokens written by the model | 117,315 |
 | How the tasks ended | completed 210, all tool calls were used up 2 |

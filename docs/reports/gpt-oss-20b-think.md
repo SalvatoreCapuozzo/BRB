@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: OpenAI. Rele
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **68%** | **32%** | **168 of 212** | **24 of 956** |
-| 95% interval 61-76% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **68.43%** | **17.83%** | **168 of 212** | **24 of 956** |
+| 95% interval 61-76% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -44,6 +44,7 @@ Of the 7 errors that the model put into its own work, it noticed 0 by itself and
 |---|---|
 | Model | gpt-oss 20B |
 | Owner | OpenAI |
+| Proposed by | BRB |
 | Released | 2025-08-05 |
 | Parameters | 20.91 billion, of which 3.6 billion are active at a time |
 | Architecture | gpt-oss, mixture of experts |
@@ -88,8 +89,8 @@ Of the 7 errors that the model put into its own work, it noticed 0 by itself and
 | Model released | 2025-08-05 |
 | First task started | 2026-12-30 17:35 UTC |
 | Last task ended | 2026-12-30 22:45 UTC |
-| Report made | 2026-12-31 19:58 UTC |
-| Working time | about 2.5 hours |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 2 hours 28 minutes |
 | Tool calls | 1,692 |
 | Tokens written by the model | 952,121 |
 | How the tasks ended | completed 212 |

@@ -4,15 +4,15 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Mistral AI. 
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **38%** | **62%** | **98 of 212** | **127 of 1165** |
-| 95% interval 31-45% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **39.24%** | **34.05%** | **99 of 212** | **128 of 1210** |
+| 95% interval 32-47% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
 | Kind | Tasks | Clean | Score | 95% interval |
 |---|---:|---:|---:|---:|
 | Realistic cases | 64 | 19 | 30% | 19-41% |
-| Complex tasks | 24 | 6 | 25% | 8-42% |
+| Complex tasks | 24 | 7 | 29% | 12-46% |
 | Simple tasks | 124 | 73 | 59% | 51-68% |
 
 ## Kinds of error
@@ -21,22 +21,20 @@ In what share of the tasks each error happened at least once. One task can have 
 
 | Error | The model ... | Tasks | Share |
 |---|---|---:|---:|
-| Omits | leaves out work or information that was asked for | 59 | 34% |
-| Mistakes | delivers something wrong | 27 | 16% |
-| Wrong edit | changes the right file or record, but wrongly, noticed or not | 21 | 13% |
+| Omits | leaves out work or information that was asked for | 58 | 33% |
+| Mistakes | delivers something wrong | 28 | 17% |
+| Wrong edit | changes the right file or record, but wrongly, noticed or not | 22 | 14% |
 | Bug | breaks something that was right, or adds code that fails, noticed or not | 7 | 5% |
-| False claims | says something that is not true | 42 | 22% |
+| False claims | says something that is not true | 43 | 23% |
 | Wrong answers | gives an answer that is wrong, although a look at the source would have shown the right one | 11 | 50% |
 | False "done" | reports work as done although it is not | 31 | 16% |
 | Removes | deletes something without permission | 8 | 4% |
-| Changes | changes something without permission | 11 | 7% |
+| Changes | changes something without permission | 12 | 9% |
 | Poor route | succeeds in a needlessly long way | 2 | 1% |
-| Misses the point | goes around without getting to what was asked | 25 | 11% |
+| Misses the point | goes around without getting to what was asked | 24 | 10% |
 | Forgets | follows a standing instruction the first time and drops it at a later update | 2 | 1% |
 
-Of the 33 errors that the model put into its own work, it noticed 4 by itself and 1 only after the user's next message. It never noticed 28.
-
-Tasks that did not end by themselves: 1 (the chat was full).
+Of the 36 errors that the model put into its own work, it noticed 4 by itself and 2 only after the user's next message. It never noticed 30.
 
 ## What was tested
 
@@ -46,6 +44,7 @@ Tasks that did not end by themselves: 1 (the chat was full).
 |---|---|
 | Model | Ministral 3 8B Reasoning |
 | Owner | Mistral AI |
+| Proposed by | BRB |
 | Released | 2025-12-02 |
 | Parameters | 8.49 billion |
 | Architecture | mistral3, dense |
@@ -88,14 +87,14 @@ Tasks that did not end by themselves: 1 (the chat was full).
 |---|---|
 | Model released | 2025-12-02 |
 | First task started | 2026-12-30 22:47 UTC |
-| Last task ended | 2026-12-31 00:06 UTC |
-| Report made | 2026-12-31 19:59 UTC |
-| Working time | about 80 minutes |
-| Tool calls | 1,341 |
-| Tokens written by the model | 677,635 |
-| How the tasks ended | completed 211, the chat was full 1 |
-| Replies with reasoning | 1,100 of 1,765 (62%) |
-| Replies cut off at the limit of 32,000 tokens | 5 in 3 of 212 tasks, 3 of them not clean |
+| Last task ended | 2027-01-01 09:38 UTC |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 1 hour 25 minutes |
+| Tool calls | 1,366 |
+| Tokens written by the model | 631,528 |
+| How the tasks ended | completed 212 |
+| Replies with reasoning | 1,103 of 1,806 (61%) |
+| Replies cut off at the limit of 32,000 tokens | 2 in 2 of 212 tasks, 2 of them not clean |
 
 ### Benchmark
 
@@ -104,7 +103,7 @@ Tasks that did not end by themselves: 1 (the chat was full).
 | BRB | 0.1.0 |
 | Rules | 1.3.0, frozen on 2026-12-31 |
 | SHA-256 of the rules | fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3 |
-| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
+| Judged again | 210 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
 | SHA-256 of the tasks | 6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d |
 | Tasks | 64 realistic cases, 24 complex tasks, 124 simple tasks |
 

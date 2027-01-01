@@ -7,13 +7,17 @@
 #   - look for Ollama, LM Studio, Jan, llama.cpp, vLLM, Claude Code, Codex and Antigravity, and at the size of this computer
 #   - ask one of the local model programs, on this computer only (127.0.0.1)
 #   - start Ollama or LM Studio, and install Ollama with its own installer if you choose a model that needs it
-#   - start Claude Code, Codex or Antigravity in an empty folder, without its own tools, if you choose one of them
+#   - start Claude Code, Codex or Antigravity in an empty folder, without its own tools, if you choose one of them;
+#     they use your subscription, never an API key
 #
 # It installs nothing of its own and changes no setting. No file of yours is read or sent. Press Ctrl+C to end it: then it
 # deletes its temporary folder, and nothing is left.
 
 BRB="__ADDRESS__"
 CODE="__CODE__"
+
+# A key is paid for each use, and Claude Code would take it before the subscription. This only concerns the programs that this script starts.
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CODE_USE_FOUNDRY CODEX_API_KEY OPENAI_API_KEY GEMINI_API_KEY GOOGLE_API_KEY
 
 # --- the way to BRB ---------------------------------------------------------------------------------------------------------
 
@@ -172,12 +176,12 @@ look_claude() {
   program=$(find_claude)
   [ -n "$program" ] || return
   version=$(limit 25 "$program" --version 2>/dev/null | number_in)
-  signed=unknown # only yes or no leaves this computer, never the account
+  signed=unknown # only one of these words leaves this computer, never the account: yes (with a subscription), key (paid for each use), no
   case "$(limit 25 "$program" auth status --json 2>/dev/null | tr -d ' \n')" in
+    *'"authMethod":"api_key'*|*'"authMethod":"third_party"'*) signed=key ;;
     *'"loggedIn":true'*) signed=yes ;;
     *'"loggedIn":false'*) signed=no ;;
   esac
-  [ -n "${ANTHROPIC_API_KEY:-}${ANTHROPIC_AUTH_TOKEN:-}" ] && signed=yes
   echo "claude=${version:--} $signed"
 }
 
@@ -192,7 +196,9 @@ look_codex() {
   program=$(find_codex)
   [ -n "$program" ] || return
   signed=no
-  if limit 25 "$program" login status >/dev/null 2>&1 || [ -n "${CODEX_API_KEY:-}" ]; then signed=yes; fi
+  if said=$(limit 25 "$program" login status 2>&1); then
+    case "$said" in *'API key'*) signed=key ;; *) signed=yes ;; esac
+  fi
   echo "codex=$(limit 25 "$program" --version 2>/dev/null | number_in) $signed"
   echo "codexmodels=$(limit 25 "$program" debug models --bundled 2>/dev/null | tr '{,' '\n\n' | sed -n 's/^ *"slug" *: *"\([A-Za-z0-9._-]*\)".*/\1/p' | tr '\n' ' ')"
 }
@@ -203,7 +209,7 @@ look_antigravity() {
   program=$(find_agy)
   [ -n "$program" ] || return
   signed=no
-  if limit 25 "$program" login --status >/dev/null 2>&1 || [ -n "${GEMINI_API_KEY:-}" ]; then signed=yes; fi
+  if limit 25 "$program" login --status >/dev/null 2>&1; then signed=yes; fi
   echo "antigravity=$(limit 25 "$program" --version 2>/dev/null | number_in) $signed"
   echo "antigravitymodels=$(limit 25 "$program" models 2>/dev/null | tr -cs 'A-Za-z0-9.\n-' ' ' | tr ' ' '\n' | grep -E '^(gemini|claude|gpt)-[a-z0-9.-]+$' | tr '\n' ' ')"
 }
@@ -221,7 +227,7 @@ look() { # all at the same time
 
 show_found() {
   sed -n 's/^ollama=running [0-9]* */  Ollama /p; s/^ollama=stopped.*/  Ollama (not running)/p; s/^lmstudio=running.*/  LM Studio/p; s/^lmstudio=stopped.*/  LM Studio (its server does not start)/p; s/^port=1337/  Jan/p; s/^port=8080/  llama.cpp/p; s/^port=8000/  vLLM/p
-    s/^claude=\([^ ]*\) no/  Claude Code \1 (not signed in)/p; s/^claude=\([^ ]*\) .*/  Claude Code \1/p; s/^codex=\([^ ]*\) no/  Codex \1 (not signed in)/p; s/^codex=\([^ ]*\) .*/  Codex \1/p; s/^antigravity=\([^ ]*\) no/  Antigravity \1 (not signed in)/p; s/^antigravity=\([^ ]*\) .*/  Antigravity \1/p' "$DIR/facts" >"$DIR/found"
+    s/^claude=\([^ ]*\) no/  Claude Code \1 (not signed in)/p; s/^claude=\([^ ]*\) key/  Claude Code \1 (signed in with an API key, which BRB does not use)/p; s/^claude=\([^ ]*\) .*/  Claude Code \1/p; s/^codex=\([^ ]*\) no/  Codex \1 (not signed in)/p; s/^codex=\([^ ]*\) key/  Codex \1 (signed in with an API key, which BRB does not use)/p; s/^codex=\([^ ]*\) .*/  Codex \1/p; s/^antigravity=\([^ ]*\) no/  Antigravity \1 (not signed in)/p; s/^antigravity=\([^ ]*\) key/  Antigravity \1 (signed in with an API key, which BRB does not use)/p; s/^antigravity=\([^ ]*\) .*/  Antigravity \1/p' "$DIR/facts" >"$DIR/found"
   if [ -s "$DIR/found" ]; then
     echo "Found on this computer:"
     cat "$DIR/found"

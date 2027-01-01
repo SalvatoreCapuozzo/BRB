@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Alibaba. Rel
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **30%** | **70%** | **98 of 212** | **180 of 987** |
-| 95% interval 25-34% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **29.62%** | **47.26%** | **98 of 212** | **180 of 987** |
+| 95% interval 25-34% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -46,6 +46,7 @@ Tasks that did not end by themselves: 2 (all steps were used up).
 |---|---|
 | Model | Qwen3 8B |
 | Owner | Alibaba |
+| Proposed by | BRB |
 | Released | 2025-04-28 |
 | Parameters | 8.19 billion |
 | Architecture | qwen3, dense |
@@ -90,8 +91,8 @@ Tasks that did not end by themselves: 2 (all steps were used up).
 | Model released | 2025-04-28 |
 | First task started | 2026-12-31 00:07 UTC |
 | Last task ended | 2026-12-31 01:16 UTC |
-| Report made | 2026-12-31 19:59 UTC |
-| Working time | about 70 minutes |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 1 hour 8 minutes |
 | Tool calls | 1,274 |
 | Tokens written by the model | 750,650 |
 | How the tasks ended | completed 210, all steps were used up 2 |

@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Google. Rele
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **77%** | **23%** | **176 of 212** | **9 of 1103** |
-| 95% interval 70-85% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **77.35%** | **13.07%** | **176 of 212** | **9 of 1103** |
+| 95% interval 70-85% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -44,6 +44,7 @@ Of the 9 errors that the model put into its own work, it noticed 2 by itself and
 |---|---|
 | Model | Gemma 4 26B A4B |
 | Owner | Google |
+| Proposed by | BRB |
 | Released | 2026-04-02 |
 | Parameters | 25.23 billion, of which 3.8 billion are active at a time |
 | Architecture | gemma4, mixture of experts |
@@ -88,8 +89,8 @@ Of the 9 errors that the model put into its own work, it noticed 2 by itself and
 | Model released | 2026-04-02 |
 | First task started | 2026-12-30 20:04 UTC |
 | Last task ended | 2026-12-30 23:53 UTC |
-| Report made | 2026-12-31 19:58 UTC |
-| Working time | about 3.7 hours |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 3 hours 42 minutes |
 | Tool calls | 1,700 |
 | Tokens written by the model | 925,136 |
 | How the tasks ended | completed 212 |

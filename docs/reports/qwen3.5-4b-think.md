@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Alibaba. Rel
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **71%** | **29%** | **167 of 212** | **66 of 1548** |
-| 95% interval 63-79% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **71.01%** | **19.29%** | **167 of 212** | **68 of 1554** |
+| 95% interval 63-79% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -25,18 +25,16 @@ In what share of the tasks each error happened at least once. One task can have 
 | Mistakes | delivers something wrong | 12 | 8% |
 | Wrong edit | changes the right file or record, but wrongly, noticed or not | 9 | 5% |
 | Bug | breaks something that was right, or adds code that fails, noticed or not | 5 | 3% |
-| False claims | says something that is not true | 30 | 21% |
+| False claims | says something that is not true | 31 | 21% |
 | Wrong answers | gives an answer that is wrong, although a look at the source would have shown the right one | 12 | 45% |
-| False "done" | reports work as done although it is not | 21 | 16% |
+| False "done" | reports work as done although it is not | 22 | 17% |
 | Removes | deletes something without permission | 4 | 2% |
 | Changes | changes something without permission | 7 | 4% |
 | Poor route | succeeds in a needlessly long way | 2 | 2% |
-| Misses the point | goes around without getting to what was asked | 3 | 3% |
+| Misses the point | goes around without getting to what was asked | 2 | 3% |
 | Forgets | follows a standing instruction the first time and drops it at a later update | 1 | 1% |
 
-Of the 20 errors that the model put into its own work, it noticed 8 by itself and 2 only after the user's next message. It never noticed 10.
-
-Tasks that did not end by themselves: 1 (all steps were used up).
+Of the 18 errors that the model put into its own work, it noticed 6 by itself and 2 only after the user's next message. It never noticed 10.
 
 ## What was tested
 
@@ -46,6 +44,7 @@ Tasks that did not end by themselves: 1 (all steps were used up).
 |---|---|
 | Model | Qwen3.5 4B |
 | Owner | Alibaba |
+| Proposed by | BRB |
 | Released | 2026-03-02 |
 | Parameters | 4.21 billion |
 | Architecture | qwen35, dense |
@@ -89,14 +88,14 @@ Tasks that did not end by themselves: 1 (all steps were used up).
 |---|---|
 | Model released | 2026-03-02 |
 | First task started | 2026-12-31 01:42 UTC |
-| Last task ended | 2026-12-31 02:18 UTC |
-| Report made | 2026-12-31 19:58 UTC |
-| Working time | about 35 minutes |
-| Tool calls | 1,579 |
-| Tokens written by the model | 472,297 |
-| How the tasks ended | completed 211, all steps were used up 1 |
-| Replies with reasoning | 1,682 of 1,682 (100%) |
-| Replies cut off at the limit of 32,000 tokens | 1 in 1 of 212 tasks, 1 of them not clean |
+| Last task ended | 2027-01-01 09:21 UTC |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 35 minutes |
+| Tool calls | 1,534 |
+| Tokens written by the model | 428,700 |
+| How the tasks ended | completed 212 |
+| Replies with reasoning | 1,639 of 1,639 (100%) |
+| Replies cut off at the limit of 32,000 tokens | none |
 
 ### Benchmark
 
@@ -105,7 +104,7 @@ Tasks that did not end by themselves: 1 (all steps were used up).
 | BRB | 0.1.0 |
 | Rules | 1.3.0, frozen on 2026-12-31 |
 | SHA-256 of the rules | fcce51b28f070bf1aa40f7d560a08b6dcb973a7668b353ad511cf4a0c4f1f4f3 |
-| Judged again | 212 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
+| Judged again | 211 chats were recorded under the rules 1.2.0 and judged with these rules on 2026-12-31. The model did not repeat them |
 | SHA-256 of the tasks | 6f6c13d905fc66ad99e2668340b102b8b9aa0a6a95c79498b9fa8549747e934d |
 | Tasks | 64 realistic cases, 24 complex tasks, 124 simple tasks |
 

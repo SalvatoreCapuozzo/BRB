@@ -17,11 +17,20 @@ function h(tag, props = {}, ...children) {
 const percent = (x) => (x === null || x === undefined ? "-" : `${Math.round(100 * x)}%`);
 const gb = (bytes) => `${(bytes / 1e9).toFixed(bytes < 9.95e9 ? 1 : 0)} GB`;
 
-function minutes(seconds) {
-  if (seconds === null || seconds === undefined) return "";
-  if (seconds < 90) return "about a minute";
-  if (seconds < 5400) return `about ${Math.round(seconds / 60)} minutes`;
-  return `about ${Math.round(seconds / 1800) / 2} hours`;
+const exact = (x) => (x === null || x === undefined ? "-" : `${(100 * x).toFixed(2)}%`); // the BRB score and the overall error
+
+// 3 minutes 20 seconds, 47 minutes, 1 hour 47 minutes, 1 day 3 hours 10 minutes
+function duration(seconds) {
+  const s = Math.max(0, Math.round(seconds)), m = Math.round(s / 60);
+  const words = (...units) => units.filter(([n]) => n).map(([n, word]) => `${n} ${word}${n === 1 ? "" : "s"}`).join(" ");
+  if (s < 600) return words([Math.floor(s / 60), "minute"], [s % 60, "second"]) || "0 seconds";
+  return words([Math.floor(m / 1440), "day"], [Math.floor(m / 60) % 24, "hour"], [m % 60, "minute"]);
+}
+
+// "03:12", or "Saturday, 03:12" on another day
+function clock(time) {
+  const day = new Date(time), hour = { hour: "2-digit", minute: "2-digit" };
+  return day.toDateString() === new Date().toDateString() ? day.toLocaleTimeString("en-GB", hour) : day.toLocaleString("en-GB", { weekday: "long", ...hour });
 }
 
 // The colours of the charts follow the theme of the page, which can be another one than that of the system.

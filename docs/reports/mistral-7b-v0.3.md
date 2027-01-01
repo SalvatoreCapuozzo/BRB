@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Mistral AI. 
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **2%** | **98%** | **7 of 212** | **619 of 808** |
-| 95% interval 1-3% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **1.88%** | **60.67%** | **7 of 212** | **619 of 808** |
+| 95% interval 1-3% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -42,6 +42,7 @@ In what share of the tasks each error happened at least once. One task can have 
 |---|---|
 | Model | Mistral 7B v0.3 |
 | Owner | Mistral AI |
+| Proposed by | BRB |
 | Released | 2024-05-22 |
 | Parameters | 7.25 billion |
 | Architecture | llama, dense |
@@ -85,8 +86,8 @@ In what share of the tasks each error happened at least once. One task can have 
 | Model released | 2024-05-22 |
 | First task started | 2026-12-31 01:17 UTC |
 | Last task ended | 2026-12-31 01:25 UTC |
-| Report made | 2026-12-31 20:00 UTC |
-| Working time | about 8 minutes |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 8 minutes |
 | Tool calls | 12 |
 | Tokens written by the model | 89,700 |
 | How the tasks ended | completed 212 |

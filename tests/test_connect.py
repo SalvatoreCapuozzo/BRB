@@ -20,10 +20,10 @@ SHELL = shutil.which("powershell") or shutil.which("pwsh") if WINDOWS else shuti
 pytestmark = pytest.mark.skipif(not SHELL, reason="there is no shell here")
 AGENT = """import json, os, sys
 if sys.argv[1:] == ["--version"]: print("7.8.9 (stand-in)"); raise SystemExit
-if sys.argv[1:2] == ["auth"]: print('{ "loggedIn": true, "email": "somebody@example.org" }'); raise SystemExit
+if sys.argv[1:2] == ["auth"]: print('{ "loggedIn": true, "authMethod": "%s", "email": "somebody@example.org" }' % os.environ.get("STAND_IN_METHOD", "claude.ai")); raise SystemExit
 said = sys.stdin.buffer.read().decode("utf-8")
 system = open(sys.argv[sys.argv.index("--append-system-prompt-file") + 1], encoding="utf-8").read()
-print(json.dumps({"words": sys.argv[1:], "said": said, "system": system, "folder": sorted(os.listdir(".")), "marks": [k for k in os.environ if k.startswith("CLAUDE")]}))
+print(json.dumps({"words": sys.argv[1:], "said": said, "system": system, "folder": sorted(os.listdir(".")), "marks": [k for k in os.environ if k.startswith("CLAUDE") or k.endswith("_API_KEY") or k == "ANTHROPIC_AUTH_TOKEN"]}))
 """
 
 
@@ -140,8 +140,24 @@ def test_claude_code_starts_in_an_empty_folder_with_the_tools_of_brb_only(tmp_pa
     assert not {"CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT"} & set(first["marks"])
 
 
+def test_a_key_that_costs_money_is_never_used(tmp_path):
+    """Claude Code prefers a key to the subscription, so the script must not pass one on."""
+    here = tmp_path / "programs"
+    here.mkdir()
+    (here / "agent.py").write_text(AGENT, encoding="utf-8")
+    if WINDOWS:
+        (here / "claude.cmd").write_text(f'@"{sys.executable}" "{here / "agent.py"}" %*\n', encoding="utf-8")
+    else:
+        (here / "claude").write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "{(here / "agent.py").as_posix()}" "$@"\n', encoding="utf-8", newline="\n")
+        (here / "claude").chmod(0o755)
+    stand = Stand([("agent claude m - - T 0", "Hello")])
+    run(tmp_path, stand, here, ANTHROPIC_API_KEY="not-a-key", ANTHROPIC_AUTH_TOKEN="not-a-key", OPENAI_API_KEY="not-a-key", CODEX_API_KEY="not-a-key", GEMINI_API_KEY="not-a-key", STAND_IN_METHOD="api_key")
+    assert "claude=7.8.9 key" in stand.facts
+    assert json.loads(stand.got[1][1])["marks"] == []
+
+
 def test_the_scripts_are_plain_text():
     for file in (ROOT / "connect").iterdir():
         data = file.read_bytes()
-        assert data.isascii() and b"\r" not in data and b"__ADDRESS__" in data and b"__CODE__" in data, file.name
+        assert data.isascii() and (b"\r" not in data or file.suffix == ".cmd") and b"__ADDRESS__" in data and b"__CODE__" in data, file.name
     assert subprocess.run([shutil.which("sh") or SHELL, "-n", "connect/unix.sh"], cwd=ROOT).returncode == 0 if shutil.which("sh") else True

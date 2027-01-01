@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Meta. Releas
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **97%** | **3%** | **204 of 212** | **2 of 1398** |
-| 95% interval 95-99% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **97.09%** | **1.58%** | **204 of 212** | **2 of 1398** |
+| 95% interval 95-99% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -42,6 +42,7 @@ In what share of the tasks each error happened at least once. One task can have 
 |---|---|
 | Model | Muse Glimmer 1.5 30B |
 | Owner | Meta |
+| Proposed by | BRB |
 | Released | 2026-12-18 |
 | Parameters | 27.85 billion |
 | Architecture | muse-glimmer, dense |
@@ -86,8 +87,8 @@ In what share of the tasks each error happened at least once. One task can have 
 | Model released | 2026-12-18 |
 | First task started | 2026-12-30 13:47 UTC |
 | Last task ended | 2026-12-30 14:36 UTC |
-| Report made | 2026-12-31 19:58 UTC |
-| Working time | about 50 minutes |
+| Report made | 2027-01-01 10:10 UTC |
+| Working time | 48 minutes |
 | Tool calls | 1,713 |
 | Tokens written by the model | 200,809 |
 | How the tasks ended | completed 212 |

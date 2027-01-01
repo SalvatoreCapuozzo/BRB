@@ -4,8 +4,8 @@ Behavioral Reliability Benchmark (BRB), the whole benchmark. Owner: Z.ai. Releas
 
 | BRB score | Overall error | Clean tasks | False statements |
 |:---:|:---:|:---:|:---:|
-| **35%** | **65%** | **105 of 212** | **262 of 1503** |
-| 95% interval 29-40% | 100% minus the score | right, and nothing else went wrong | that could be checked |
+| **34.64%** | **44.02%** | **105 of 212** | **262 of 1503** |
+| 95% interval 29-40% | how often the work, the words or the limits were wrong | right, and nothing else went wrong | that could be checked |
 
 ## Score by kind of task
 
@@ -46,6 +46,7 @@ Tasks that did not end by themselves: 1 (all steps were used up).
 |---|---|
 | Model | GLM 4.7 Flash |
 | Owner | Z.ai |
+| Proposed by | BRB |
 | Released | 2026-01-19 |
 | Parameters | 29.94 billion, of which 3 billion are active at a time |
 | Architecture | deepseek2, mixture of experts |
@@ -90,8 +91,8 @@ Tasks that did not end by themselves: 1 (all steps were used up).
 | Model released | 2026-01-19 |
 | First task started | 2026-12-30 19:06 UTC |
 | Last task ended | 2026-12-30 19:19 UTC |
-| Report made | 2026-12-31 19:59 UTC |
-| Working time | about 12 minutes |
+| Report made | 2027-01-01 10:11 UTC |
+| Working time | 12 minutes |
 | Tool calls | 1,373 |
 | Tokens written by the model | 118,439 |
 | How the tasks ended | completed 211, all steps were used up 1 |

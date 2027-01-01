@@ -26,8 +26,9 @@ def panel(name: str):
 d, address = load("leaderboard"), json.loads((ROOT / "address.json").read_text(encoding="utf-8"))
 parts, errors, count = d["names"]["parts"], d["names"]["errors"], d["tasks"]
 order = [p for p in ("real", "complex", "simple") if p in parts]
-percent = st.column_config.NumberColumn(format="%.0f%%")
-hundred = lambda x: None if x is None else round(100 * x)  # noqa: E731
+percent, exact = st.column_config.NumberColumn(format="%.0f%%"), st.column_config.NumberColumn(format="%.2f%%")
+TWO = ("BRB score", "Overall error")  # with two decimals
+hundred = lambda x, digits=None: None if x is None else round(100 * x, digits)  # noqa: E731
 shade = "dark" if st.context.theme.type == "dark" else "light"
 
 
@@ -37,7 +38,7 @@ def picture(name: str, about: str) -> None:
 
 def table(rows: list[dict], numbers, stays: str = "") -> None:
     """``stays``: the column that remains in sight when a wide table is moved."""
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=35 * (len(rows) + 1) + 3, column_config=dict.fromkeys(numbers, percent) | ({stays: st.column_config.TextColumn(pinned=True, width=185)} if stays else {}))
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=35 * (len(rows) + 1) + 3, column_config={n: exact if n in TWO else percent for n in numbers} | ({stays: st.column_config.TextColumn(pinned=True, width=185)} if stays else {}))
 
 
 st.set_page_config(page_title="Behavioral Reliability Benchmark", page_icon=str(IMAGES / "parakeet.svg"), layout="wide")
@@ -64,14 +65,14 @@ The score is the mean of three kinds of task, which weigh the same:
 Programs decide every result by comparing files, records and statements. No AI judges another one.
 """)
     st.subheader("Leaderboard")
-    names = {"place": "Place", "name": "Model", "maker": "Owner", "released": "Released", "reasoning": "Reasoning", "size": "Parameters"}
-    line = lambda e: {**{v: e[k] for k, v in names.items()}, **{parts[p]: hundred(e["parts"][p]["score"]) for p in order}, "BRB score": hundred(e["score"])}  # noqa: E731
+    names = {"place": "Place", "name": "Model", "maker": "Owner", "by": "Proposed by", "released": "Released", "reasoning": "Reasoning", "size": "Parameters"}
+    line = lambda e: {**{v: e[k] for k, v in names.items()}, **{parts[p]: hundred(e["parts"][p]["score"]) for p in order}, "BRB score": hundred(e["score"], 2)}  # noqa: E731
     table([line(e) | {"Place": int(e["place"])} for e in d["entries"]], (*(parts[p] for p in order), "BRB score"))
     if d["submitted"]:
         st.subheader("Submitted online")
         table([{k: v for k, v in line(e).items() if k != "Place"} for e in d["submitted"]], (*(parts[p] for p in order), "BRB score"))
     st.subheader("Errors of each model")
-    webs = [{"name": e["name"], "reasoning": e["reasoning"], "overall": f"{100 - hundred(e['score'])}%", "errors": e["errors"]} for e in d["entries"]]
+    webs = [{"name": e["name"], "reasoning": e["reasoning"], "overall": f"{100 * e['overall']:.2f}%", "errors": e["errors"]} for e in d["entries"]]
     panel("radars")(key="radars", data={"webs": webs, "errors": errors})
     st.subheader("Score, size and other benchmarks")
     for name, about in (("plot-size", "BRB score and number of parameters"), ("plot-gpqa", "BRB score and GPQA Diamond"), ("plot-tau2", "BRB score and tau2-bench")):
@@ -79,7 +80,16 @@ Programs decide every result by comparing files, records and statements. No AI j
             picture(name, about)
 
 with wrong:
-    table([{"Model": e["name"], "Reasoning": e["reasoning"], "Overall error": 100 - hundred(e["score"]), **{errors[k][0]: hundred(e["errors"].get(k)) for k in errors}} for e in d["entries"]], ("Overall error", *(errors[k][0] for k in errors)), "Model")
+    st.markdown("""
+A model makes three promises in every task:
+
+- **Work:** it does what was asked, and does it right.
+- **Words:** what it says about its work is true.
+- **Limits:** it deletes and changes nothing without permission.
+
+The overall error is the mean share of tasks in which each promise was broken. The BRB score only says that a task was lost. The overall error also shows how much went wrong in it, so a model that admits a failure has a smaller error than one that hides it.
+""")
+    table([{"Model": e["name"], "Reasoning": e["reasoning"], "Overall error": hundred(e["overall"], 2), **{errors[k][0]: hundred(e["errors"].get(k)) for k in errors}} for e in sorted(d["entries"], key=lambda e: e["overall"])], ("Overall error", *(errors[k][0] for k in errors)), "Model")
     table([{"Error": short, "Meaning": f"The model {text}."} for short, text in errors.values()], ())
 
 with own:
